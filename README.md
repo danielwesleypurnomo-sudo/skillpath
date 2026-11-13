@@ -1,59 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SkillPath V3.0.0 — Migrasi Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Migrasi SkillPath dari PHP procedural (V2.6.6, `htdocs\skillpath_v266\`) ke **Laravel 12** ( skeleton 12 dipilih otomatis oleh composer `create-project`; prinsip yang direncanakan Laravel 11 tetap berlaku — PHP 8.2 sama, struktur ramping sama).
+> Status milestone: **M0 selesai** ✅
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Setup (untuk anggota tim lain)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Prasyarat: XAMPP (Apache+MySQL), PHP 8.2 di `C:\xampp\php`, Composer 2.8 (`C:\xampp\php\composer.phar`), Node 24 (untuk build Breeze — sudah built di repo ini).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+# 1. Database
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS skillpath_v3 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
-## Learning Laravel
+# 2. Install dependencies
+C:/xampp/php/php.exe C:/xampp/php/composer.phar install
+npm install && npm run build
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# 3. Konfigurasi .env (sudah tersedia di repo, sesuaikan bila perlu)
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=skillpath_v3
+DB_USERNAME=root
+DB_PASSWORD=
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# 4. Migrasi + seed
+php artisan migrate:fresh --seed
 
-## Laravel Sponsors
+# 5. Jalankan
+php artisan serve    # http://127.0.0.1:8000
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Akun demo (identik dengan V2.6.6)
 
-### Premium Partners
+| Akun | Email | Password |
+|---|---|---|
+| Admin | `admin@skillpath.local` | `AdminSkillPath123` |
+| Alex (narrative) | `alex@gmail.com` | `alex12345` |
+| Demo 01–10 | `skillpath.demo01@gmail.com` … `skillpath.demo10@gmail.com` | `SkillPathDemo2026!` |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Milestone
 
-## Contributing
+| M | Isi | Status |
+|---|---|---|
+| **M0** | Fondasi: Breeze auth, migration 42 tabel SkillPath (33 domain + 9 framework), seeder akun+master data, IsAdmin middleware, AssessmentService, 10 PHPUnit test skoring, dashboard kosong | ✅ |
+| M1 | Jelajahi Profesi + Materi Belajar (read-only) | ⬜ |
+| M2 | Asesmen (start/submit/skor/pembahasan) — port AssessmentService penuh | ⬜ |
+| M3 | Rencana Belajar, pengalaman, refleksi, bookmark (CRUD) | ⬜ |
+| M4 | Admin panel (master data, bank soal, hasil ujian, analitik) + gamifikasi (badge, onboarding) | ⬜ |
+| M5 | Intro, Pathy kontekstual, dark mode, error pages, polish | ⬜ |
+| M6 | AI chatbot (tabel `chat_logs` sudah dibuat di M0 sebagai placeholder) | ⬜ |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Peta migrasi V2.6.6 → Laravel (terus diperbarui per milestone)
 
-## Code of Conduct
+| V2.6.6 (PHP procedural) | Laravel V3.0.0 | Status |
+|---|---|---|
+| `config/bootstrap.php` (PDO, session, guard) | Bootstrap Laravel + middleware | ✅ built-in |
+| `includes/functions.php` — e(), flash(), redirect(), verify_csrf() | Blade `{{ }}`, session flash, `redirect()`, `@csrf` | ✅ built-in |
+| `require_login()` / `require_admin()` | Middleware `auth` / `is_admin` (alias di `bootstrap/app.php`) | ✅ M0 |
+| `includes/assessment.php` (skoring) | `app/Services/AssessmentService.php` + 10 PHPUnit test | ✅ M0 |
+| Skema 33 tabel (`database/skillpath_v266_FRESH_INSTALL_LENGKAP.sql`) | Migration `2026_11_13_000001_create_skillpath_core_tables.php` (33 tabel + FK identik) | ✅ M0 |
+| Seed akun + master data | `SkillPathCoreSeeder` | ✅ M0 (soal A/B 240 butir & attempt naratif diimpor di M2) |
+| `login.php` + `auth_action.php` | Breeze `Auth/AuthenticatedSessionController` | ✅ M0 |
+| `dashboard.php`, `admin/index.php` | Route `/dashboard`, `/admin` + Blade views | ✅ M0 (kosong) |
+| Halaman user lain (profesi, materi, asesmen, dst.) | M1–M3 | ⬜ |
+| Halaman admin lain | M4 | ⬜ |
+| Intro, Pathy, gamifikasi | M5 | ⬜ |
+| AI chatbot | M6 (tabel `chat_logs` sudah ada) | ⬜ |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Keputusan arsitektur
 
-## Security Vulnerabilities
+1. **Auth pakai Breeze** — menggantikan `auth_action.php`; bonus gratis: reset password email (fitur yang dulu ditunda), rate limiting login.
+2. **Skoring sebagai Service class** — logika bisnis terpisah dari controller, langsung teruji PHPUnit.
+3. **Model pakai Query Builder dulu** — query skoring kompleks dipertahankan identik; Eloquent relationship dianyam di M1+ per fitur.
+4. **Blade tanpa Inertia/Livewire** — SkillPath form-based; tidak menambah kompleksitas SPA.
+5. **Tabel `chat_logs` dibuat sejak M0** — tempat disiapkan untuk AI chatbot (M6) agar migration tidak dirombak nanti.
+6. **V2.6.6 tetap hidup** di `htdocs\skillpath_v266\` sebagai referensi & fallback demo; folder ini terpisah total, DB terpisah (`skillpath_v3`).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Sejarah masalah yang sudah mati di V3.0.0
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- BUG-001 V2.6.6 (dashboard 500 karena tabel `user_onboarding` hilang) → di Laravel, skema dijaga migration; `migrate:fresh --seed` selalu menghasilkan skema lengkap.
+- BUG-003 (file SQL berisi `USE skillpath_v24`) → tidak ada lagi file SQL manual; semua lewat migration.
+- Reset password email → Breeze menyediakan siap pakai.
