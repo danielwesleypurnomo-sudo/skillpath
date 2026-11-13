@@ -357,7 +357,6 @@ return new class extends Migration
             $t->unsignedInteger('profession_id');
             $t->unsignedInteger('skill_id');
             $t->string('source_note', 180)->nullable();
-            $t->primary(['source_id']);
             $t->foreign('profession_id')->references('profession_id')->on('professions')
               ->onUpdate('cascade')->onDelete('cascade');
             $t->foreign('skill_id')->references('skill_id')->on('skills')
