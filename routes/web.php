@@ -75,9 +75,18 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
 
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile', [\App\Http\Controllers\ProfileViewController::class, 'show'])->name('profile');
+    Route::post('/profile/update', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.update');
+    Route::patch('/profile', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.patch');
+    Route::delete('/profile', function (\Illuminate\Http\Request $request) {
+        $request->validateWithBag('userDeletion', [
+            'password' => ['required', 'current_password:web'],
+        ]);
+        $uid = auth()->id();
+        DB::table('users')->where('user_id', $uid)->delete();
+        auth()->logout();
+        return redirect('/')->with('flash_success', 'Akun berhasil dihapus.');
+    })->name('profile.destroy');
 });
 
 require __DIR__.'/auth.php';
@@ -133,11 +142,7 @@ Route::get('/mapping', function () {
     return view('mapping_stub')->with('breadcrumb', 'Riwayat Pemetaan');
 })->name('mapping');
 
-Route::post('/profile/update', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.update');
 
-    Route::get('/profile', function () {
-        return redirect()->route('profile.edit');
-    })->name('profile');
 });
 
 // =====================================================================

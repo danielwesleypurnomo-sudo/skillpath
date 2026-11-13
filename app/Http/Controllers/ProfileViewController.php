@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
-class ProfileController extends Controller
+class ProfileViewController extends Controller
 {
     public function show()
     {
@@ -24,7 +24,7 @@ class ProfileController extends Controller
             ->leftJoin('experience_tools as et', 'et.experience_id', '=', 'e.experience_id')
             ->leftJoin('tools as t', 't.tool_id', '=', 'et.tool_id')
             ->where('e.user_id', $userId)
-            ->groupBy('e.experience_id')
+            ->groupBy('e.experience_id', 'e.user_id', 'e.title', 'e.description', 'e.experience_type', 'e.institution', 'e.start_date', 'e.end_date', 'e.project_url', 'e.created_at', 'e.updated_at')
             ->orderByDesc('e.start_date')
             ->get([
                 'e.*',
