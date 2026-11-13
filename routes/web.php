@@ -114,6 +114,27 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/notifications', [HelpController::class, 'notifications'])->name('notifications');
     Route::get('/help', [HelpController::class, 'help'])->name('help');
+Route::get('/reflections', function () {
+    $uid = auth()->id();
+    $rows = DB::table('reflections')
+        ->join('professions', 'professions.profession_id', '=', 'reflections.profession_id')
+        ->where('reflections.user_id', $uid)
+        ->orderByDesc('reflections.updated_at')
+        ->get(['reflections.*', 'professions.title as profession_title']);
+    return view('reflections', compact('rows'))
+        ->with('pageTitle', 'Refleksi | SkillPath')->with('breadcrumb', 'Refleksi');
+})->name('reflections');
+
+Route::get('/experience-form', function () {
+    return view('experience_form_stub')->with('breadcrumb', 'Tambah Pengalaman');
+})->name('experience.form');
+
+Route::get('/mapping', function () {
+    return view('mapping_stub')->with('breadcrumb', 'Riwayat Pemetaan');
+})->name('mapping');
+
+Route::post('/profile/update', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.update');
+
     Route::get('/profile', function () {
         return redirect()->route('profile.edit');
     })->name('profile');
