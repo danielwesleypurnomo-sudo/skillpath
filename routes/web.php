@@ -81,3 +81,37 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// =====================================================================
+// V3.0.0 M1 — Routes halaman user (porting dari V2.6.6)
+// Semua memakai layout asli skillpath.blade.php + middleware auth
+// =====================================================================
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfessionsController;
+use App\Http\Controllers\BookmarkController;
+use App\Http\Controllers\LearningController;
+use App\Http\Controllers\LessonController;
+use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\HelpController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/professions', [ProfessionsController::class, 'index'])->name('professions');
+    Route::post('/professions', [ProfessionsController::class, 'index'])->name('professions.select');
+    Route::post('/bookmark', [BookmarkController::class, 'toggle'])->name('bookmark.toggle');
+    Route::get('/saved-professions', [\App\Http\Controllers\SavedProfessionsController::class, 'index'])->name('saved-professions');
+    Route::get('/compare', [\App\Http\Controllers\CompareController::class, 'index'])->name('compare');
+
+    Route::get('/learning', [LearningController::class, 'learning'])->name('learning');
+    Route::get('/lesson/{id}', [LearningController::class, 'lesson'])->name('lesson');
+    Route::post('/lesson/{id}', [LearningController::class, 'markLessonComplete'])->name('lesson.complete');
+    Route::get('/resources', [LearningController::class, 'resources'])->name('resources');
+    Route::get('/methodology', [LearningController::class, 'methodology'])->name('methodology');
+
+    Route::get('/assignments', [AssignmentController::class, 'assignments'])->name('assignments');
+    Route::get('/plans', [AssignmentController::class, 'plans'])->name('plans');
+
+    Route::get('/notifications', [HelpController::class, 'notifications'])->name('notifications');
+    Route::get('/help', [HelpController::class, 'help'])->name('help');
+});
