@@ -1,6 +1,6 @@
 # SkillPath V3.0.0 — Migrasi Laravel
 
-> Migrasi SkillPath dari PHP procedural (V2.6.6, `htdocs\skillpath_v266\`) ke **Laravel 12** ( skeleton 12 dipilih otomatis oleh composer `create-project`; prinsip yang direncanakan Laravel 11 tetap berlaku — PHP 8.2 sama, struktur ramping sama).
+> Migrasi SkillPath dari PHP procedural (V2.6.6, `htdocs\skillpath_v266\`) ke **Laravel 11.57** — sesuai komitmen versi awal; skeleton 12 dari `composer create-project` di-downgrade via `composer update` (terverifikasi: 35 test pass + smoke test login/admin).
 > Status milestone: **M0 selesai** ✅
 
 ---
