@@ -17,6 +17,11 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('university', 150)->nullable();
+            $table->string('study_program', 150)->nullable();
+            $table->text('about_me')->nullable();
+            $table->string('profile_photo')->nullable();
+            $table->enum('role', ['user', 'admin'])->default('user');
             $table->rememberToken();
             $table->timestamps();
         });
