@@ -82,6 +82,12 @@ return new class extends Migration
             $table->timestamp('created_at')->nullable()->useCurrent();
             $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
         });
+
+        // kolom Laravel standar yang dibutuhkan auth Breeze — additive ke skema native
+        Schema::table('users', function (Blueprint $table) {
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('remember_token', 100)->nullable();
+        });
     }
 
     public function down(): void
