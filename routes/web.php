@@ -114,4 +114,20 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/notifications', [HelpController::class, 'notifications'])->name('notifications');
     Route::get('/help', [HelpController::class, 'help'])->name('help');
+    Route::get('/profile', function () {
+        return redirect()->route('profile.edit');
+    })->name('profile');
+});
+
+// =====================================================================
+// V3.0.0 M2 — Routes Asesmen (porting dari assessment*.php V2.6.6)
+// =====================================================================
+use App\Http\Controllers\AssessmentController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/assessment', [AssessmentController::class, 'choice'])->name('assessment');
+    Route::post('/assessment', [AssessmentController::class, 'start'])->name('assessment.start');
+    Route::get('/assessment-take', [AssessmentController::class, 'take'])->name('assessment.take');
+    Route::post('/assessment-submit', [AssessmentController::class, 'submit'])->name('assessment.submit');
+    Route::get('/assessment-result', [AssessmentController::class, 'result'])->name('assessment.result');
 });
