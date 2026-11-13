@@ -3,8 +3,9 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+// V3.0.0 M0.5 — root = landing SkillPath (bukan welcome Laravel)
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing');
 });
 
 // V3.0.0 M0 — dashboard kosong sebagai titik start setelah login
