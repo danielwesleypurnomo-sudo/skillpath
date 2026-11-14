@@ -119,13 +119,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/methodology', [LearningController::class, 'methodology'])->name('methodology');
 
     Route::get('/assignments', [AssignmentController::class, 'assignments'])->name('assignments');
-    Route::get('/plans', [AssignmentController::class, 'plans'])->name('plans');
 
     Route::get('/notifications', [HelpController::class, 'notifications'])->name('notifications');
     Route::get('/help', [HelpController::class, 'help'])->name('help');
     Route::get('/reflections', [\App\Http\Controllers\ReflectionController::class, 'index'])->name('reflections');
     Route::post('/reflections', [\App\Http\Controllers\ReflectionController::class, 'store'])->name('reflections.store');
-    Route::post('/reflections/delete', [\App\Http\Controllers\ReflectionController::class, 'store'])->name('reflections.delete');
     Route::get('/experience-form', [\App\Http\Controllers\ExperienceController::class, 'form'])->name('experience.form');
     Route::post('/experience-form', [\App\Http\Controllers\ExperienceController::class, 'store'])->name('experience.store');
     Route::delete('/experience/{id}', [\App\Http\Controllers\ExperienceController::class, 'destroy'])->name('experience.destroy');

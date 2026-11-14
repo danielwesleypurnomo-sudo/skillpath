@@ -28,17 +28,4 @@ class AssignmentController extends Controller
             ->with('pageTitle', 'Rencana Belajar | SkillPath')->with('breadcrumb', 'Rencana Belajar');
     }
 
-    public function plans()
-    {
-        $uid = auth()->id();
-        $rows = DB::table('development_plans as d')
-            ->join('professions as p', 'p.profession_id', '=', 'd.profession_id')
-            ->join('skills as s', 's.skill_id', '=', 'd.skill_id')
-            ->where('d.user_id', $uid)
-            ->orderByDesc('d.updated_at')
-            ->get(['d.*', 'p.title as profession_title', 's.name as skill_name']);
-
-        return view('plans', compact('rows'))
-            ->with('pageTitle', 'Catatan Rencana Pribadi | SkillPath')->with('breadcrumb', 'Catatan Rencana');
-    }
 }

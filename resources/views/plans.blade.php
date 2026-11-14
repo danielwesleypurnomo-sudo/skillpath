@@ -1,5 +1,10 @@
-<section class="app-view"><div class="app-main">
-<main class="container-fluid p-3 p-lg-4">
+{{-- V3.0.0 M3 — Plans: wrapper dibersihkan, pakai layout skillpath --}}
+@extends('layouts.skillpath')
+
+@section('page_title', 'SkillPath')
+@section('breadcrumb', 'Rencana Pribadi')
+
+@section('content')
 <div class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex align-items-start justify-content-between flex-wrap gap-3"><div><span class="sp-eyebrow">REKOMENDASI BERDASARKAN UJIAN</span><h2 class="h5 mt-2">Tugas Belajar Otomatis</h2><p class="small text-secondary mb-0">Catatan manual bersifat opsional dan tidak memengaruhi skor ujian.</p></div><a class="btn btn-primary" href="{{ route('assignments') }}">Buka Rencana Belajar</a></div></div></div>
  <div class="sp-page-intro"><div><h1>Catatan Rencana Pribadi</h1><p>Susun tindakan belajar berdasarkan profesi yang sedang kamu eksplorasi. Status ini mencerminkan rencana pribadi, bukan penilaian kompetensi.</p></div><a class="btn btn-outline-primary" href="{{ route('profile') }}">Kembali ke Profil</a></div>
  @if(!$active && !$edit)<div class="sp-empty-panel"><h2>Pilih profesi terlebih dahulu</h2><p>Buat rencana setelah memilih profesi yang ingin dieksplorasi.</p><a class="btn btn-primary" href="{{ route('professions') }}">Jelajahi Profesi</a></div>@else
@@ -13,6 +18,6 @@
  </form></div></section></div><div class="col-xl-7"><section class="card sp-panel"><div class="card-body p-4"><div class="d-flex justify-content-between gap-2 align-items-center"><h2 class="h5 mb-0">Daftar Rencana</h2><span class="sp-count-badge">{{ $plans->count() }} rencana</span></div>
  @if(!$plans->count())<p class="text-secondary mt-3 mb-0">Belum ada rencana. Mulai dari satu tindakan yang realistis.</p>@endif
  @foreach($plans as $p)<article class="sp-plan-card"><div class="d-flex justify-content-between gap-2 flex-wrap"><div><div class="sp-eyebrow">{{ $p->profession_title }}{{ $p->skill_name ? ' · '.e($p->skill_name) : '' }}</div><h3 class="h6 mt-2 mb-1">{{ $p->title }}</h3></div><span class="sp-state sp-state-{{ $p->status }}">{{ ['planned'=>'Direncanakan','in_progress'=>'Dikerjakan','completed'=>'Selesai'][$p->status] }}</span></div><p class="small text-secondary mt-2 mb-2">{!! nl2br(e($p->action_note)) !!}</p>@if($p->target_date)<div class="small text-secondary"><i class="bi bi-calendar-event me-1"></i>Target: {{ \Carbon\Carbon::parse($p->target_date)->translatedFormat('d M Y') }}</div>@endif
- <div class="d-flex gap-2 mt-3 flex-wrap"><a href="plans.php?edit={{ (int)$p->plan_id }}" class="btn btn-sm btn-outline-primary">Edit</a>@if($p->status !== 'completed')<form method="post" action="{{ route('plans.store') }}">@csrf<input type="hidden" name="action" value="complete"><input type="hidden" name="plan_id" value="{{ (int)$p->plan_id }}"><button class="btn btn-sm btn-outline-success">Tandai Selesai</button></form>@endif<form method="post" action="{{ route('plans.store') }}" data-sp-confirm="Hapus rencana ini?" data-sp-confirm-intent="danger" data-sp-confirm-title="Konfirmasi Penghapusan" data-sp-confirm-cancel="Batal" data-sp-confirm-accept="Ya, Hapus">@csrf<input type="hidden" name="action" value="delete"><input type="hidden" name="plan_id" value="{{ (int)$p->plan_id }}"><button class="btn btn-sm btn-outline-danger">Hapus</button></form></div></article>@endforeach
+ <div class="d-flex gap-2 mt-3 flex-wrap"><a href="{{ route('plans', ['edit' => (int)$p->plan_id]) }}" class="btn btn-sm btn-outline-primary">Edit</a>@if($p->status !== 'completed')<form method="post" action="{{ route('plans.store') }}">@csrf<input type="hidden" name="action" value="complete"><input type="hidden" name="plan_id" value="{{ (int)$p->plan_id }}"><button class="btn btn-sm btn-outline-success">Tandai Selesai</button></form>@endif<form method="post" action="{{ route('plans.store') }}" data-sp-confirm="Hapus rencana ini?" data-sp-confirm-intent="danger" data-sp-confirm-title="Konfirmasi Penghapusan" data-sp-confirm-cancel="Batal" data-sp-confirm-accept="Ya, Hapus">@csrf<input type="hidden" name="action" value="delete"><input type="hidden" name="plan_id" value="{{ (int)$p->plan_id }}"><button class="btn btn-sm btn-outline-danger">Hapus</button></form></div></article>@endforeach
  </div></section></div></div>@endif
-</main></div></section>
+@endsection
