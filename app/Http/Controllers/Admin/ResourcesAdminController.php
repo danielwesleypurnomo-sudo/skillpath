@@ -99,10 +99,10 @@ class ResourcesAdminController extends Controller
         } else {
             $rows = DB::table('reference_resources as r')
                 ->join('professions as p', 'p.profession_id', '=', 'r.profession_id')
-                ->leftJoin('resource_skills as rs', 'rs.resource_id', '=', 'r.resource_id')
-                ->groupBy('r.resource_id', 'p.title')
+                ->selectRaw('r.*, p.title as profession_title,
+                    (SELECT COUNT(*) FROM resource_skills rs WHERE rs.resource_id=r.resource_id) AS skill_count')
                 ->orderBy('p.title')->orderBy('r.title')
-                ->get(['r.*', 'p.title as profession_title', DB::raw('COUNT(rs.skill_id) AS skill_count')]);
+                ->get();
         }
 
         return view('admin.resources', [

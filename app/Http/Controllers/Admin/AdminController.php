@@ -1,9 +1,10 @@
 <?php
 // V3.0.0 M4 — AdminController: porting dari admin/*.php V2.6.6 (index, legacy)
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 
 class AdminController extends Controller
 {
@@ -26,15 +27,13 @@ class AdminController extends Controller
         $icons = ['Profesi Aktif' => 'briefcase', 'Kompetensi' => 'diagram-3', 'Materi' => 'book', 'Soal' => 'clipboard-check', 'Ujian Selesai' => 'bar-chart'];
 
         $recentUsers = DB::table('users as u')
-            ->leftJoin('user_selected_professions as usp', function ($j) {
-                $j->on('usp.user_id', '=', 'u.user_id')->where('usp.is_active', 1);
-            })
-            ->leftJoin('professions as p', 'p.profession_id', '=', 'usp.profession_id')
+            ->selectRaw("u.user_id,u.name,u.email,u.created_at,
+                (SELECT p.title FROM user_selected_professions usp JOIN professions p ON p.profession_id=usp.profession_id
+                 WHERE usp.user_id=u.user_id AND usp.is_active=1 ORDER BY usp.selected_at DESC,usp.selection_id DESC LIMIT 1) AS active_profession")
             ->where('u.role', 'user')
-            ->groupBy('u.user_id', 'u.name', 'u.email', 'u.created_at')
             ->orderByDesc('u.created_at')->orderByDesc('u.user_id')
             ->limit(10)
-            ->get(['u.user_id', 'u.name', 'u.email', 'p.title as active_profession']);
+            ->get();
 
         return view('admin.dashboard', $this->withAdmin($request, 'dashboard', compact('counts', 'icons', 'recentUsers')));
     }

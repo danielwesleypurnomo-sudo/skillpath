@@ -88,6 +88,9 @@ class ProfessionsAdminController extends Controller
                 ->orderBy('p.title')->get();
         }
 
-        return view('admin.professions', $this->withAdmin($request, compact('formMode', 'row', 'cats', 'rows', 'id')));
+        return view('admin.professions', $this->withAdmin($request, array_merge([
+            'formMode' => $formMode, 'row' => $row, 'id' => $id,
+            'cats' => $cats ?? collect(), 'rows' => $rows ?? collect(),
+        ])));
     }
 }
