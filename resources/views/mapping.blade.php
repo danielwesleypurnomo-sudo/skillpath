@@ -5,10 +5,8 @@
 @section('breadcrumb', 'Hasil Pemetaan')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4"><a class="sp-link-back" href="{{ route('profile') }}"><i class="bi bi-arrow-left me-1"></i>Profil &amp; Riwayat</a><div class="alert alert-info">Pemetaan pengalaman hanya catatan eksplorasi. Hasil ujian tersedia pada <a href="{{ route('assessment') }}" class="alert-link">Asesmen &amp; Hasil</a>.</div>
-  <div class="mb-4"><h1 class="h2 fw-bold mb-1">Riwayat Pemetaan Pengalaman</h1><p class="text-secondary mb-0">Halaman ini menampilkan hubungan antara pengalaman lama dan daftar keterampilan. Untuk skala proyek ini, pemetaan bersifat informasional.</p>
+<a class="sp-link-back" href="{{ route('profile') }}"><i class="bi bi-arrow-left me-1"></i>Profil &amp; Riwayat</a><div class="alert alert-info">Pemetaan pengalaman hanya catatan eksplorasi. Hasil ujian tersedia pada <a href="{{ route('assessment') }}" class="alert-link">Asesmen &amp; Hasil</a>.</div>
+  <div class="mb-4"><h1 class="h2 fw-bold mb-1">Riwayat Pemetaan Pengalaman</h1><p class="text-secondary mb-0">Halaman ini menampilkan hubungan antara pengalaman lama dan daftar keterampilan. Untuk skala proyek ini, pemetaan bersifat informasional.</p></div>
   @if($active)
     @php($lastMapAss = DB::table('assessment_attempts')->where('user_id', auth()->id())->where('profession_id', $active->profession_id)->where('status', 'submitted')->orderByDesc('submitted_at')->orderByDesc('attempt_id')->limit(1)->first())
   @endif
@@ -67,7 +65,4 @@
       </div></section></div>
     </div>
   @endif
-</main>
-</div>
-</section>
 @endsection

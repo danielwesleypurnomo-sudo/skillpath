@@ -43,5 +43,5 @@
       </div>
       <div class="d-flex justify-content-end mt-4 gap-2"><a href="{{ route('profile') }}" class="btn btn-outline-secondary rounded-pill px-4">Batal</a><button class="btn btn-primary rounded-pill px-4">{{ $id ? 'Simpan Perubahan' : 'Simpan Pengalaman' }}</button></div>
     </form>
-  </div></div>
+  </div></div></div>
 @endsection

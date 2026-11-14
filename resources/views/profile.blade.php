@@ -5,9 +5,6 @@
 @section('breadcrumb', 'Profil & Riwayat')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4">
 
 @if($editMode)
   <a href="{{ route('profile') }}" class="back-button text-decoration-none mb-4">
@@ -91,7 +88,4 @@
 
   <section id="catatan-pribadi" class="card sp-panel mb-4 sp-profile-quicklinks"><div class="card-body p-4"><h2 class="h5 mb-3">Catatan &amp; Riwayat Lainnya</h2><div class="d-flex gap-2 flex-wrap"><a href="{{ route('reflections') }}" class="btn btn-outline-primary"><i class="bi bi-pencil-square me-1"></i>Refleksi</a><a href="{{ url('/experience-form') }}" class="btn btn-outline-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Pengalaman</a><a href="{{ url('/mapping') }}" class="btn btn-outline-secondary">Riwayat Pemetaan</a><a href="{{ route('plans') }}" class="btn btn-outline-secondary">Rencana Pribadi</a></div></div></section>
 @endif
-</main>
-</div>
-</section>
 @endsection

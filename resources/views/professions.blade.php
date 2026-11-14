@@ -4,9 +4,6 @@
 @section('breadcrumb', 'Jelajahi Profesi')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4">
   <div class="mb-4"><h1 class="h2 fw-bold mb-1">Jelajahi Profesi</h1><p class="text-secondary mb-0">Pilih satu dari profesi yang tersedia dan lihat kompetensi dasar yang akan dipelajari.</p></div>
 
   <form class="profession-filter-bar mb-4" method="get">
@@ -72,7 +69,4 @@
   </div>
 
   @if(!$professions->count())<div class="sp-empty-panel mt-3"><h2>Belum ada profesi yang cocok</h2><p>Coba ubah kata kunci atau kategori pencarian.</p>@if($q!==''||$category!=='')<a href="{{ route('professions') }}" class="btn btn-outline-primary">Hapus filter</a>@endif</div>@endif
-</main>
-</div>
-</section>
 @endsection

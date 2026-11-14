@@ -5,9 +5,7 @@
 @section('breadcrumb', 'Refleksi Saya')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4"><a class="sp-link-back" href="{{ route('profile') }}"><i class="bi bi-arrow-left me-1"></i>Profil &amp; Riwayat</a>
+<a class="sp-link-back" href="{{ route('profile') }}"><i class="bi bi-arrow-left me-1"></i>Profil &amp; Riwayat</a>
   <div class="mb-4"><h1 class="h2 fw-bold mb-1">Refleksi Saya</h1><p class="text-secondary mb-0">Catat pelajaran dan rencana pribadimu. Refleksi tidak mengubah skor ujian.</p></div>
 
   <div class="mb-3"><span class="sp-rhythm-mark"><i class="bi bi-calendar-week"></i> Ritme refleksi: {{ $rhythm }} minggu beruntun</span></div>
@@ -40,9 +38,6 @@
       @foreach($items as $r)
       <div class="reflection-item"><div class="item-top"><div><strong>{{ $r->title }}</strong><div class="text-secondary small">{{ \Carbon\Carbon::parse($r->created_at)->translatedFormat('d M Y') }}</div></div><div class="item-actions"><a class="small-btn text-decoration-none" href="{{ route('reflections', ['edit' => (int)$r->reflection_id]) }}">Edit</a><form method="post" action="{{ route('reflections.store') }}" data-sp-confirm="Hapus refleksi ini?" data-sp-confirm-intent="danger" data-sp-confirm-title="Konfirmasi Penghapusan" data-sp-confirm-cancel="Batal" data-sp-confirm-accept="Ya, Hapus">@csrf<input type="hidden" name="action" value="delete"><input type="hidden" name="reflection_id" value="{{ (int)$r->reflection_id }}"><button class="small-btn text-danger" type="submit">Hapus</button></form></div><div class="reflection-content">{{ nl2br(e($r->content)) }}</div>@if($r->development_note)<div class="reflection-note small"><strong>Catatan pengembangan:</strong> {{ $r->development_note }}</div>@endif</div>
       @endforeach
-    </div></div>
+    </div></div></div>
   @endif
-</main>
-</div>
-</section>
 @endsection

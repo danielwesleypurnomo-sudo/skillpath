@@ -5,9 +5,7 @@
 @section('breadcrumb', 'Beranda')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4 sp-new-dashboard">
+
   <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
     <div><h1 class="h2 fw-bold mb-1">Halo, {{ $user->name }}</h1><p class="text-secondary mb-0">Lihat hasil terakhirmu dan lanjutkan belajar.</p></div>
     <a class="btn btn-outline-primary sp-onboarding-reopen" href="{{ url('/dashboard?tutorial=1') }}"><i class="bi bi-play-circle me-1"></i>Panduan Singkat</a>
@@ -103,7 +101,4 @@
           </div>
         </div>
       </div>
-</main>
-</div>
-</section>
 @endsection

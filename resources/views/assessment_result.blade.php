@@ -4,9 +4,6 @@
 @section('breadcrumb', 'Hasil Asesmen')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4">
 <div class="sp-learn-hero"><span class="sp-eyebrow">HASIL {{ $attempt->package === 'A' ? 'ASESMEN AWAL' : 'TES ULANG' }}</span><h1>Hasil {{ $attempt->profession_title }}</h1><p>Skor per kompetensi beserta rekomendasi materi. Hasil Asesmen Awal tersimpan terpisah dari Tes Ulang.</p></div>
 <div class="alert alert-info sp-assessment-notice" role="note"><strong>Hasil tes pembelajaran SkillPath.</strong> Angka ini bukan tingkat profesional, sertifikasi, atau kredensial IBM. Materi dan soal masih perlu validasi pakar.</div>
 <div class="row g-3 mb-4">
@@ -40,7 +37,4 @@
 </div></details>
 
 <script>try { sessionStorage.removeItem('skillpath_answers_draft_{{ $attempt->attempt_id }}'); } catch (_) {}</script>
-</main>
-</div>
-</section>
 @endsection
