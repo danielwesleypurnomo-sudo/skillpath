@@ -27,7 +27,8 @@ if (! function_exists('sp_render_error_page')) {
             if ($statusCode === 405) header('Allow: POST');
         }
 
-        echo view('errors.skillpath', [
+        
+        echo view("errors.skillpath", [
             'statusCode' => $statusCode,
             'title' => $state[0],
             'desc' => $state[1],
