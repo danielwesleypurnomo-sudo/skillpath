@@ -17,9 +17,9 @@ class HelpController extends Controller
         $uid = auth()->id();
         $rows = DB::table('user_notifications')->where('user_id', $uid)
             ->orderByDesc('created_at')->limit(30)
-            ->get(['notification_id', 'type', 'title', 'message', 'is_read', 'created_at']);
+            ->get(['notification_id', 'type', 'title', 'message', 'read_at', 'created_at']);
         // tandai terbaca saat dibuka (perilaku V2.6.6)
-        DB::table('user_notifications')->where('user_id', $uid)->where('is_read', 0)->update(['is_read' => 1]);
+        DB::table('user_notifications')->where('user_id', $uid)->whereNull('read_at')->update(['read_at' => now()]);
 
         return view('notifications', compact('rows'))
             ->with('pageTitle', 'Notifikasi | SkillPath')->with('breadcrumb', 'Notifikasi');
