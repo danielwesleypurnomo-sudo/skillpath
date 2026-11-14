@@ -112,7 +112,7 @@ class DashboardController extends Controller
             ->where('attempt_id', $attemptId)
             ->groupBy('competency_code')
             ->orderBy('competency_code')
-            ->getRawOutput([
+            ->get([
                 'competency_code',
                 DB::raw('SUM(points_awarded) as earned'),
                 DB::raw('SUM(points_max) as max'),
