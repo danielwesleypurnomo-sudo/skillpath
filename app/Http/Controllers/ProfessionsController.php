@@ -102,8 +102,8 @@ class ProfessionsController extends Controller
     {
         try {
             DB::table('user_activity_events')->insert([
-                'user_id' => $userId, 'event_type' => $eventType,
-                'subject_type' => $subjectType, 'subject_id' => $subjectId,
+                'user_id' => $userId, 'event_name' => $eventType,
+                'entity_type' => $subjectType, 'entity_id' => $subjectId,
                 'occurred_at' => now(),
             ]);
         } catch (\Throwable $e) { /* logging gagal tidak menggagalkan aksi */ }

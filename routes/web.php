@@ -138,9 +138,7 @@ Route::get('/experience-form', function () {
     return view('experience_form_stub')->with('breadcrumb', 'Tambah Pengalaman');
 })->name('experience.form');
 
-Route::get('/mapping', function () {
-    return view('mapping_stub')->with('breadcrumb', 'Riwayat Pemetaan');
-})->name('mapping');
+Route::get('/mapping', [\App\Http\Controllers\MappingController::class, 'index'])->name('mapping');
 
 
 });
