@@ -33,7 +33,7 @@ class ReflectionController extends Controller
             $rhythm = $weeks->count();
         }
 
-        return view('reflections_full', compact(
+        return view('reflections', compact(
             'active', 'edit', 'editId', 'reflectionFormValues', 'items', 'rhythm'
         ))->with('pageTitle', 'SkillPath')->with('breadcrumb', 'Refleksi Saya');
     }

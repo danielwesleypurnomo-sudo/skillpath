@@ -123,20 +123,12 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/notifications', [HelpController::class, 'notifications'])->name('notifications');
     Route::get('/help', [HelpController::class, 'help'])->name('help');
-Route::get('/reflections', function () {
-    $uid = auth()->id();
-    $rows = DB::table('reflections')
-        ->join('professions', 'professions.profession_id', '=', 'reflections.profession_id')
-        ->where('reflections.user_id', $uid)
-        ->orderByDesc('reflections.updated_at')
-        ->get(['reflections.*', 'professions.title as profession_title']);
-    return view('reflections', compact('rows'))
-        ->with('pageTitle', 'Refleksi | SkillPath')->with('breadcrumb', 'Refleksi');
-})->name('reflections');
-
-Route::get('/experience-form', function () {
-    return view('experience_form_stub')->with('breadcrumb', 'Tambah Pengalaman');
-})->name('experience.form');
+    Route::get('/reflections', [\App\Http\Controllers\ReflectionController::class, 'index'])->name('reflections');
+    Route::post('/reflections', [\App\Http\Controllers\ReflectionController::class, 'store'])->name('reflections.store');
+    Route::post('/reflections/delete', [\App\Http\Controllers\ReflectionController::class, 'store'])->name('reflections.delete');
+    Route::get('/experience-form', function () {
+        return view('experience_form_stub')->with('breadcrumb', 'Tambah Pengalaman');
+    })->name('experience.form');
 
 Route::get('/mapping', [\App\Http\Controllers\MappingController::class, 'index'])->name('mapping');
 
