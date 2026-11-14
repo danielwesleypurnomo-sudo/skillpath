@@ -17,8 +17,17 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
         <link rel="stylesheet" href="/css/skillpath.css">
+        <link rel="stylesheet" href="/css/intro-loader.css">
+        <script>
+        (function(){try{
+            if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+            var p=new URLSearchParams(location.search);
+            if(p.get('intro')==='1'||(p.get('intro')!=='0'&&!sessionStorage.getItem('skillpath_intro_velocity_85s_seen_v1'))){document.documentElement.classList.add('sp-intro-pending')}
+        }catch(e){document.documentElement.classList.add('sp-intro-pending')}})();
+        </script>
     </head>
     <body>
+        @include('layouts.partials.intro-loader')
         @yield('content')
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
