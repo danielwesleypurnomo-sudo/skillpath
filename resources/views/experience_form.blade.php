@@ -5,10 +5,7 @@
 @section('breadcrumb', $id ? 'Edit Pengalaman' : 'Tambah Pengalaman')
 
 @section('content')
-<section class="app-view">
-<div class="app-main">
-<main class="container-fluid p-3 p-lg-4">
-  <a href="{{ route('profile') }}" class="back-button text-decoration-none mb-4"><span class="back-icon"><i class="bi bi-arrow-left"></i></span><span>Kembali</span></a>
+<a href="{{ route('profile') }}" class="back-button text-decoration-none mb-4"><span class="back-icon"><i class="bi bi-arrow-left"></i></span><span>Kembali</span></a>
   <div class="card border-0 shadow-sm"><div class="card-body p-4">
     <h1 class="h4 fw-bold">{{ $id ? 'Edit Pengalaman' : 'Tambah Pengalaman' }}</h1>
     <p class="text-secondary small">Tuliskan pengalaman sesuai aktivitas nyata yang pernah kamu jalani. Data ini menjadi konteks pemetaan, bukan penilaian keahlian.</p>
@@ -47,7 +44,4 @@
       <div class="d-flex justify-content-end mt-4 gap-2"><a href="{{ route('profile') }}" class="btn btn-outline-secondary rounded-pill px-4">Batal</a><button class="btn btn-primary rounded-pill px-4">{{ $id ? 'Simpan Perubahan' : 'Simpan Pengalaman' }}</button></div>
     </form>
   </div></div>
-</main>
-</div>
-</section>
 @endsection

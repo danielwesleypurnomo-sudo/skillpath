@@ -30,6 +30,7 @@
   @endif
 </head>
 <body>
+<section class="app-view">
 @if (session('flash_type'))
 <div class="sp-server-flash alert alert-{{ session('flash_type') }} alert-dismissible fade show" role="alert">
   {{ session('flash_message') }}
@@ -60,6 +61,7 @@
 </aside>
 
 {{-- ===== APP HEADER (porting persis dari layout.php 'app_header') ===== --}}
+<div class="app-main">
 <header class="app-header bg-white border-bottom d-flex justify-content-between align-items-center px-3 px-lg-4 sticky-top" aria-label="Kontrol akun dan tampilan">
   <div class="d-flex align-items-center">
     <button class="mobile-menu-button d-lg-none" type="button" id="mobileMenuToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
@@ -82,13 +84,14 @@
     </div>
   </div>
 </header>
-
-{{-- ===== KONTEN ===== --}}
-<main id="main-content">
+<main id="main-content" class="container-fluid p-3 p-lg-4">
   @yield('content')
 </main>
+</div>
 
 {{-- ===== FOOTER (porting persis dari layout.php 'footer') ===== --}}
+</div>
+</section>
 <footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath · Asesmen diagnostik internal.</div></footer>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
