@@ -10,7 +10,7 @@
     <h1 class="h4 fw-bold">{{ $id ? 'Edit Pengalaman' : 'Tambah Pengalaman' }}</h1>
     <p class="text-secondary small">Tuliskan pengalaman sesuai aktivitas nyata yang pernah kamu jalani. Data ini menjadi konteks pemetaan, bukan penilaian keahlian.</p>
 
-    <aside class="sp-pathy-card sp-pathy-compact" aria-label="Pesan dari Pathy"><img src="/assets/images/pathy/focus.png" alt="Pathy" class="sp-pathy-img"><div class="sp-pathy-copy"><p>Catat pengalaman yang benar-benar kamu jalani dan pilih aktivitas yang sesuai. Ini bukan penilaian kemampuanmu.</p></div></aside>
+    <aside class="sp-pathy-card sp-pathy-compact" aria-label="Pesan dari Pathy"><img src="/assets/images/pathy/animated/focus.gif" alt="Pathy" class="sp-pathy-img"><div class="sp-pathy-copy"><p>Catat pengalaman yang benar-benar kamu jalani dan pilih aktivitas yang sesuai. Ini bukan penilaian kemampuanmu.</p></div></aside>
 
     <form method="post" action="{{ route('experience.store') }}">
       @csrf

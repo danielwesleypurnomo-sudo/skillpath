@@ -20,7 +20,7 @@
   @else
     <div class="sp-context-banner"><div><h2 class="h5 mb-1">{{ $active->title }}</h2><p class="mb-0">Pemetaan ini hanya menunjukkan keterkaitan data pengalaman yang kamu catat. Bukan penilaian kompetensi.</p></div></div>
     <div class="mt-3 mb-3">
-      <aside class="sp-pathy-card" aria-label="Pesan dari Pathy"><img src="/assets/images/pathy/{{ ($coverage['total'] > 0 && $coverage['reflected'] === $coverage['total']) ? 'celebrate' : 'greeting' }}.png" alt="Pathy" class="sp-pathy-img"><div class="sp-pathy-copy">
+      <aside class="sp-pathy-card" aria-label="Pesan dari Pathy"><img src="/assets/images/pathy/animated/{{ ($coverage['total'] > 0 && $coverage['reflected'] === $coverage['total']) ? 'celebrate' : 'greeting' }}.gif" alt="Pathy" class="sp-pathy-img"><div class="sp-pathy-copy">
       @if($coverage['total'] > 0 && $coverage['reflected'] === $coverage['total'])
         <p>Wah, semua keterampilan di peta ini sudah punya kaitan dengan pengalamanmu! Mau coba eksplorasi profesi lain juga?</p>
         <a class="sp-pathy-link" href="{{ route('professions') }}">Jelajahi profesi lain</a>

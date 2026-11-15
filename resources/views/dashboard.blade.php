@@ -19,7 +19,7 @@
         @if ($activeLearning)<p class="mb-3"><span class="sp-code-pill"><i class="bi bi-briefcase me-1"></i>{{ $activeLearning->title }}</span> <a class="small text-decoration-none ms-2" href="{{ route('professions') }}">Ubah profesi</a></p>@elseif($active)<p class="text-secondary small">Profesi lama yang dipilih sudah diarsipkan. Pilih salah satu dari profesi yang tersedia aktif.</p>@endif
         <div class="d-flex gap-2 flex-wrap"><a href="{{ $nextLink }}" class="btn btn-primary">{{ $nextLabel }} <i class="bi bi-arrow-right ms-1"></i></a><a href="{{ route('learning') }}" class="btn btn-outline-primary">Materi Belajar</a>@if($lastAssessment)<a class="btn btn-outline-secondary" href="{{ url('/assessment-result?id='.$lastAssessment->attempt_id) }}">Hasil Terakhir</a>@endif</div>
       </div>
-      <div class="col-lg-4 text-center"><img src="/assets/images/pathy/focus.png" alt="Pathy sedang fokus" style="width: 180px; max-width: 100%;"></div>
+      <div class="col-lg-4 text-center"><img src="/assets/images/pathy/animated/focus.gif" alt="Pathy sedang fokus" style="width: 180px; max-width: 100%;"></div>
     </div>
   </div></section>
   <div class="row g-3 mb-4 sp-new-stat">
@@ -42,9 +42,8 @@
     <div class="col-xl-5"><section class="card sp-panel h-100"><div class="card-body p-4">
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3"><h2 class="h5 fw-bold mb-0">Rencana Belajar</h2><a href="{{ route('assignments') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a></div>
       @if($nextLessons->count())
-        @foreach($nextLessons as $lesson)<a class="sp-assignment-link mb-2" href="{{ url('/lesson?id='.rawurlencode($lesson->lesson_code)) }}"><div><strong>{{ $lesson->lesson_title }}</strong><div class="text-secondary small">{{ $lesson->competency_title }}</div></div><i class="bi bi-arrow-right"></i></a>@endforeach
+        @foreach($nextLessons as $lesson)<a class="sp-assignment-link mb-2" href="{{ route('lesson', ['id' => $lesson->lesson_code]) }}"><div><strong>{{ $lesson->lesson_title }}</strong><div class="text-secondary small">{{ $lesson->competency_title }}</div></div><i class="bi bi-arrow-right"></i></a>@endforeach
       @else<p class="text-secondary">Belum ada tugas belajar aktif. Rekomendasi muncul setelah kamu menyelesaikan asesmen.</p>@endif
-      <a href="{{ route('professions') }}" class="small text-decoration-none d-inline-block mt-2">Jelajahi profesi lainnya</a>
     </div></section></div>
   </div>
   <section class="card sp-panel mb-4"><div class="card-body p-4"><h2 class="h5 fw-bold mb-3">Tahapan Belajarmu</h2><div class="row g-3">

@@ -1054,6 +1054,11 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
    hanya aktif bila OS user dark. Sekarang berlaku saat data-bs-theme="dark" apapun OS. */
 [data-theme="dark"] .sp-learn-hero, [data-bs-theme="dark"] .sp-learn-hero {background:linear-gradient(120deg,#182a4c,#10223b);color:#f1f7ff;border-color:#314e72}
 [data-theme="dark"] .sp-learn-hero p,[data-bs-theme="dark"] .sp-learn-hero p {color:#b4c9e9}
+html[data-bs-theme="dark"] .sp-eyebrow{color:#93C5FD}
+/* V3.0.0 — ikon kotak statistik terlihat jelas di dark mode */
+html[data-bs-theme="dark"] .stat-icon{background:#1D2B43;color:#7DD3FC}
+html[data-bs-theme="dark"] .stat-icon.sky{background:#10223B;color:#38BDF8}
+html[data-bs-theme="dark"] .stat-icon.green{background:#0F2A1E;color:#4ADE80}
 [data-theme="dark"] .sp-competency-tile,[data-bs-theme="dark"] .sp-competency-tile,
 [data-theme="dark"] .sp-assess-choice,[data-bs-theme="dark"] .sp-assess-choice,
 [data-theme="dark"] .sp-answer-choice,[data-bs-theme="dark"] .sp-answer-choice,
