@@ -96,6 +96,7 @@ class AssessmentController extends Controller
                 'stem_snapshot' => $q->stem, 'option_a_snapshot' => $q->option_a,
                 'option_b_snapshot' => $q->option_b, 'option_c_snapshot' => $q->option_c,
                 'option_d_snapshot' => $q->option_d, 'correct_option_snapshot' => $q->correct_option,
+                'explanation_snapshot' => $q->explanation,
                 'points_max' => $q->points,
             ];
         }
