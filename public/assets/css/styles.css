@@ -70,7 +70,7 @@ h1,h2,h3,h4,h5,h6,.btn,.nav-item,.brand-tagline,.section-kicker,.page-kicker,.ba
 .auth-tabs{background:#F1F5F9}
 .auth-tabs .nav-link{color:#64748B;border-radius:.85rem}
 .auth-tabs .nav-link.active{background:white;color:var(--sp-blue);box-shadow:0 5px 14px rgba(15,76,129,.07)}
-.app-view{display:grid;grid-template-columns:250px 1fr}
+.app-view{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
 .sidebar{
   min-height:100vh;position:sticky;top:0;
   height:100vh;background:linear-gradient(180deg,#F8FAFC,#F1F5F9);border-right:1px solid #E5E7EB
