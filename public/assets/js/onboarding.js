@@ -24,9 +24,9 @@ document.addEventListener('DOMContentLoaded', function () {
   ];  let current = Math.max(0, Math.min(4, parseInt(root.dataset.onboardingStep || '0', 10)));
 
   async function save(action, step) {
-    const body = new URLSearchParams({ action, csrf_token: csrf });
+    const body = new URLSearchParams({ action, _token: csrf });
     if (typeof step === 'number') body.set('step', String(step));
-    const response = await fetch('actions/onboarding_action.php', {
+    const response = await fetch('/onboarding', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' },
       body: body.toString(),
