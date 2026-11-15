@@ -523,6 +523,9 @@ html[data-bs-theme="dark"] .profile-photo-preview{border-color:#2B3C52}
   .profile-photo-editor{align-items:flex-start;flex-direction:column}
 }
 .profession-filter-bar{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1rem;align-items:stretch}
+/* V3.0.0 — override native V2.6.6 (styles.css:975): cari 63 : kategori 35 */
+.profession-filter-bar{grid-template-columns:minmax(0,63fr) minmax(0,35fr);gap:1.5rem}
+@media (max-width:767.98px){.profession-filter-bar{grid-template-columns:minmax(0,1fr);gap:.75rem}}
 .profession-search-group,
 .profession-category-group{min-width:0}
 .profession-search-input{height:100%}
@@ -548,6 +551,17 @@ html[data-bs-theme="dark"] .profile-photo-preview{border-color:#2B3C52}
 }
 html[data-bs-theme="dark"] .search-prefix{background:#0B1725;border-color:#2B3C52;color:#7F93AA}
 html[data-bs-theme="dark"] .profession-category-select{color:#D8E4F0}
+/* V3.0.0 — dark eksplisit untuk filter profesi (menang atas rule light apa pun) */
+html[data-bs-theme="dark"] .profession-search-input .form-control,
+html[data-bs-theme="dark"] .profession-search-input .search-prefix,
+html[data-bs-theme="dark"] .profession-category-select{
+  background-color:#0B1725;border-color:#2B3C52;color:#D8E4F0
+}
+html[data-bs-theme="dark"] .profession-search-input .form-control::placeholder{color:#60738B}
+html[data-bs-theme="dark"] .profession-search-input .form-control:focus,
+html[data-bs-theme="dark"] .profession-category-select:focus{
+  background-color:#0D1B2B;color:#EDF6FF;border-color:#3B82F6;box-shadow:0 0 0 .25rem rgba(37,99,235,.15)
+}
 html[data-bs-theme="dark"] .profession-search-input:focus-within .search-prefix,
 html[data-bs-theme="dark"] .profession-search-input:focus-within .form-control{
   border-color:#3B82F6
