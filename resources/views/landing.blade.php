@@ -136,7 +136,7 @@
       <div class="row g-4 align-items-start">
         <div class="col-lg-5"><span class="section-kicker">FAQ</span><h2 id="faq-heading" class="landing-faq-heading fw-bold">Pertanyaan yang sering muncul</h2></div>
         <div class="col-lg-7"><div class="accordion landing-faq-accordion" id="publicFaq">
-          @foreach ([['Apa yang bisa saya lakukan di SkillPath?', 'Kamu bisa memilih profesi, belajar melalui materi SkillPath, dan mengikuti ujian internal untuk melihat skor kompetensi dasar.'], ['Apakah SkillPath memberikan sertifikasi resmi IBM?', 'Tidak. Nilai berasal dari ujian internal SkillPath yang mengacu pada topik katalog IBM SkillsBuild; ini bukan sertifikasi atau kredensial IBM.'], ['Apakah saya harus memiliki pengalaman kerja?', 'Tidak. Kamu dapat mengikuti materi dan ujian dasar tanpa pengalaman kerja sebelumnya.'], ['Apa yang dilakukan setelah ujian?', 'SkillPath menampilkan skor tiap kompetensi, menugaskan materi untuk diperkuat, dan menyimpan riwayat di profilmu.']] as $i => $faq)
+          @foreach ([['Apa yang bisa saya lakukan di SkillPath?', 'Kamu bisa memilih profesi, belajar melalui materi SkillPath, mengikuti Asesmen Awal, lalu mendapat rekomendasi belajar dari hasilmu.'], ['Apakah SkillPath memberikan sertifikasi resmi IBM?', 'Tidak. Nilai berasal dari ujian internal SkillPath yang mengacu pada topik pembelajaran IBM SkillsBuild. Hasil bukan sertifikasi IBM atau prediksi kesiapan kerja.'], ['Apakah saya harus memiliki pengalaman kerja?', 'Tidak. Kamu dapat mengikuti materi dan ujian dasar meskipun belum pernah magang. Pengalaman dan refleksi tetap fitur tambahan, bukan sumber nilai ujian.'], ['Apa yang dilakukan setelah ujian?', 'SkillPath menampilkan skor tiap kompetensi, menugaskan materi sesuai kelemahan, lalu menyediakan Tes Ulang dengan soal berbeda.']] as $i => $faq)
             <div class="accordion-item"><h3 class="accordion-header" id="public-faq-heading-{{ $i }}"><button class="accordion-button {{ $i === 0 ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#public-faq-{{ $i }}" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="public-faq-{{ $i }}">{{ $faq[0] }}</button></h3><div id="public-faq-{{ $i }}" class="accordion-collapse collapse {{ $i === 0 ? 'show' : '' }}" aria-labelledby="public-faq-heading-{{ $i }}" data-bs-parent="#publicFaq"><div class="accordion-body">{{ $faq[1] }}</div></div></div>
           @endforeach
         </div></div>
@@ -144,11 +144,6 @@
     </section>
   </main>
 
-  <footer class="border-top py-4">
-    <div class="container-xxl d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span class="small text-secondary">© 2026 D'Information System Community — SkillPath · V3.0.0 Migrasi Laravel</span>
-      <span class="small text-secondary">Jelajahi • Uji • Pelajari • Tingkatkan</span>
-    </div>
-  </footer>
+      <footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath · Asesmen diagnostik internal.</div></footer>
 </section>
 @endsection
