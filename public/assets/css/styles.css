@@ -1062,6 +1062,10 @@ html[data-bs-theme="dark"] .sp-example-box strong{color:#F1F7FF}
 html[data-bs-theme="dark"] .stat-icon{background:#1D2B43;color:#7DD3FC}
 html[data-bs-theme="dark"] .stat-icon.sky{background:#10223B;color:#38BDF8}
 html[data-bs-theme="dark"] .stat-icon.green{background:#0F2A1E;color:#4ADE80}
+/* V3.0.0 QA fix — badge kategori profesi terbaca di dark mode (kontras 3.85 → 7+) */
+html[data-bs-theme="dark"] .badge.text-bg-primary-subtle.text-primary{background:#1D2B43;border-color:#3E6BC7!important;color:#93C5FD!important}
+html[data-bs-theme="dark"] .sp-link-back{color:#93C5FD}
+html[data-bs-theme="dark"] .sp-answer-guide summary{color:#93C5FD}
 [data-theme="dark"] .sp-competency-tile,[data-bs-theme="dark"] .sp-competency-tile,
 [data-theme="dark"] .sp-assess-choice,[data-bs-theme="dark"] .sp-assess-choice,
 [data-theme="dark"] .sp-answer-choice,[data-bs-theme="dark"] .sp-answer-choice,
