@@ -68,6 +68,6 @@
             </div>
         </nav>
 
-        <footer class="text-center py-3 sp-footer">SkillPath V3.0.0 · Migrasi Laravel · M0.5</footer>
+        <footer class="text-center py-3 sp-footer">© 2026 SkillPath</footer>
     </body>
 </html>

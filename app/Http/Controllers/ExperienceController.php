@@ -69,8 +69,8 @@ class ExperienceController extends Controller
                     'title' => $validated['title'],
                     'experience_type' => $validated['experience_type'],
                     'institution' => $validated['institution'],
-                    'start_date' => $validated['start_date'] ?: null,
-                    'end_date' => $validated['end_date'] ?: null,
+                    'start_date' => $validated['start_date'] ?? null,
+                    'end_date' => $validated['end_date'] ?? null,
                     'description' => $validated['description'] ?? null,
                     'project_url' => $validated['project_url'] ?? null,
                     'updated_at' => now(),
@@ -83,8 +83,8 @@ class ExperienceController extends Controller
                     'title' => $validated['title'],
                     'experience_type' => $validated['experience_type'],
                     'institution' => $validated['institution'],
-                    'start_date' => $validated['start_date'] ?: null,
-                    'end_date' => $validated['end_date'] ?: null,
+                    'start_date' => $validated['start_date'] ?? null,
+                    'end_date' => $validated['end_date'] ?? null,
                     'description' => $validated['description'] ?? null,
                     'project_url' => $validated['project_url'] ?? null,
                     'created_at' => now(), 'updated_at' => now(),
@@ -104,6 +104,10 @@ class ExperienceController extends Controller
             DB::rollBack();
             throw $e;
         }
+
+        // Badge otomatis (native: experience_action.php sp_sync_achievements + JEMBATAN)
+        \App\Services\GamificationService::sync($userId);
+        \App\Services\GamificationService::award($userId, 'JEMBATAN');
 
         return redirect()->route('profile')->with('flash_success', 'Pengalaman berhasil disimpan.');
     }

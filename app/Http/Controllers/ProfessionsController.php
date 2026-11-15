@@ -30,6 +30,9 @@ class ProfessionsController extends Controller
                 try {
                     $this->createNotification($userId, 'activity_success', 'Profesi aktif diperbarui', 'Pilihan profesi aktifmu berhasil diperbarui.', 'profession', $professionId);
                 } catch (\Throwable $e) { /* notifikasi gagal tidak menggagalkan pilihan */ }
+
+                // Badge otomatis (native: professions.php → gamification, TIGA_ARAH via sync)
+                \App\Services\GamificationService::sync($userId);
             } catch (\Throwable $e) {
                 DB::rollBack();
                 throw $e;

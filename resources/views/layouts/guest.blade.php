@@ -26,7 +26,7 @@
                 </div>
             </div>
 
-            <p class="mt-4 sp-footer mb-0">SkillPath V3.0.0 · Migrasi Laravel</p>
+            <p class="mt-4 sp-footer mb-0">© 2026 SkillPath</p>
         </div>
     </body>
 </html>

@@ -79,6 +79,10 @@ class ReflectionController extends Controller
             $this->createNotification($userId, 'activity_success', 'Refleksi berhasil disimpan',
                 'Refleksi "' . $title . '" sudah tersimpan.', 'reflection', $newId);
         } catch (\Throwable $e) { /* ignore */ }
+
+        // Badge otomatis (native: reflection_action.php → gamification)
+        \App\Services\GamificationService::sync($userId);
+
         return redirect()->route('reflections')->with('flash_success', 'Refleksi berhasil disimpan.');
     }
 
