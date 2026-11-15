@@ -85,4 +85,5 @@
     </div></div></div>
     <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4"><h2 class="h5">Portofolio Pribadi</h2><p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat</p></div></div></div>
   </div>
+@endif
 @endsection
