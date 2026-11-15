@@ -83,7 +83,18 @@
         <div><span>Tentang Saya</span><strong>{{ $user->about_me ?: '-' }}</strong></div>
       </div>
     </div></div></div>
-    <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4"><h2 class="h5">Portofolio Pribadi</h2><p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat</p></div></div></div>
+    <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4">
+<h2 class="h5">Portofolio Pribadi</h2>
+<p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat — pengalaman bersifat opsional dan tidak memengaruhi nilai ujian.</p>
+@if ($experiences->count())
+<div class="mt-3 d-grid gap-2">
+@foreach ($experiences as $exp)
+<div class="border rounded-3 p-3"><div class="d-flex justify-content-between align-items-start gap-2"><div><strong>{{ $exp->title }}</strong><div class="small text-secondary">{{ $exp->experience_type }} · {{ $exp->institution }}</div></div><a class="small-btn text-decoration-none" href="{{ route('experience.form', ['id' => $exp->experience_id]) }}">Edit</a></div></div>
+@endforeach
+<div><a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Tambah pengalaman</a></div>
+</div>
+@endif
+</div></div></div>
   </div>
 @endif
 @endsection
