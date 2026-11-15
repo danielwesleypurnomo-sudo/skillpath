@@ -1055,6 +1055,9 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 [data-theme="dark"] .sp-learn-hero, [data-bs-theme="dark"] .sp-learn-hero {background:linear-gradient(120deg,#182a4c,#10223b);color:#f1f7ff;border-color:#314e72}
 [data-theme="dark"] .sp-learn-hero p,[data-bs-theme="dark"] .sp-learn-hero p {color:#b4c9e9}
 html[data-bs-theme="dark"] .sp-eyebrow{color:#93C5FD}
+/* V3.0.0 — contoh penerapan/target belajar terlihat di dark mode (sebelumnya kotak putih) */
+html[data-bs-theme="dark"] .sp-example-box{background:#12223A;border-left-color:#3B82F6;color:#D8E4F0}
+html[data-bs-theme="dark"] .sp-example-box strong{color:#F1F7FF}
 /* V3.0.0 — ikon kotak statistik terlihat jelas di dark mode */
 html[data-bs-theme="dark"] .stat-icon{background:#1D2B43;color:#7DD3FC}
 html[data-bs-theme="dark"] .stat-icon.sky{background:#10223B;color:#38BDF8}

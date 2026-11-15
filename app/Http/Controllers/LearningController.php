@@ -66,11 +66,17 @@ class LearningController extends Controller
         $request->validate(['action' => 'required|in:complete']);
         $uid = auth()->id();
         try {
-            DB::table('assessment_lesson_progress')->insertOrIgnore([
-                'user_id' => $uid, 'lesson_code' => $id, 'completed_at' => now(),
-            ]);
-        } catch (\Throwable $e) { /* ignore */ }
-        return redirect()->route('lesson', ['id' => rawurlencode($id)]);
+            DB::table('assessment_lesson_progress')->updateOrInsert(
+                ['user_id' => $uid, 'lesson_code' => $id],
+                ['completed_at' => now()]
+            );
+            // Native parity (lesson.php): tandai tugas belajar yang ditugaskan menjadi selesai
+            DB::table('assessment_assignments')
+                ->where('user_id', $uid)->where('lesson_code', $id)->where('status', 'assigned')
+                ->update(['status' => 'completed', 'completed_at' => now()]);
+        } catch (\Throwable $e) { report($e); }
+
+        return redirect()->route('assignments')->with('flash_success', 'Materi ditandai selesai. Lanjutkan materi berikutnya di Rencana Belajarmu.');
     }
 
     public function resources(Request $request)

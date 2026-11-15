@@ -14,7 +14,7 @@
 @endphp
 
 @section('content')
-<div class="sp-page-intro"><div><a class="small text-decoration-none" href="{{ route('learning', ['profession_id' => $comp->profession_id ?? null]) }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke Materi Belajar</a><p class="sp-eyebrow mt-3 mb-1">{{ $lesson->competency_code }} · {{ $comp->title ?? '' }}</p><h1>{{ $lesson->title }}</h1><p>Profesi: {{ $profession->title ?? '-' }}</p></div><span class="badge {{ $isDone ? 'text-bg-success' : 'text-bg-secondary' }} align-self-start">{{ $isDone ? 'Ditandai selesai' : 'Belum selesai' }}</span></div>
+<div class="sp-page-intro"><div><a class="small text-decoration-none" href="{{ route('assignments') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke Rencana Belajar</a><p class="sp-eyebrow mt-3 mb-1">{{ $lesson->competency_code }} · {{ $comp->title ?? '' }}</p><h1>{{ $lesson->title }}</h1><p>Profesi: {{ $profession->title ?? '-' }}</p></div><span class="badge {{ $isDone ? 'text-bg-success' : 'text-bg-secondary' }} align-self-start">{{ $isDone ? 'Ditandai selesai' : 'Belum selesai' }}</span></div>
 <div class="row g-4">
   <div class="col-xl-8"><article class="card sp-panel"><div class="card-body p-4 p-lg-5 sp-lesson-copy">
     <h2 class="h5">Materi pembelajaran</h2><p>{!! nl2br(e($lesson->content)) !!}</p>
@@ -32,7 +32,7 @@
     <h2 class="h5 mt-4">Latihan mandiri</h2><p>{!! nl2br(e($lesson->practice_prompt)) !!}</p>
     <details class="sp-answer-guide"><summary>Lihat panduan pembahasan latihan</summary><p class="mt-2 mb-0">{!! nl2br(e($lesson->practice_guidance)) !!}</p></details>
     <hr>
-    <form method="post" action="{{ route('lesson.complete', ['id' => $lesson->lesson_code]) }}">@csrf<input type="hidden" name="action" value="complete"><button class="btn btn-primary" type="submit">{{ $isDone ? 'Tandai ulang' : 'Tandai selesai' }}</button><a class="btn btn-outline-secondary ms-2" href="{{ route('assignments') }}">Lihat Rencana Belajar</a></form>
+    <form method="post" action="{{ route('lesson.complete', ['id' => $lesson->lesson_code]) }}">@csrf<input type="hidden" name="action" value="complete"><button class="btn btn-primary" type="submit">{{ $isDone ? 'Sudah selesai ✓' : 'Tandai materi selesai' }}</button><a class="btn btn-outline-secondary ms-2" href="{{ route('assignments') }}">Kembali ke Rencana Belajar</a></form>
   </div></article></div>
   <div class="col-xl-4"><aside class="card sp-panel"><div class="card-body p-4">
     <h2 class="h6">Dasar penyusunan materi</h2>
