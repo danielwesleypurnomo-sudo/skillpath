@@ -33,7 +33,9 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            // V3.0.0 — aturan identik V2.6.6 (functions.php: password_is_valid):
+            // minimal 8 karakter, huruf besar, huruf kecil, angka
+            'password' => ['required', 'confirmed', Rules\Password::defaults(), 'min:8', 'regex:/[A-Z]/', 'regex:/[a-z]/', 'regex:/[0-9]/'],
         ]);
 
         $user = User::create([
