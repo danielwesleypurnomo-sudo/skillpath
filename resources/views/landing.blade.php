@@ -51,17 +51,16 @@
           <div class="hero-preview-wrap">
             <article class="card border-0 shadow-lg hero-preview-card" aria-label="Contoh kompetensi yang dinilai">
               <div class="card-body p-4">
-                <span class="preview-eyebrow">CONTOH PROFESI</span>
-                <h2 class="h3 mt-2 mb-2">{{ $landingPreview->title ?? 'Jelajahi Profesi' }}</h2>
+                                <h2 class="h3 mt-2 mb-2">{{ $landingPreview->title ?? 'Jelajahi Profesi' }}</h2>
                 <p class="text-secondary preview-intro">Pelajari tiga kompetensi dasar sebelum atau sesudah asesmen awal.</p>
                 @foreach ($previewSkills as $skill)
-                  <div class="preview-skill-item"><span class="preview-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span><div><strong>{{ $skill }}</strong><span class="d-block small text-secondary">Materi dan latihan tersedia</span></div></div>
+                  <div class="preview-skill-item"><span class="preview-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span><div><strong>{{ $skill }}</strong></div></div>
                 @endforeach
                 @if (! $previewSkills)<p class="text-secondary small">Katalog kompetensi akan segera tersedia.</p>@endif
               </div>
             </article>
             <aside class="sp-pathy-card" aria-label="Pesan dari Pathy" data-pathy-expression="greeting">
-              <span class="sp-pathy-picture"><img class="sp-pathy-art" src="/images/pathy/greeting.png" alt="Pathy, maskot SkillPath"></span>
+              <span class="sp-pathy-picture"><img class="sp-pathy-art" src="/images/pathy/animated/greeting.gif" alt="Pathy, maskot SkillPath"></span>
               <div class="sp-pathy-copy">
                 @if ($isAdmin)
                   <p>Hai, Admin! Kamu bisa memperbarui konten dari panel admin.</p>
@@ -90,8 +89,7 @@
     <section class="container-xxl py-5 sp-landing-professions" aria-labelledby="landing-professions-heading">
       <span class="section-kicker">KATALOG PROFESI</span>
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div><h2 id="landing-professions-heading" class="landing-section-heading fw-bold mt-3">Pilih profesi untuk memulai</h2><p class="text-secondary mb-0">Tiap profesi memiliki tiga kompetensi dasar dengan materi dan soal masing-masing.</p></div>
-        <a class="btn btn-outline-primary rounded-pill px-4" href="{{ $ctaHref }}">{{ $isLoggedIn ? 'Lanjutkan' : 'Lihat Semua Profesi' }}</a>
+        <div><h2 id="landing-professions-heading" class="landing-section-heading fw-bold mt-3">Pilih profesi dan mulai belajar sesuai kebutuhanmu.</h2><p class="text-secondary">Pilih profesi untuk melihat kompetensi dan materi belajarnya.</p></div>
       </div>
       @if ($landingFeatured->count())
         <div class="row g-3">
