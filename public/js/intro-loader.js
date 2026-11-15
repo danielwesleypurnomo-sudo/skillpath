@@ -4,7 +4,7 @@
   const ROOT = document.documentElement;
   const SELECTOR = '#sp-intro';
   const KEY = 'skillpath_intro_velocity_85s_seen_v1';
-  const TOTAL_MS = 8500;
+  const TOTAL_MS = 4700;
   const EXIT_MS = 850;
   const INTRO_MS = TOTAL_MS - EXIT_MS;
   let frame = 0, started = 0, done = false, exiting = false, rafPrev = 0;
@@ -63,8 +63,8 @@
     // Momentum spring: the animated mascot catches up to a gently moving target.
     const dt = clamp((now - (rafPrev || now)) / 16.667, .25, 2.2);
     rafPrev = now;
-    const activation = clamp((elapsed - 2600) / 780, 0, 1);
-    const settle = clamp((INTRO_MS - elapsed) / 850, 0, 1);
+    const activation = clamp((elapsed - 1430) / 430, 0, 1);
+    const settle = clamp((INTRO_MS - elapsed) / 470, 0, 1);
     const targetY = activation * settle * (Math.sin(elapsed / 680) * 4 - 1);
     mascotVelocity = (mascotVelocity + (targetY - mascotY) * .042 * dt) * Math.pow(.85, dt);
     mascotY += mascotVelocity * dt;

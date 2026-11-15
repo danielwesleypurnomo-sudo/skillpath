@@ -26,10 +26,9 @@
       <p class="spi-sub">Jelajahi profesi, uji kemampuan dasar, dan mulai belajar.</p>
     </div>
     <div class="spi-progress" aria-label="Progres animasi pembuka">
-      <div class="spi-progress-meta"><span>ANIMASI PEMBUKA</span><span class="spi-progress-number" aria-hidden="true">0%</span></div>
+      <div class="spi-progress-meta"><span>LOADING...</span><span class="spi-progress-number" aria-hidden="true">0%</span></div>
       <div class="spi-progress-track"><div class="spi-progress-fill"></div></div>
     </div>
   </div>
-  <div class="spi-footer"><span>Animasi pembuka sekitar 8,5 detik</span><button type="button" data-skip-intro>Lewati animasi <span aria-hidden="true">↗</span></button></div>
 </div>
 <script src="/js/intro-loader.js" defer></script>

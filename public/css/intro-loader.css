@@ -14,49 +14,45 @@ html:not(.sp-intro-pending) #sp-intro{display:none!important}
 #sp-intro .spi-orbit::before,#sp-intro .spi-orbit::after{content:"";position:absolute;border-radius:50%;}
 #sp-intro .spi-orbit::before{inset:11%;border:1px dashed rgba(4,183,99,.115)}
 #sp-intro .spi-orbit::after{inset:25%;border:1px solid rgba(13,95,221,.11)}
-#sp-intro.is-playing .spi-orbit{animation:spi-orbit-breathe 7.5s ease-in-out both}
+#sp-intro.is-playing .spi-orbit{animation:spi-orbit-breathe 4.12s ease-in-out both}
 @keyframes spi-orbit-breathe{0%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-12deg)}35%{opacity:1}75%{opacity:1}100%{opacity:.52;transform:translate(-50%,-50%) scale(1.1) rotate(27deg)}}
 #sp-intro .spi-orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#06bc66;box-shadow:0 0 0 8px rgba(6,188,102,.10);left:50%;top:50%;opacity:.55;pointer-events:none;transform:translate(300px,0)}
 #sp-intro .spi-shell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,940px);padding:44px 20px 62px;z-index:2;text-align:center;transform:translateY(-5px)}
 #sp-intro .spi-eyebrow{display:flex;gap:11px;align-items:center;color:#527293;letter-spacing:.22em;font-size:10px;font-weight:800;margin:0 0 24px;text-transform:uppercase;opacity:0}
 #sp-intro .spi-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#08bd61;box-shadow:0 0 0 6px rgba(8,189,97,.10)}
-#sp-intro.is-playing .spi-eyebrow{animation:spi-soft-rise .85s .17s cubic-bezier(.18,.78,.22,1) forwards}
+#sp-intro.is-playing .spi-eyebrow{animation:spi-soft-rise 0.47s 0.09s cubic-bezier(.18,.78,.22,1) forwards}
 #sp-intro .spi-logo-wrap{width:min(77vw,510px);height:clamp(90px,15vw,142px);display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;opacity:0;transform:translate3d(0,20px,0) scale(.87);filter:blur(8px);will-change:transform,opacity,filter}
 #sp-intro .spi-logo{display:block;width:100%;height:auto;object-fit:contain;max-height:100%;filter:drop-shadow(0 8px 13px rgba(9,58,134,.035))}
-#sp-intro.is-playing .spi-logo-wrap{animation:spi-logo-impact 1.2s .35s cubic-bezier(.18,1.1,.26,1) both}
+#sp-intro.is-playing .spi-logo-wrap{animation:spi-logo-impact 0.66s 0.19s cubic-bezier(.18,1.1,.26,1) both}
 @keyframes spi-logo-impact{0%{opacity:0;transform:translate3d(-70px,14px,0) scale(.81);filter:blur(12px)}60%{opacity:1;filter:blur(0)}76%{transform:translate3d(9px,-1px,0) scale(1.018)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
 #sp-intro .spi-logo-shine{position:absolute;pointer-events:none;top:9%;bottom:8%;left:-15%;width:17%;transform:skew(-22deg) translateX(-500%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),rgba(255,255,255,.7),rgba(255,255,255,.07),transparent);opacity:0;mix-blend-mode:screen}
-#sp-intro.is-playing .spi-logo-shine{animation:spi-shine 1.15s 1.25s cubic-bezier(.2,.85,.2,1) both}
+#sp-intro.is-playing .spi-logo-shine{animation:spi-shine 0.63s 0.69s cubic-bezier(.2,.85,.2,1) both}
 @keyframes spi-shine{0%{opacity:0;transform:skew(-22deg) translateX(-500%)}18%{opacity:.85}85%{opacity:.8}100%{opacity:0;transform:skew(-22deg) translateX(900%)}}
 #sp-intro .spi-mascot-stage{height:218px;position:relative;width:290px;display:flex;align-items:center;justify-content:center;margin-top:2px;margin-bottom:4px;opacity:0;transform:translateY(37px) scale(.65);will-change:transform}
-#sp-intro.is-playing .spi-mascot-stage{animation:spi-mascot-bounce 1.85s 1.28s cubic-bezier(.18,.9,.25,1.1) both}
+#sp-intro.is-playing .spi-mascot-stage{animation:spi-mascot-bounce 1.02s 0.70s cubic-bezier(.18,.9,.25,1.1) both}
 @keyframes spi-mascot-bounce{0%{opacity:0;transform:translateY(54px) scale(.72) rotate(-4deg)}58%{opacity:1;transform:translateY(-9px) scale(1.035) rotate(1.8deg)}79%{transform:translateY(3px) scale(.99) rotate(-.8deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 #sp-intro .spi-halo{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:205px;height:205px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(0,179,101,.10),rgba(0,153,224,.07) 53%,transparent 73%);filter:blur(1px)}
 #sp-intro .spi-mascot-motion{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;will-change:transform}
 #sp-intro .spi-pathy{width:290px;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 20px 19px rgba(19,61,127,.09))}
 #sp-intro .spi-shadow{position:absolute;width:106px;height:10px;background:rgba(10,53,110,.095);border-radius:50%;filter:blur(8px);bottom:0;left:50%;transform:translateX(-50%);opacity:.6}
 #sp-intro .spi-message{opacity:0;transform:translateY(16px);margin:6px 0 0}
-#sp-intro.is-playing .spi-message{animation:spi-soft-rise 1s 3.1s cubic-bezier(.2,.8,.2,1) both}
+#sp-intro.is-playing .spi-message{animation:spi-soft-rise 0.55s 1.71s cubic-bezier(.2,.8,.2,1) both}
 #sp-intro .spi-title{margin:0;font-size:clamp(21px,3.3vw,35px);font-weight:800;line-height:1.3;letter-spacing:-.055em;color:#0b2c63}
 #sp-intro .spi-sub{font-size:clamp(12px,1.55vw,14px);color:#6f8196;font-weight:500;line-height:1.7;margin:10px 0 0}
 #sp-intro .spi-progress{width:min(76vw,350px);margin-top:29px;opacity:0;transform:translateY(10px)}
-#sp-intro.is-playing .spi-progress{animation:spi-soft-rise .9s 3.35s ease forwards}
+#sp-intro.is-playing .spi-progress{animation:spi-soft-rise 0.50s 1.84s ease forwards}
 #sp-intro .spi-progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#7085a2;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:10px}
 #sp-intro .spi-progress-track{height:5px;overflow:hidden;background:#e8eff7;border-radius:99px;position:relative}
 #sp-intro .spi-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1559db,#05a3e0 49%,#08bd61);box-shadow:0 0 14px rgba(0,169,145,.32);will-change:width;position:relative}
 #sp-intro .spi-progress-fill::after{content:"";position:absolute;right:0;top:50%;width:10px;height:10px;border-radius:50%;background:#0bbb71;transform:translate(45%,-50%);box-shadow:0 0 0 5px rgba(8,187,113,.12),0 0 18px rgba(8,187,113,.33)}
-#sp-intro .spi-footer{position:absolute;bottom:clamp(18px,4.5vh,44px);left:0;right:0;z-index:4;display:flex;justify-content:center;align-items:center;gap:22px;font-size:11px;color:#8190a3;opacity:0}
-#sp-intro.is-playing .spi-footer{animation:spi-soft-rise .9s 2.85s ease forwards}
-#sp-intro .spi-footer button{border:1px solid #e3e9f2;border-radius:100px;padding:9px 16px;min-height:37px;background:rgba(255,255,255,.85);font:inherit;font-size:11px;font-weight:700;color:#33609d;cursor:pointer;transition:background .2s,transform .2s}
-#sp-intro .spi-footer button:hover{background:#e8f4ff;transform:translateY(-2px)}
-#sp-intro .spi-footer button:focus-visible{outline:3px solid #1976f5;outline-offset:3px}
+
 @keyframes spi-soft-rise{to{opacity:1;transform:translateY(0)}}
 /* At 7.65s the introductory layer slides away, finishing at 8.5s. */
 #sp-intro.is-exiting{transform:translate3d(0,-106%,0);transition:transform .85s cubic-bezier(.83,0,.18,1);pointer-events:none}
 #sp-intro.is-exiting .spi-shell{animation:spi-exit-shell .72s ease-in both}
 @keyframes spi-exit-shell{to{transform:translateY(-28px) scale(.98);opacity:.4}}
 #sp-intro.is-exiting .spi-wash{opacity:.45}
-@media(max-width:600px){#sp-intro .spi-shell{padding:44px 17px 88px;transform:translateY(-8px)}#sp-intro .spi-mascot-stage{width:235px;height:189px}#sp-intro .spi-pathy{width:250px}#sp-intro .spi-orbit{width:390px;height:390px}#sp-intro .spi-eyebrow{font-size:9px;letter-spacing:.12em;margin-bottom:14px}#sp-intro .spi-message{margin-top:0}#sp-intro .spi-progress{margin-top:24px}#sp-intro .spi-footer{flex-direction:column;gap:5px;bottom:16px}}
+@media(max-width:600px){#sp-intro .spi-shell{padding:44px 17px 88px;transform:translateY(-8px)}#sp-intro .spi-mascot-stage{width:235px;height:189px}#sp-intro .spi-pathy{width:250px}#sp-intro .spi-orbit{width:390px;height:390px}#sp-intro .spi-eyebrow{font-size:9px;letter-spacing:.12em;margin-bottom:14px}#sp-intro .spi-message{margin-top:0}#sp-intro .spi-progress{margin-top:24px}}
 @media(max-height:650px){#sp-intro .spi-shell{padding-top:8px;padding-bottom:35px}#sp-intro .spi-mascot-stage{height:155px}#sp-intro .spi-pathy{width:215px}#sp-intro .spi-progress{margin-top:18px}#sp-intro .spi-title{font-size:clamp(19px,3vw,30px)}#sp-intro .spi-eyebrow{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){#sp-intro,#sp-intro *{animation:none!important;transition:none!important}#sp-intro{display:none!important}html.sp-intro-pending,html.sp-intro-pending body{overflow:auto!important}}
 
