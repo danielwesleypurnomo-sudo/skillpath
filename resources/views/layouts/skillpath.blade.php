@@ -65,7 +65,6 @@
 <header class="app-header bg-white border-bottom d-flex justify-content-between align-items-center px-3 px-lg-4 sticky-top" aria-label="Kontrol akun dan tampilan">
   <div class="d-flex align-items-center">
     <button class="mobile-menu-button d-lg-none" type="button" id="mobileMenuToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
-    <span class="text-secondary small ms-2">@yield('breadcrumb', 'SkillPath')</span>
   </div>
   <div class="d-flex align-items-center gap-2">
     <a href="{{ route('notifications') }}" class="theme-toggle d-inline-flex align-items-center justify-content-center" aria-label="Lihat notifikasi" title="Notifikasi"><i class="bi bi-bell"></i></a>
@@ -92,7 +91,7 @@
 {{-- ===== FOOTER (porting persis dari layout.php 'footer') ===== --}}
 </div>
 </section>
-<footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath · Asesmen diagnostik internal.</div></footer>
+<footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath</div></footer>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/assets/js/feedback.js"></script>
