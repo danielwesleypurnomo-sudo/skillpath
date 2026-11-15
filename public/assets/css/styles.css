@@ -416,9 +416,10 @@ html[data-bs-theme="dark"] .mobile-menu-button{background:#0E1B2A;border-color:#
 .mobile-sidebar-overlay{
   position:fixed;inset:0;background:rgba(15,23,42,.42);
   z-index:1035;backdrop-filter:blur(2px);opacity:0;
-  pointer-events:none;transition:opacity .2s ease
+  pointer-events:none;transition:opacity .2s ease;
+  display:none;visibility:hidden
 }
-.mobile-sidebar-overlay.show{opacity:1;pointer-events:auto}
+.mobile-sidebar-overlay.show{opacity:1;pointer-events:auto;display:block;visibility:visible}
 
 @media (max-width:991.98px){
   .app-view{display:block}
@@ -1057,6 +1058,8 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-nav-secondary-label {font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7889a3;}
 .sp-new-stat .stat-icon{margin-bottom:.65rem;}
 .sp-new-dashboard .sp-panel{min-height:100%;}
+/* V3.0.0 — link tugas belajar tinggi natural (height:100% membuat 3 link meluap di luar kartu) */
+.sp-new-dashboard .sp-assignment-link{height:auto}
 .sp-profile-quicklinks .btn{white-space:normal;}
 .sp-landing-metrics .sp-landing-metric p{margin-bottom:0;}
 

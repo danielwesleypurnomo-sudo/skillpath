@@ -83,7 +83,7 @@
     </div>
   </div>
 </header>
-<main id="main-content" class="container-fluid p-3 p-lg-4">
+<main id="main-content" class="container-fluid p-3 p-lg-4 @if(request()->routeIs('dashboard'))sp-new-dashboard @endif">
   @yield('content')
 </main>
 </div>
