@@ -1053,3 +1053,26 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-question-card legend{line-height:1.55}
 .sp-answer-choice{border-radius:12px}
 @media(max-width:575px){.sp-result-score{font-size:3.25rem}.sp-assess-choice{padding:16px}}
+
+/* V3.0.0 — tutorial gaya game: spotlight item sidebar yang ditunjuk */
+.sidebar .nav-item.sp-tutorial-target{
+  position:relative;
+  background:#EAF2FF;
+  color:var(--sp-blue);
+  box-shadow:0 0 0 2px #2563EB inset;
+  animation:sp-tutorial-pulse 1.6s ease-in-out infinite;
+}
+.sidebar .nav-item.sp-tutorial-target::after{
+  content:"\F138"; /* bi-arrow-right-circle */
+  font-family:"bootstrap-icons";
+  margin-left:auto;
+  font-size:1rem;
+  animation:sp-tutorial-pulse 1.6s ease-in-out infinite;
+}
+@keyframes sp-tutorial-pulse{
+  0%,100%{box-shadow:0 0 0 2px #2563EB inset}
+  50%{box-shadow:0 0 0 3px #60A5FA inset}
+}
+@media (prefers-reduced-motion: reduce){
+  .sidebar .nav-item.sp-tutorial-target{animation:none}
+}
