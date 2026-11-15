@@ -1,85 +1,98 @@
-# SkillPath V3.0.0 — Migrasi Laravel
+# SkillPath V3 (Laravel)
 
-> Migrasi SkillPath dari PHP procedural (V2.6.6, `htdocs\skillpath_v266\`) ke **Laravel 11.57** — sesuai komitmen versi awal; skeleton 12 dari `composer create-project` di-downgrade via `composer update` (terverifikasi: 35 test pass + smoke test login/admin).
-> Status milestone: **M0 selesai** ✅
+Pengembangan ulang aplikasi web SkillPath (porting 1:1 dari versi native PHP V2.6.6) ke framework Laravel 11. Fungsi, halaman, dan perilaku identik dengan versi asli — lihat laporan kelompok untuk detail fitur.
 
----
+## Persyaratan
 
-## Setup (untuk anggota tim lain)
+| Komponen | Versi |
+|---|---|
+| PHP | ^8.2 (disediakan XAMPP 8.2+) |
+| MySQL / MariaDB | 8.x / MariaDB (XAMPP) |
+| Composer | 2.x |
+| Browser | modern (desktop / mobile) |
 
-Prasyarat: XAMPP (Apache+MySQL), PHP 8.2 di `C:\xampp\php`, Composer 2.8 (`C:\xampp\php\composer.phar`), Node 24 (untuk build Breeze — sudah built di repo ini).
+## Langkah instalasi (XAMPP, Windows)
 
-```bash
-# 1. Database
-mysql -u root -e "CREATE DATABASE IF NOT EXISTS skillpath_v3 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+1. **Nyalakan Apache & MySQL** melalui XAMPP Control Panel.
 
-# 2. Install dependencies
-C:/xampp/php/php.exe C:/xampp/php/composer.phar install
-npm install && npm run build
+2. **Letakkan project** di mana saja, misal `C:\xampp\htdocs\skillpath-v3`.
 
-# 3. Konfigurasi .env (sudah tersedia di repo, sesuaikan bila perlu)
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=skillpath_v3
-DB_USERNAME=root
-DB_PASSWORD=
+3. **Install dependensi:**
+   ```bash
+   composer install
+   ```
 
-# 4. Migrasi + seed
-php artisan migrate:fresh --seed
+4. **Buat file `.env`** (salin dari contoh):
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan bagian database bila perlu:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=skillpath_v3_laravel
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-# 5. Jalankan
-php artisan serve    # http://127.0.0.1:8000
+5. **Buat database kosong** melalui phpMyAdmin atau CLI:
+   ```sql
+   CREATE DATABASE skillpath_v3_laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+6. **Buat struktur tabel + isi data demo:**
+   ```bash
+   php artisan migrate          --force
+   php artisan db:seed --class=NativeDataSeeder --force
+   ```
+   `NativeDataSeeder` mengisi seluruh data demo native V2.6.6 (13 akun, 240 soal, 30 materi, 15 kompetensi, riwayat pengalaman/refleksi/ujian, achievements, notifikasi). Seeder ini idempoten — aman dijalankan ulang.
+
+7. **Jalankan server:**
+   ```bash
+   php artisan serve
+   ```
+   Buka `http://127.0.0.1:8000`.
+
+## Akun demo
+
+| Email | Password | Peran |
+|---|---|---|
+| `admin@skillpath.local` | `AdminSkillPath123` | Administrator |
+| `skillpath.demo01@gmail.com` | `SkillPathDemo2026!` | Mahasiswa (profil kosong — mulai dari awal) |
+| `skillpath.demo02@gmail.com` | `SkillPathDemo2026!` | Mahasiswa (Data Analyst — punya riwayat) |
+| `alex@gmail.com` | `alex12345` | Mahasiswa (akun lama) |
+
+10 akun demo berpola `skillpath.demoNN@gmail.com` (NN=01..10), password sama `SkillPathDemo2026!`.
+
+## Struktur penting
+
+```
+app/Http/Controllers/          25 controller (user + Auth + Admin/)
+resources/views/               19 view user + 14 view admin + layout
+routes/web.php                 semua route (group auth + is_admin)
+database/migrations/           skema native V2.6.6 sebagai sumber kebenaran
+database/skillpath_v266_data.sql   dump data demo (dipakai NativeDataSeeder)
+database/seeders/NativeDataSeeder.php
+public/assets/css/styles.css   CSS asli V2.6.6 (tidak diubah)
+public/assets/js/              app.js, intro-loader.js, onboarding.js, feedback.js
 ```
 
-## Akun demo (identik dengan V2.6.6)
+## Pengujian
 
-| Akun | Email | Password |
-|---|---|---|
-| Admin | `admin@skillpath.local` | `AdminSkillPath123` |
-| Alex (narrative) | `alex@gmail.com` | `alex12345` |
-| Demo 01–10 | `skillpath.demo01@gmail.com` … `skillpath.demo10@gmail.com` | `SkillPathDemo2026!` |
+```bash
+php artisan test
+```
+Test suite menggunakan database terpisah `skillpath_v3_test` (lihat `phpunit.xml`) sehingga data dev tidak terganggu. Pastikan database tersebut ada:
+```sql
+CREATE DATABASE IF NOT EXISTS skillpath_v3_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-## Milestone
+## Catatan teknis
 
-| M | Isi | Status |
-|---|---|---|
-| **M0** | Fondasi: Breeze auth, migration 42 tabel SkillPath (33 domain + 9 framework), seeder akun+master data, IsAdmin middleware, AssessmentService, 10 PHPUnit test skoring, dashboard kosong | ✅ |
-| M1 | Jelajahi Profesi + Materi Belajar (read-only) | ⬜ |
-| M2 | Asesmen (start/submit/skor/pembahasan) — port AssessmentService penuh | ⬜ |
-| M3 | Rencana Belajar, pengalaman, refleksi, bookmark (CRUD) | ⬜ |
-| M4 | Admin panel (master data, bank soal, hasil ujian, analitik) + gamifikasi (badge, onboarding) | ⬜ |
-| M5 | Intro, Pathy kontekstual, dark mode, error pages, polish | ⬜ |
-| M6 | AI chatbot (tabel `chat_logs` sudah dibuat di M0 sebagai placeholder) | ⬜ |
-
-## Peta migrasi V2.6.6 → Laravel (terus diperbarui per milestone)
-
-| V2.6.6 (PHP procedural) | Laravel V3.0.0 | Status |
-|---|---|---|
-| `config/bootstrap.php` (PDO, session, guard) | Bootstrap Laravel + middleware | ✅ built-in |
-| `includes/functions.php` — e(), flash(), redirect(), verify_csrf() | Blade `{{ }}`, session flash, `redirect()`, `@csrf` | ✅ built-in |
-| `require_login()` / `require_admin()` | Middleware `auth` / `is_admin` (alias di `bootstrap/app.php`) | ✅ M0 |
-| `includes/assessment.php` (skoring) | `app/Services/AssessmentService.php` + 10 PHPUnit test | ✅ M0 |
-| Skema 33 tabel (`database/skillpath_v266_FRESH_INSTALL_LENGKAP.sql`) | Migration `2026_11_13_000001_create_skillpath_core_tables.php` (33 tabel + FK identik) | ✅ M0 |
-| Seed akun + master data | `SkillPathCoreSeeder` | ✅ M0 (soal A/B 240 butir & attempt naratif diimpor di M2) |
-| `login.php` + `auth_action.php` | Breeze `Auth/AuthenticatedSessionController` | ✅ M0 |
-| `dashboard.php`, `admin/index.php` | Route `/dashboard`, `/admin` + Blade views | ✅ M0 (kosong) |
-| Halaman user lain (profesi, materi, asesmen, dst.) | M1–M3 | ⬜ |
-| Halaman admin lain | M4 | ⬜ |
-| Intro, Pathy, gamifikasi | M5 | ⬜ |
-| AI chatbot | M6 (tabel `chat_logs` sudah ada) | ⬜ |
-
-## Keputusan arsitektur
-
-1. **Auth pakai Breeze** — menggantikan `auth_action.php`; bonus gratis: reset password email (fitur yang dulu ditunda), rate limiting login.
-2. **Skoring sebagai Service class** — logika bisnis terpisah dari controller, langsung teruji PHPUnit.
-3. **Model pakai Query Builder dulu** — query skoring kompleks dipertahankan identik; Eloquent relationship dianyam di M1+ per fitur.
-4. **Blade tanpa Inertia/Livewire** — SkillPath form-based; tidak menambah kompleksitas SPA.
-5. **Tabel `chat_logs` dibuat sejak M0** — tempat disiapkan untuk AI chatbot (M6) agar migration tidak dirombak nanti.
-6. **V2.6.6 tetap hidup** di `htdocs\skillpath_v266\` sebagai referensi & fallback demo; folder ini terpisah total, DB terpisah (`skillpath_v3`).
-
-## Sejarah masalah yang sudah mati di V3.0.0
-
-- BUG-001 V2.6.6 (dashboard 500 karena tabel `user_onboarding` hilang) → di Laravel, skema dijaga migration; `migrate:fresh --seed` selalu menghasilkan skema lengkap.
-- BUG-003 (file SQL berisi `USE skillpath_v24`) → tidak ada lagi file SQL manual; semua lewat migration.
-- Reset password email → Breeze menyediakan siap pakai.
+- Skema database **persis sama** dengan native V2.6.6 (PK `user_id`, kolom `password_hash`, `role` enum) — bukan skema default Laravel.
+- Login/logout, registrasi, reset password memakai Breeze yang diadaptasi ke kolom native.
+- Panel admin dilindungi middleware `is_admin` (pengganti `require_admin()`).
+- Halaman error (400/403/404/405/419/500/503) memakai tampilan Pathy native (`app/support/sp_error_pages.php`).
+- Intro animasi Pathy 8,5 detik tampil sekali per sesi di landing, menghormati `prefers-reduced-motion`.
