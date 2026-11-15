@@ -23,6 +23,7 @@
           <li class="nav-item"><a class="nav-link" href="#features">Fitur</a></li>
           <li class="nav-item"><a class="nav-link" href="#how">Cara Kerja</a></li>
           <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti mode terang atau gelap" title="Ganti tampilan"><i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i><i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i></button></li>
           @if ($isLoggedIn)
             <li class="nav-item"><a class="btn btn-primary rounded-pill px-4 landing-nav-cta" href="{{ $ctaHref }}"><i class="bi {{ $ctaIcon }} me-2"></i>{{ $ctaText }}</a></li>
           @else
@@ -144,6 +145,6 @@
     </section>
   </main>
 
-      <footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath · Asesmen diagnostik internal.</div></footer>
+      <footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath</div></footer>
 </section>
 @endsection
