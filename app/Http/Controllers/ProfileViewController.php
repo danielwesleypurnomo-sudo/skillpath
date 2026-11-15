@@ -32,12 +32,6 @@ class ProfileViewController extends Controller
                 DB::raw("GROUP_CONCAT(DISTINCT t.name ORDER BY t.name SEPARATOR ' || ') as tools"),
             ]);
 
-        $reflections = DB::table('reflections')
-            ->join('professions', 'professions.profession_id', '=', 'reflections.profession_id')
-            ->where('reflections.user_id', $userId)
-            ->orderByDesc('reflections.updated_at')
-            ->get(['reflections.*', 'professions.title as profession_title']);
-
         $attempts = DB::table('assessment_attempts as a')
             ->join('professions as p', 'p.profession_id', '=', 'a.profession_id')
             ->where('a.user_id', $userId)->where('a.status', 'submitted')
@@ -46,7 +40,7 @@ class ProfileViewController extends Controller
 
         $editMode = request()->input('edit') === '1';
 
-        return view('profile', compact('user', 'badges', 'experiences', 'reflections', 'attempts', 'editMode'))
+        return view('profile', compact('user', 'badges', 'experiences', 'attempts', 'editMode'))
             ->with('pageTitle', 'Profil & Riwayat | SkillPath')->with('breadcrumb', 'Profil & Riwayat');
     }
 

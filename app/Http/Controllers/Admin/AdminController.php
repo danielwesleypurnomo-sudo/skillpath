@@ -45,8 +45,7 @@ class AdminController extends Controller
             ->selectRaw("u.user_id,u.name,u.email,u.university,u.study_program,u.role,u.created_at,
                 (SELECT p.title FROM user_selected_professions usp JOIN professions p ON p.profession_id=usp.profession_id
                  WHERE usp.user_id=u.user_id AND usp.is_active=1 ORDER BY usp.selected_at DESC,usp.selection_id DESC LIMIT 1) AS active_profession,
-                (SELECT COUNT(*) FROM experiences ex WHERE ex.user_id=u.user_id) AS experience_count,
-                (SELECT COUNT(*) FROM reflections rf WHERE rf.user_id=u.user_id) AS reflection_count");
+                (SELECT COUNT(*) FROM experiences ex WHERE ex.user_id=u.user_id) AS experience_count");
         if ($q !== '') {
             $query->where(function ($w) use ($q) {
                 $w->where('u.name', 'like', "%$q%")->orWhere('u.email', 'like', "%$q%");

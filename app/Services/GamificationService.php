@@ -36,41 +36,14 @@ class GamificationService
         return true;
     }
 
-    /** Sinkronisasi badge otomatis (native: sp_sync_achievements). */
+    /** Sinkronisasi badge otomatis (native: sp_sync_achievements) — badge refleksi dihapus dari konsep V3. */
     public static function sync(int $userId): void
     {
         $experienceCount = (int) DB::table('experiences')->where('user_id', $userId)->count();
         if ($experienceCount > 0) self::award($userId, 'LANGKAH_PERTAMA');
         if ($experienceCount >= 5) self::award($userId, 'KOLEKTOR_KONTEKS');
 
-        $reflectionCount = (int) DB::table('reflections')->where('user_id', $userId)->count();
-        if ($reflectionCount > 0) self::award($userId, 'PERENUNG');
-
         $professions = (int) DB::table('user_selected_professions')->where('user_id', $userId)->distinct('profession_id')->count('profession_id');
         if ($professions >= 3) self::award($userId, 'TIGA_ARAH');
-
-        if (self::hasTwoAdjacentWeeks(self::reflectionWeeks($userId))) {
-            self::award($userId, 'RITME_REFLEKSI');
-        }
-    }
-
-    /** Minggu (ISO) yang memiliki refleksi — native: sp_reflection_weeks. */
-    public static function reflectionWeeks(int $userId): array
-    {
-        $rows = DB::table('reflections')
-            ->where('user_id', $userId)
-            ->whereNotNull('created_at')
-            ->selectRaw("DISTINCT YEARWEEK(created_at, 3) as yw")
-            ->orderBy('yw')->get();
-        return $rows->map(fn ($r) => (int) $r->yw)->all();
-    }
-
-    /** Dua minggu beruntun — native: sp_has_two_adjacent_weeks. */
-    public static function hasTwoAdjacentWeeks(array $weeks): bool
-    {
-        foreach ($weeks as $yw) {
-            if (in_array($yw + 1, $weeks, true)) return true;
-        }
-        return false;
     }
 }

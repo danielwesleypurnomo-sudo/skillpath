@@ -32,7 +32,6 @@ class ProfessionsAdminController extends Controller
                     if (DB::table('development_plans')->where('profession_id', $deleteId)->count() > 0) {
                         throw new \DomainException('Profesi tidak dapat dihapus karena masih digunakan dalam rencana pengembangan pengguna. Arsipkan atau ubah rencana tersebut terlebih dahulu.');
                     }
-                    DB::table('reflections')->where('profession_id', $deleteId)->delete();
                     DB::table('user_selected_professions')->where('profession_id', $deleteId)->delete();
                     DB::table('professions')->where('profession_id', $deleteId)->delete();
                     DB::commit();
