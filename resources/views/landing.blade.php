@@ -39,8 +39,8 @@
       <div class="row align-items-center gy-5 py-lg-5">
         <div class="col-lg-7">
           <span class="brand-tagline d-inline-flex px-3 py-2 rounded-pill mb-4">Jelajahi • Uji • Pelajari • Tingkatkan</span>
-          <h1 id="landing-hero-heading" class="display-2 fw-bold hero-title landing-hero-title">Kenali kemampuan dasarmu. <span class="hero-title-accent">Tentukan langkah belajar berikutnya.</span></h1>
-          <p class="lead text-secondary mt-4 hero-copy">Pilih profesi, kerjakan Asesmen Awal, lalu pelajari materi sesuai hasil. Semuanya dalam satu peta belajar.</p>
+          <h1 id="landing-hero-heading" class="display-2 fw-bold hero-title landing-hero-title">Kenali kemampuan dasarmu.<span class="gradient-text d-block">Tentukan langkah belajar berikutnya.</span></h1>
+          <p class="lead text-secondary mt-4 hero-copy">Pilih profesi, kerjakan Asesmen Awal, lalu pelajari materi sesuai hasilmu.</p>
           <div class="d-flex flex-wrap gap-3 mt-4 landing-actions">
             <a class="btn btn-primary btn-lg rounded-pill px-4" href="{{ $ctaHref }}"><i class="bi {{ $ctaIcon }} me-2"></i>{{ $ctaText }}</a>
             <a class="btn btn-light btn-lg rounded-pill px-4 border" href="{{ $secondaryHref }}">{{ $secondaryText }}</a>
@@ -59,16 +59,17 @@
                 @if (! $previewSkills)<p class="text-secondary small">Katalog kompetensi akan segera tersedia.</p>@endif
               </div>
             </article>
-            <aside class="sp-landing-pathy" aria-label="Pesan dari Pathy">
-              <img src="/images/pathy/greeting.png" alt="Pathy, maskot SkillPath" class="sp-pathy-img">
+            <aside class="sp-pathy-card" aria-label="Pesan dari Pathy" data-pathy-expression="greeting">
+              <span class="sp-pathy-picture"><img class="sp-pathy-art" src="/images/pathy/greeting.png" alt="Pathy, maskot SkillPath"></span>
               <div class="sp-pathy-copy">
                 @if ($isAdmin)
                   <p>Hai, Admin! Kamu bisa memperbarui konten dari panel admin.</p>
                 @elseif ($isLoggedIn)
                   <p>Lanjutkan materi atau lihat hasil asesmen terakhirmu.</p>
-                  <a class="sp-pathy-link" href="{{ $ctaHref }}">Lanjutkan Belajar</a>
+                  <a class="sp-pathy-link" href="{{ $ctaHref }}">Lanjutkan Belajar <i class="bi bi-arrow-right"></i></a>
                 @else
-                  <p>Pilih profesi, kerjakan asesmen awal, lalu pelajari materi sesuai hasil. Semuanya dalam satu peta belajar.</p>
+                  <p>Hai, aku Pathy! Pilih profesi yang ingin kamu pelajari.</p>
+                  <a class="sp-pathy-link" href="{{ $ctaHref }}">Mulai di SkillPath <i class="bi bi-arrow-right"></i></a>
                 @endif
               </div>
             </aside>
@@ -80,7 +81,7 @@
     <section class="container-xxl sp-landing-metrics" aria-label="Informasi katalog SkillPath">
       <div class="row g-3">
         @foreach ([['Profesi', 'Tentukan bidang yang ingin dipelajari.', 'bi-briefcase'], ['Asesmen', 'Uji kompetensi dasar lewat soal berbobot.', 'bi-clipboard-check'], ['Materi', 'Pelajari panduan dan latihan mandiri.', 'bi-book']] as $m)
-          <div class="col-md-4"><div class="sp-landing-metric"><i class="bi {{ $m[2] }} text-primary"></i><strong>{{ $m[0] }}</strong><span>{{ $m[1] }}</span></div></div>
+          <div class="col-md-4"><div class="sp-landing-metric"><i class="bi {{ $m[2] }} text-primary"></i><strong class="sp-metric-heading">{{ $m[0] }}</strong><p>{{ $m[1] }}</p></div></div>
         @endforeach
       </div>
     </section>
@@ -122,7 +123,7 @@
 
     <section id="how" class="container-xxl py-5 landing-workflow-section" aria-labelledby="how-heading">
       <div class="workflow-shell p-4 p-lg-5 rounded-5">
-        <div class="text-center mb-5 workflow-heading mx-auto"><span class="section-kicker">CARA KERJA</span><h2 id="how-heading" class="landing-section-heading fw-bold">Empat langkah sederhana</h2></div>
+        <div class="text-center mb-5 workflow-heading mx-auto"><span class="section-kicker">CARA KERJA</span><h2 id="how-heading" class="landing-workflow-heading fw-bold mt-3">Empat langkah sederhana</h2></div>
         <div class="row g-4">
           @foreach ([['01', 'Jelajahi Profesi', 'Pilih bidang yang ingin kamu pelajari.'], ['02', 'Asesmen Awal', 'Coba tes awal, atau pelajari materi terlebih dahulu.'], ['03', 'Hasil & Rencana Belajar', 'Lihat skor dan materi yang disarankan.'], ['04', 'Belajar & Tes Ulang', 'Pelajari materi dan kerjakan soal baru untuk melihat perkembangan.']] as $step)
             <div class="col-md-6 col-xl-3"><div class="card border-0 h-100 workflow-card"><div class="card-body"><span class="workflow-number">{{ $step[0] }}</span><h3 class="h6 fw-bold mt-2">{{ $step[1] }}</h3><p class="small text-secondary mb-0">{{ $step[2] }}</p></div></div></div>
