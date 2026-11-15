@@ -5,7 +5,7 @@
 @section('breadcrumb', 'Rencana Belajar')
 
 @section('content')
-<div class="sp-learn-hero"><span class="sp-eyebrow">RENCANA BELAJAR</span><h1>Rencana Belajarmu</h1><p>Materi ini ditugaskan dari skor per kompetensi. Pelajari materi yang disarankan, lalu coba Tes Ulang. Menandai materi selesai bukan bukti penguasaan.</p></div>
+<div class="sp-learn-hero"><h1>Rencana Belajarmu</h1><p>Materi ini ditugaskan dari skor per kompetensi. Pelajari materi yang disarankan, lalu coba Tes Ulang. Menandai materi selesai bukan bukti penguasaan.</p></div>
 <div class="d-flex flex-wrap gap-2 mb-4"><a href="{{ url('/plans') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-journal-text me-1"></i>Catatan Rencana Pribadi</a><a href="{{ route('assessment') }}" class="btn btn-sm btn-outline-primary">Buka Asesmen</a></div>
 @if(!$rows->count())<div class="sp-empty-panel"><h2>Belum ada rencana belajar</h2><p>Ikuti Asesmen Awal untuk mendapat rekomendasi materi sesuai hasilmu.</p><a class="btn btn-primary" href="{{ route('assessment') }}">Buka Asesmen</a></div>@else
 <div class="row g-3">

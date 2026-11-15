@@ -4,7 +4,7 @@
 @section('breadcrumb', 'Asesmen & Hasil')
 
 @section('content')
-<div class="sp-learn-hero"><span class="sp-eyebrow">ASESMEN &amp; HASIL</span><h1>Asesmen {{ $profession['title'] }}</h1><p>Kerjakan 24 soal pada tiga kompetensi, lihat skor per kompetensi, dan dapatkan rekomendasi materi.</p></div>
+<div class="sp-learn-hero"><h1>Asesmen {{ $profession['title'] }}</h1><p>Kerjakan 24 soal pada tiga kompetensi, lihat skor per kompetensi, dan dapatkan rekomendasi materi.</p></div>
 <div class="alert alert-warning sp-assessment-notice" role="note"><strong>{{ $reviewLabel }}.</strong> Hasil tes hanya menunjukkan performa pada soal internal SkillPath, bukan sertifikasi profesi.</div>
 <div class="row g-3 mb-4">
 @foreach ($competencies as $c)

@@ -1050,11 +1050,14 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-assignment-link:hover {background:#edf5ff;border-color:#90b6f6;color:#153e83}
 .sp-answer-review {padding:1rem;border-bottom:1px solid #e9edf3}
 .sp-assessment-dashboard {border:1px solid #b7d6ff!important;box-shadow:0 10px 35px rgba(27,95,191,.06)!important}
-@media (prefers-color-scheme:dark) {
- [data-theme="dark"] .sp-learn-hero, [data-bs-theme="dark"] .sp-learn-hero {background:linear-gradient(120deg,#182a4c,#10223b);color:#f1f7ff;border-color:#314e72}
- [data-theme="dark"] .sp-learn-hero p,[data-bs-theme="dark"] .sp-learn-hero p {color:#b4c9e9}
- [data-theme="dark"] .sp-competency-tile,[data-theme="dark"] .sp-assess-choice,[data-theme="dark"] .sp-answer-choice,[data-theme="dark"] .sp-assignment-link {background:#1d2b43;border-color:#354966;color:#f4f8ff}
-}
+/* V3.0.0 fix — rule ini tadinya terbungkus @media (prefers-color-scheme:dark), sehingga
+   hanya aktif bila OS user dark. Sekarang berlaku saat data-bs-theme="dark" apapun OS. */
+[data-theme="dark"] .sp-learn-hero, [data-bs-theme="dark"] .sp-learn-hero {background:linear-gradient(120deg,#182a4c,#10223b);color:#f1f7ff;border-color:#314e72}
+[data-theme="dark"] .sp-learn-hero p,[data-bs-theme="dark"] .sp-learn-hero p {color:#b4c9e9}
+[data-theme="dark"] .sp-competency-tile,[data-bs-theme="dark"] .sp-competency-tile,
+[data-theme="dark"] .sp-assess-choice,[data-bs-theme="dark"] .sp-assess-choice,
+[data-theme="dark"] .sp-answer-choice,[data-bs-theme="dark"] .sp-answer-choice,
+[data-theme="dark"] .sp-assignment-link,[data-bs-theme="dark"] .sp-assignment-link {background:#1d2b43;border-color:#354966;color:#f4f8ff}
 
 /* V2.6.1: navigasi ringkas dan fokus hasil asesmen. */
 .sp-nav-secondary-label {font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7889a3;}

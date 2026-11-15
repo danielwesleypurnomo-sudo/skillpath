@@ -5,7 +5,7 @@
 @section('breadcrumb', 'Materi Belajar')
 
 @section('content')
-<div class="sp-learn-hero"><span class="sp-eyebrow">MATERI BELAJAR</span><h1>Materi Belajar</h1><p>Pilih profesi, baca materi, dan kerjakan latihan. Kamu juga bisa mengikuti asesmen awal sebelum belajar.</p></div>
+<div class="sp-learn-hero"><h1>Materi Belajar</h1><p>Pilih profesi, baca materi, dan kerjakan latihan. Kamu juga bisa mengikuti asesmen awal sebelum belajar.</p></div>
 <div class="d-flex flex-wrap gap-2 mb-4" aria-label="Pilih profesi">
 @foreach ($professions as $p)
 <a class="btn {{ (int)$p['profession_id'] === $pid ? 'btn-primary' : 'btn-outline-primary' }} btn-sm rounded-pill" href="{{ route('learning', ['profession_id' => (int)$p['profession_id']]) }}">{{ $p['title'] }}</a>

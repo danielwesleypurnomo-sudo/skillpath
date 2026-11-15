@@ -4,7 +4,7 @@
 @section('breadcrumb', 'Notifikasi')
 
 @section('content')
-<div class="sp-learn-hero"><span class="sp-eyebrow">NOTIFIKASI</span><h1>Notifikasi</h1><p>Aktivitas dan pembaruan akunmu.</p></div>
+<div class="sp-learn-hero"><h1>Notifikasi</h1><p>Aktivitas dan pembaruan akunmu.</p></div>
 @if(!$rows->count())<div class="sp-empty-panel"><h2>Belum ada notifikasi</h2><p>Notifikasi akan muncul saat ada aktivitas akun.</p>@else
 <div class="row g-3">
 @foreach($rows as $r)

@@ -4,7 +4,7 @@
 @section('breadcrumb', 'Referensi Pembelajaran')
 
 @section('content')
-<div class="sp-learn-hero"><span class="sp-eyebrow">REFERENSI KURIKULUM</span><h1>Referensi Pembelajaran</h1><p>SkillPath menyusun materi dan soal sendiri dengan mengacu pada topik pembelajaran IBM SkillsBuild.</p></div>
+<div class="sp-learn-hero"><h1>Referensi Pembelajaran</h1><p>SkillPath menyusun materi dan soal sendiri dengan mengacu pada topik pembelajaran IBM SkillsBuild.</p></div>
 <div class="d-flex flex-wrap gap-2 mb-4">@foreach($professions as $p)<a class="btn {{ (int)$p['profession_id']===$pid ? 'btn-primary' : 'btn-outline-primary' }} btn-sm rounded-pill" href="{{ url('/resources?profession_id='.((int)$p['profession_id'])) }}">{{ $p['title'] }}</a>@endforeach</div>
 @if($profession)
 <div class="card sp-panel mb-4"><div class="card-body p-4"><h2 class="h5">{{ $profession['title'] }}</h2><p class="small text-secondary mb-0">Tautan dapat menuju katalog IBM. Sebagian kursus mungkin memerlukan akun atau akses organisasi mitra.</p></div></div>
