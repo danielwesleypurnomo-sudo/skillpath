@@ -13,10 +13,14 @@ class ProfileViewController extends Controller
         $userId = auth()->id();
         $user = DB::table('users')->where('user_id', $userId)->first();
 
-        $badges = DB::table('user_achievements as ua')
-            ->join('achievements as a', 'a.achievement_id', '=', 'ua.achievement_id')
-            ->where('ua.user_id', $userId)
-            ->get(['a.code', 'a.title', 'a.description', 'a.icon', 'ua.earned_at']);
+        // Semua badge aktif + status earned (native: profile.php query left join)
+        $earnedIds = DB::table('user_achievements')->where('user_id', $userId)->pluck('achievement_id')->all();
+        $badges = DB::table('achievements')->where('is_active', 1)
+            ->orderBy('category')->orderBy('achievement_id')->get()
+            ->map(function ($b) use ($earnedIds) {
+                $b->earned = in_array($b->achievement_id, $earnedIds) ? 1 : 0;
+                return $b;
+            });
 
         $experiences = DB::table('experiences as e')
             ->leftJoin('experience_activities as ea', 'ea.experience_id', '=', 'e.experience_id')

@@ -19,6 +19,8 @@ class MappingController extends Controller
                 'entity_type' => 'profession', 'entity_id' => (int) $active->profession_id,
                 'occurred_at' => now(),
             ]);
+            // Badge otomatis (native: mapping.php sp_award PENEROKA)
+            \App\Services\GamificationService::award($userId, 'PENEROKA');
         }
 
         $rows = collect(); $coverage = ['total' => 0, 'reflected' => 0];

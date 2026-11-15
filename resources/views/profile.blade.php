@@ -83,6 +83,18 @@
         <div><span>Tentang Saya</span><strong>{{ $user->about_me ?: '-' }}</strong></div>
       </div>
     </div></div></div>
+  <section id="perjalananmu" class="card border-0 shadow-sm app-card mb-4"><div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Perjalananmu</h2><p class="small text-secondary mb-0">Badge mencatat aktivitas di SkillPath.</p></div></div>
+    <div class="sp-badge-grid">
+    @foreach ($badges as $badge)
+      <div class="sp-badge-tile {{ $badge->earned ? 'is-earned' : 'is-locked' }}">
+        <span class="sp-badge-icon"><i class="bi bi-{{ $badge->icon }}" aria-hidden="true"></i></span>
+        <strong>{{ $badge->title }}</strong>
+        <p>{{ $badge->description }}</p>
+      </div>
+    @endforeach
+    </div>
+  </div></section>
     <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4">
 <h2 class="h5">Portofolio Pribadi</h2>
 <p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat</p>
