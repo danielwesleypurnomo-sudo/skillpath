@@ -85,7 +85,7 @@
     </div></div></div>
     <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4">
 <h2 class="h5">Portofolio Pribadi</h2>
-<p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat — pengalaman bersifat opsional dan tidak memengaruhi nilai ujian.</p>
+<p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat</p>
 @if ($experiences->count())
 <div class="mt-3 d-grid gap-2">
 @foreach ($experiences as $exp)
@@ -93,6 +93,9 @@
 @endforeach
 <div><a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Tambah pengalaman</a></div>
 </div>
+@else
+<p class="small text-secondary mt-3 mb-2">Proyek kuliah, organisasi, atau magang bisa jadi cerita pertamamu di sini.</p>
+<a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Catat pengalaman pertama</a>
 @endif
 </div></div></div>
   </div>
