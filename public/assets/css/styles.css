@@ -536,6 +536,8 @@ html[data-bs-theme="dark"] .profile-photo-preview{border-color:#2B3C52}
 .search-prefix{
   min-height:54px
 }
+/* V3.0.0 — kategori select stretch penuh agar sejajar dengan kotak cari (grid align-items:stretch) */
+.profession-category-group>.profession-category-select{height:100%}
 .profession-search-input .form-control,
 .profession-category-select{font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:1rem;font-weight:400}
 .profession-category-select{color:var(--sp-dark);padding-top:.7rem;padding-bottom:.7rem}
