@@ -35,8 +35,8 @@
     </div>
   </nav>
 
-  <main id="main-content">
-    <section class="hero container-xxl py-5" aria-labelledby="landing-hero-heading">
+  <main id="main-content" tabindex="-1">
+    <section class="hero container-xxl py-5" aria-labelledby="landing-hero-heading" role="region" aria-roledescription="bagian">
       <div class="row align-items-center gy-5 py-lg-5">
         <div class="col-lg-7">
           <span class="brand-tagline d-inline-flex px-3 py-2 rounded-pill mb-4">Jelajahi • Uji • Pelajari • Tingkatkan</span>
@@ -59,26 +59,12 @@
                 @if (! $previewSkills)<p class="text-secondary small">Katalog kompetensi akan segera tersedia.</p>@endif
               </div>
             </article>
-            <aside class="sp-pathy-card" aria-label="Pesan dari Pathy" data-pathy-expression="greeting">
-              <span class="sp-pathy-picture"><img class="sp-pathy-art" src="/images/pathy/animated/greeting.gif" alt="Pathy, maskot SkillPath"></span>
-              <div class="sp-pathy-copy">
-                @if ($isAdmin)
-                  <p>Hai, Admin! Kamu bisa memperbarui konten dari panel admin.</p>
-                @elseif ($isLoggedIn)
-                  <p>Lanjutkan materi atau lihat hasil asesmen terakhirmu.</p>
-                  <a class="sp-pathy-link" href="{{ $ctaHref }}">Lanjutkan Belajar <i class="bi bi-arrow-right"></i></a>
-                @else
-                  <p>Hai, aku Pathy! Pilih profesi yang ingin kamu pelajari.</p>
-                  <a class="sp-pathy-link" href="{{ $ctaHref }}">Mulai di SkillPath <i class="bi bi-arrow-right"></i></a>
-                @endif
-              </div>
-            </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="container-xxl sp-landing-metrics" aria-label="Informasi katalog SkillPath">
+    <section class="container-xxl sp-landing-metrics" aria-label="Informasi katalog SkillPath" role="region">
       <div class="row g-3">
         @foreach ([['Profesi', 'Tentukan bidang yang ingin dipelajari.', 'bi-briefcase'], ['Asesmen', 'Uji kompetensi dasar lewat soal berbobot.', 'bi-clipboard-check'], ['Materi', 'Pelajari panduan dan latihan mandiri.', 'bi-book']] as $m)
           <div class="col-md-4"><div class="sp-landing-metric"><i class="bi {{ $m[2] }} text-primary"></i><strong class="sp-metric-heading">{{ $m[0] }}</strong><p>{{ $m[1] }}</p></div></div>
@@ -107,7 +93,7 @@
       @endif
     </section>
 
-    <section id="features" class="container-xxl py-5 landing-info-section" aria-labelledby="features-heading">
+    <section id="features" class="container-xxl py-5 landing-info-section" aria-labelledby="features-heading" role="region">
       <span class="section-kicker">KENAPA SKILLPATH?</span>
       <div class="row g-4 align-items-center landing-benefit-intro">
         <div class="col-lg-7"><h2 id="features-heading" class="landing-section-heading fw-bold">Ketahui posisimu sekarang, lalu tumbuh dari sana.</h2></div>
@@ -143,6 +129,23 @@
     </section>
   </main>
 
-      <footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath</div></footer>
+  <div class="container-xxl">
+    <aside class="sp-pathy-card" aria-label="Pesan dari Pathy" data-pathy-expression="greeting">
+      <span class="sp-pathy-picture"><img class="sp-pathy-art" src="/images/pathy/animated/greeting.gif" alt="Pathy, maskot SkillPath"></span>
+      <div class="sp-pathy-copy">
+        @if ($isAdmin)
+          <p>Hai, Admin! Kamu bisa memperbarui konten dari panel admin.</p>
+        @elseif ($isLoggedIn)
+          <p>Lanjutkan materi atau lihat hasil asesmen terakhirmu.</p>
+          <a class="sp-pathy-link" href="{{ $ctaHref }}">Lanjutkan Belajar <i class="bi bi-arrow-right"></i></a>
+        @else
+          <p>Hai, aku Pathy! Pilih profesi yang ingin kamu pelajari.</p>
+          <a class="sp-pathy-link" href="{{ $ctaHref }}">Mulai di SkillPath <i class="bi bi-arrow-right"></i></a>
+        @endif
+      </div>
+    </aside>
+  </div>
+
+  <footer class="sp-site-footer" role="contentinfo">
 </section>
 @endsection

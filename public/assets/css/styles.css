@@ -1066,6 +1066,10 @@ html[data-bs-theme="dark"] .stat-icon.green{background:#0F2A1E;color:#4ADE80}
 html[data-bs-theme="dark"] .badge.text-bg-primary-subtle.text-primary{background:#1D2B43;border-color:#3E6BC7!important;color:#93C5FD!important}
 html[data-bs-theme="dark"] .sp-link-back{color:#93C5FD}
 html[data-bs-theme="dark"] .sp-answer-guide summary{color:#93C5FD}
+/* V3.0.0 QA fix — skip-link keyboard navigation */
+.sp-skip-link{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;z-index:2000}
+.sp-skip-link:focus{position:fixed;left:0;top:0;width:auto;height:auto;clip:auto;overflow:visible;background:#2563EB;color:#fff;padding:.75rem 1.25rem;border-radius:0 0 .5rem 0;font-weight:600}
+/* Catatan QA: elemen ter-clip dianggap invisible oleh axe, namun warna tetap diset kontras penuh untuk focus state */
 [data-theme="dark"] .sp-competency-tile,[data-bs-theme="dark"] .sp-competency-tile,
 [data-theme="dark"] .sp-assess-choice,[data-bs-theme="dark"] .sp-assess-choice,
 [data-theme="dark"] .sp-answer-choice,[data-bs-theme="dark"] .sp-answer-choice,

@@ -30,6 +30,7 @@
   @endif
 </head>
 <body>
+<a href="#main-content" class="sp-skip-link">Lewati ke konten utama</a>
 <section class="app-view">
 @if (session('flash_type'))
 <div class="sp-server-flash alert alert-{{ session('flash_type') }} alert-dismissible fade show" role="alert">
@@ -83,7 +84,7 @@
     </div>
   </div>
 </header>
-<main id="main-content" class="container-fluid p-3 p-lg-4 @if(request()->routeIs('dashboard'))sp-new-dashboard @endif">
+<main id="main-content" tabindex="-1" class="container-fluid p-3 p-lg-4 @if(request()->routeIs('dashboard'))sp-new-dashboard @endif">
   @yield('content')
 </main>
 </div>

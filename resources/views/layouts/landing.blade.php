@@ -11,6 +11,9 @@
         {{-- Font asli V2.6.6: Inter + Poppins --}}
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap">
+        <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2" crossorigin>
+        <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKm0VuLy0.woff2" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
         {{-- Bootstrap + ikon + CSS asli V2.6.6 (styles.css utuh) --}}
@@ -28,6 +31,7 @@
         </script>
     </head>
     <body>
+<a href="#main-content" class="sp-skip-link">Lewati ke konten utama</a>
         @include('layouts.partials.intro-loader')
         @yield('content')
 
