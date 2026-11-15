@@ -155,14 +155,16 @@
   });
 
   if (root.dataset.onboardingAuto === '1') {
+    const formPages = ['/assessment-take', '/assessment-submit'];
+    const isFormPage = formPages.some(p => window.location.pathname.startsWith(p));
     if (root.dataset.onboardingStatus === 'in_progress') {
-      // Tutorial sedang berjalan — lanjutkan di langkah tersimpan
+      // Tutorial sedang berjalan — spotlight tetap diperbarui, tapi modal hanya tampil
+      // di halaman non-form (mengganggu saat mengerjakan asesmen)
       showStep();
-      // Kalau user belum di halaman target langkah ini, buka modal agar mengarahkan
-      if (!isOnPage(steps[current].key)) modal.show();
+      if (!isOnPage(steps[current].key) && !isFormPage) modal.show();
     } else {
       showWelcome();
-      modal.show();
+      if (!isFormPage) modal.show();
     }
   }
 })();
