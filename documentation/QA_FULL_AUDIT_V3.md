@@ -1,7 +1,7 @@
 # SkillPath V3 (Laravel) — Laporan Audit QA Menyeluruh
 
 **Tanggal:** 16 November 2026
-**Target:** http://127.0.0.1:8000/ (Laravel 11, porting native V2.6.6)
+**Target:** http://127.0.0.1:8000/ (Laravel 13.42 / PHP 8.3.36, porting native V2.6.6 — di-audit saat masih Laravel 11 lalu di-upgrade; alur asesmen Paket B diregresi ulang di 13)
 **Metode (5 skill):** Playwright E2E · Axe-core Accessibility · Lighthouse Performance · OWASP Security · UI/UX Copywriting Audit
 **Bukti visual:** `C:/SPQA/reports/SkillPath_QA_FullAudit/evidence/` (18 screenshot desktop + mobile + dark)
 

@@ -1,12 +1,12 @@
 # SkillPath V3 (Laravel)
 
-Pengembangan ulang aplikasi web SkillPath (porting 1:1 dari versi native PHP V2.6.6) ke framework Laravel 11. Fungsi, halaman, dan perilaku identik dengan versi asli — lihat laporan kelompok untuk detail fitur.
+Pengembangan ulang aplikasi web SkillPath (porting 1:1 dari versi native PHP V2.6.6) ke framework Laravel 13.42 (PHP 8.3). Fungsi, halaman, dan perilaku identik dengan versi asli — lihat laporan kelompok untuk detail fitur.
 
 ## Persyaratan
 
 | Komponen | Versi |
 |---|---|
-| PHP | ^8.2 (disediakan XAMPP 8.2+) |
+| PHP | 8.3+ (project memakai 8.3.36 side-by-side di C:/xampp/php83) |
 | MySQL / MariaDB | 8.x / MariaDB (XAMPP) |
 | Composer | 2.x |
 | Browser | modern (desktop / mobile) |
