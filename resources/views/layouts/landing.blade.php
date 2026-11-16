@@ -6,6 +6,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>SkillPath | Jelajahi Profesi dan Uji Kemampuan Dasar</title>
+        <meta name="description" content="SkillPath — pilih profesi, uji kompetensi dasar, dan pelajari materi yang ditulis Tim SkillPath UMN. Jelajahi • Uji • Pelajari • Tingkatkan.">
+        <meta property="og:title" content="SkillPath | Jelajahi Profesi dan Uji Kemampuan Dasar">
+        <meta property="og:description" content="Pilih profesi, kerjakan Asesmen Awal, pelajari materi sesuai hasilmu.">
+        <meta property="og:type" content="website">
         <link rel="icon" href="/images/favicon-32.png" type="image/png">
 
         {{-- Font asli V2.6.6: Inter + Poppins --}}

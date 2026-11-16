@@ -7,6 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8FAFC" id="themeColorMeta">
   <title>@yield('page_title', 'SkillPath')</title>
+  <meta name="description" content="@yield('meta_description', 'SkillPath — platform eksplorasi profesi, asesmen kompetensi dasar, dan rencana belajar untuk mahasiswa Sistem Informasi. Buatan Tim SkillPath UMN.')">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
