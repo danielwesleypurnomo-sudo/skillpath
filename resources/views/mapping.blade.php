@@ -1,7 +1,7 @@
 {{-- V3.0.0 M1 — Mapping: porting 1:1 dari mapping.php V2.6.6 --}}
 @extends('layouts.skillpath')
 
-@section('page_title', 'SkillPath')
+@section('page_title', 'Riwayat Pemetaan Keterampilan | SkillPath')
 @section('breadcrumb', 'Hasil Pemetaan')
 
 @section('content')

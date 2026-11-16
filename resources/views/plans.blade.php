@@ -1,7 +1,7 @@
 {{-- V3.0.0 M3 — Plans: wrapper dibersihkan, pakai layout skillpath --}}
 @extends('layouts.skillpath')
 
-@section('page_title', 'SkillPath')
+@section('page_title', 'Catatan Rencana Pribadi | SkillPath')
 @section('breadcrumb', 'Rencana Pribadi')
 
 @section('content')

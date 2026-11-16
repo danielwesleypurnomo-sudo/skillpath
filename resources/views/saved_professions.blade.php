@@ -1,7 +1,7 @@
 {{-- V3.0.0 M5 — Profesi Tersimpan: porting 1:1 dari saved_professions.php V2.6.6 --}}
 @extends('layouts.skillpath')
 
-@section('page_title', 'SkillPath')
+@section('page_title', 'Profesi Tersimpan | SkillPath')
 @section('breadcrumb', 'Profesi Tersimpan')
 
 @section('content')

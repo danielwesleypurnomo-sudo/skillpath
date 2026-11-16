@@ -1,6 +1,6 @@
 @extends('layouts.skillpath')
 
-@section('page_title', 'SkillPath')
+@section('page_title', 'Jelajahi Profesi | SkillPath')
 @section('breadcrumb', 'Jelajahi Profesi')
 
 @section('content')

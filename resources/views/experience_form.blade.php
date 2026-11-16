@@ -1,7 +1,7 @@
 {{-- V3.0.0 M3 — Experience Form: porting 1:1 dari experience_form.php V2.6.6 --}}
 @extends('layouts.skillpath')
 
-@section('page_title', 'SkillPath')
+@section('page_title', 'Tambah Pengalaman | SkillPath')
 @section('breadcrumb', $id ? 'Edit Pengalaman' : 'Tambah Pengalaman')
 
 @section('content')
