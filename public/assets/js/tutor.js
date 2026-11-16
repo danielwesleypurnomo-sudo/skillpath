@@ -1,0 +1,80 @@
+/* V3.1 — Pathy AI tutor chat (halaman materi).
+   Prinsip: fail-silent (API gagal → pesan ramah), jawaban dirender pakai textContent (anti-XSS),
+   log percakapan hanya di browser (tidak ada tabel chat). */
+(function () {
+  'use strict';
+  const form = document.getElementById('tutorForm');
+  const log = document.getElementById('tutorLog');
+  const input = document.getElementById('tutorQuestion');
+  const sendBtn = document.getElementById('tutorSend');
+  if (!form || !log || !input || !sendBtn) return;
+
+  function bubble(text, who) {
+    const wrap = document.createElement('div');
+    const bubbleEl = document.createElement('div');
+    if (who === 'user') {
+      wrap.className = 'd-flex justify-content-end';
+      bubbleEl.className = 'small rounded-3 p-2 px-3';
+      bubbleEl.style.cssText = 'background:#2563EB;color:#fff;max-width:85%;';
+    } else {
+      wrap.className = 'd-flex justify-content-start';
+      bubbleEl.className = 'small rounded-3 p-2 px-3 border';
+      bubbleEl.style.cssText = 'background:#fbfdff;max-width:92%;';
+    }
+    bubbleEl.textContent = text; // textContent = anti-XSS (escape otomatis)
+    wrap.appendChild(bubbleEl);
+    log.appendChild(wrap);
+    log.scrollTop = log.scrollHeight;
+    return bubbleEl;
+  }
+
+  function typing() {
+    const wrap = document.createElement('div');
+    wrap.className = 'd-flex justify-content-start';
+    wrap.id = 'tutorTyping';
+    wrap.innerHTML = '<div class="small rounded-3 p-2 px-3 border text-secondary" style="background:#fbfdff;">Pathy sedang menulis…</div>';
+    log.appendChild(wrap);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function stopTyping() {
+    document.getElementById('tutorTyping')?.remove();
+  }
+
+  let busy = false;
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (busy) return;
+    const question = input.value.trim();
+    if (!question) return;
+
+    busy = true;
+    sendBtn.disabled = true;
+    input.value = '';
+    bubble(question, 'user');
+    typing();
+
+    try {
+      const resp = await fetch(form.getAttribute('data-url'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+        body: JSON.stringify({ question }),
+        credentials: 'same-origin'
+      });
+      const data = await resp.json();
+      stopTyping();
+      if (data.ok) {
+        bubble(data.answer, 'pathy');
+      } else {
+        bubble(data.message || 'Pathy sedang tidak tersedia, coba beberapa saat lagi ya.', 'pathy');
+      }
+    } catch (error) {
+      stopTyping();
+      bubble('Koneksi terputus. Periksa jaringan, lalu coba lagi.', 'pathy');
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();

@@ -150,6 +150,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/learning', [LearningController::class, 'learning'])->name('learning');
     Route::get('/lesson/{id}', [LearningController::class, 'lesson'])->name('lesson');
     Route::post('/lesson/{id}', [LearningController::class, 'markLessonComplete'])->name('lesson.complete');
+    // V3.1 — Pathy AI tutor (JSON endpoint; throttle 10 req/menit per user anti-abuse biaya)
+    Route::post('/lesson/{id}/tutor', [LearningController::class, 'tutor'])
+        ->middleware('throttle:10,1')->name('lesson.tutor');
     Route::get('/resources', [LearningController::class, 'resources'])->name('resources');
     Route::get('/methodology', [LearningController::class, 'methodology'])->name('methodology');
 

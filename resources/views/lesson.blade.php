@@ -48,6 +48,33 @@
     <hr>
     <p class="small text-secondary mb-2">Latihan mandiri belum dinilai otomatis. Menandai selesai hanya mencatat progres, bukan bukti penguasaan kemampuan.</p>
     <a class="small" href="{{ route('methodology') }}">Metode penilaian dan sumber kredensial</a>
-  </div></aside></div>
+    </div></aside>
+
+    {{-- ===== V3.1 — Pathy AI · Asisten Belajar ===== --}}
+    <aside class="card sp-panel mt-4" id="pathyTutorCard">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <img src="/images/pathy/animated/happy.gif" alt="Pathy AI" style="width:44px;height:44px;">
+          <div><strong>Pathy AI</strong> <span class="badge text-bg-primary-subtle text-primary border ms-1">Asisten Belajar</span>
+          <div class="small text-secondary">Menjelaskan materi ini — bukan mengerjakan ujian.</div></div>
+        </div>
+        <div id="tutorLog" class="d-grid gap-2 mb-3" style="max-height:340px;overflow-y:auto;">
+          <div class="border rounded-3 p-2 px-3 small text-secondary" style="background:#fbfdff;">Halo! Aku Pathy. Tanya apa saja tentang materi <strong>{{ $lesson->title }}</strong> — aku jelaskan berdasarkan isinya.</div>
+        </div>
+        <form id="tutorForm" class="input-group" data-url="{{ route('lesson.tutor', ['id' => $lesson->lesson_code]) }}">
+          <input type="text" id="tutorQuestion" class="form-control" maxlength="500" placeholder="Tanya soal materi belajar..." autocomplete="off">
+          <button class="btn btn-primary" type="submit" id="tutorSend"><i class="bi bi-send"></i></button>
+        </form>
+        @php $tutorEnabled = app(\App\Services\InferHubService::class)->enabled(); @endphp
+        @if (! $tutorEnabled)
+        <p class="small text-secondary mt-2 mb-0"><i class="bi bi-info-circle me-1"></i>Pathy AI belum dikonfigurasi di server ini.</p>
+        @endif
+      </div>
+    </aside>
+  </div>
 </div>
+@push('scripts')
+<script src="/assets/js/tutor.js"></script>
+@endpush
+
 @endsection

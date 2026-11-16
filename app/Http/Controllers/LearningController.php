@@ -79,6 +79,36 @@ class LearningController extends Controller
         return redirect()->route('assignments')->with('flash_success', 'Materi ditandai selesai. Lanjutkan materi berikutnya di Rencana Belajarmu.');
     }
 
+    /**
+     * V3.1 — Pathy AI tutor (JSON). Pertanyaan user + isi materi → InferHub.
+     * Fail-silent: error → 200 {ok:false, message} agar UI menampilkan pesan ramah.
+     */
+    public function tutor(Request $request, string $id)
+    {
+        $validated = $request->validate([
+            'question' => ['required', 'string', 'max:500'],
+        ]);
+
+        $uid = auth()->id();
+        $lesson = DB::table('assessment_lessons')->where('lesson_code', $id)->first();
+        if (! $lesson) {
+            return response()->json(['ok' => false, 'message' => 'Materi tidak ditemukan.'], 404);
+        }
+
+        $service = app(\App\Services\InferHubService::class);
+        if (! $service->enabled()) {
+            return response()->json(['ok' => false, 'message' => 'Pathy AI belum dikonfigurasi. Hubungi pengelola SkillPath.'], 503);
+        }
+
+        $answer = $service->lessonTutor($lesson->title, (string) $lesson->content, $validated['question']);
+
+        if ($answer === null) {
+            return response()->json(['ok' => false, 'message' => 'Pathy sedang tidak tersedia, coba beberapa saat lagi ya.'], 503);
+        }
+
+        return response()->json(['ok' => true, 'answer' => $answer]);
+    }
+
     public function resources(Request $request)
     {
         $uid = auth()->id();
