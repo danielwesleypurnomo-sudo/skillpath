@@ -216,6 +216,17 @@ class AssessmentController extends Controller
             return redirect()->route('learning')->with('flash_warning', 'Hasil ujian tidak ditemukan.');
         }
         $scores = AssessmentHelper::scores($id);
+
+        // V3.1 — AI rekomendasi via InferHub (fallback aman: null → teks statis)
+        $aiAdvice = null;
+        try {
+            $aiAdvice = app(\App\Services\InferHubService::class)->studyAdvice(
+                $attempt->profession_title,
+                collect($scores)->mapWithKeys(fn ($s) => [$s['competency_code'] => [
+                    'title' => $s['title'], 'percent' => (float) $s['percent'],
+                ]])->all()
+            );
+        } catch (\Throwable $e) { report($e); }
         $assignments = DB::table('assessment_assignments')
             ->where('attempt_id', $id)->orderBy('priority_rank')
             ->get(['competency_code', 'lesson_code', 'recommendation_type', 'priority_rank', 'source_score', 'status']);
@@ -225,7 +236,7 @@ class AssessmentController extends Controller
             $lessonTitles[$a->lesson_code] = DB::table('assessment_lessons')->where('lesson_code', $a->lesson_code)->value('title');
         }
 
-        return view('assessment_result', compact('attempt', 'scores', 'assignments', 'lessonTitles'))
+        return view('assessment_result', compact('attempt', 'scores', 'assignments', 'lessonTitles', 'aiAdvice'))
             ->with('pageTitle', 'Hasil Asesmen | SkillPath')->with('breadcrumb', 'Hasil Asesmen');
     }
 

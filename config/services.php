@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+
+    // V3.1 — InferHub (AI) — API key di .env: INFERHUB_API_KEY=sk-airo-...
+    'inferhub' => [
+        'key' => env('INFERHUB_API_KEY'),
+        'base_url' => env('INFERHUB_BASE_URL', 'https://api.inferhub.dev'),
+        'model' => env('INFERHUB_MODEL', 'glm-5'),
+    ],
+
 ];

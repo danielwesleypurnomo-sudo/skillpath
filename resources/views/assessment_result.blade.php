@@ -15,6 +15,13 @@
     @endforeach
   </div></section></div>
 </div>
+@if ($aiAdvice)
+<div class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex gap-3 align-items-start">
+  <img src="/images/pathy/animated/happy.gif" alt="Pathy" style="width:80px;" class="flex-shrink-0">
+  <div><span class="sp-eyebrow">CATATAN PATHY — DIDUKUNG AI</span><p class="mb-0 mt-2">{{ $aiAdvice }}</p>
+  <p class="small text-secondary mt-2 mb-0">Saran otomatis berdasarkan skormu. Tetap sampaikan ke mentor/program studi untuk arahan lebih lanjut.</p></div>
+</div></div></div>
+@endif
 <div class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex flex-wrap align-items-center justify-content-between gap-3"><div><h2 class="h5 mb-1">Langkah berikutnya</h2><p class="small text-secondary mb-0">Materi direkomendasikan berdasarkan kompetensi dengan skor terendah.</p></div><a href="{{ route('assignments') }}" class="btn btn-primary">Lihat Rencana Belajar</a></div></div></div>
 <div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="{{ route('learning', ['profession_id' => (int)$attempt->profession_id]) }}">Buka Materi Belajar</a><a class="btn btn-outline-secondary" href="{{ route('profile') }}">Lihat Riwayat</a></div>
 
