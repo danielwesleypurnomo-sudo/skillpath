@@ -61,10 +61,12 @@
         body: JSON.stringify({ question }),
         credentials: 'same-origin'
       });
-      const data = await resp.json();
+      const data = await resp.json().catch(() => ({ok: false, message: 'Terlalu banyak pertanyaan. Tunggu sebentar, ya.'}));
       stopTyping();
       if (data.ok) {
         bubble(data.answer, 'pathy');
+      } else if (resp.status === 429) {
+        bubble('Satu per satu, ya! Tunggu sebentar lalu coba lagi.', 'pathy');
       } else {
         bubble(data.message || 'Pathy sedang tidak tersedia, coba beberapa saat lagi ya.', 'pathy');
       }
