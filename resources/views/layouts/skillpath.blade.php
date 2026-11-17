@@ -115,7 +115,10 @@
     <div class="modal-content">
       <div class="modal-body">
         <div class="sp-onboarding-head">
-          <img src="/assets/images/pathy/curious.png" alt="Pathy bertanya-tanya" style="width:120px;">
+          <div class="sp-onboarding-mascot-wrap">
+            <img src="/assets/images/pathy/curious.png" data-onboarding-mascot alt="Pathy menemanimu" style="width:120px;">
+            <div class="sp-onboarding-bubble" data-onboarding-bubble>Halo! Aku Pathy, panduanmu di SkillPath.</div>
+          </div>
           <div>
             <span class="sp-eyebrow">PANDUAN PENGGUNAAN SKILLPATH</span>
             <h2 class="h4 fw-bold mb-2" id="spOnboardingTitle" data-onboarding-title>Kenalan dulu dengan SkillPath?</h2>

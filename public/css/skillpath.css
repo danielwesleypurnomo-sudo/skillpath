@@ -1053,3 +1053,4 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-question-card legend{line-height:1.55}
 .sp-answer-choice{border-radius:12px}
 @media(max-width:575px){.sp-result-score{font-size:3.25rem}.sp-assess-choice{padding:16px}}
+
