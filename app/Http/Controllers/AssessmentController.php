@@ -21,7 +21,7 @@ class AssessmentController extends Controller
         }
         $profession = $pid ? AssessmentHelper::profession($pid) : null;
         if (! $profession) {
-            return redirect()->route('professions')->with('flash_warning', 'Pilih salah satu dari profesi yang tersedia terlebih dahulu.');
+            return redirect()->route('professions', ['catatan' => 'pilih-profesi']);
         }
         $competencies = AssessmentHelper::competencies($pid);
         $attemptA = AssessmentHelper::attempt($uid, $pid, 'A');
@@ -51,7 +51,7 @@ class AssessmentController extends Controller
         }
         $profession = $pid ? AssessmentHelper::profession($pid) : null;
         if (! $profession) {
-            return redirect()->route('professions')->with('flash_warning', 'Pilih salah satu dari profesi yang tersedia terlebih dahulu.');
+            return redirect()->route('professions', ['catatan' => 'pilih-profesi']);
         }
 
         $package = (string) $request->input('package', '');

@@ -4,6 +4,14 @@
 @section('breadcrumb', 'Jelajahi Profesi')
 
 @section('content')
+  {{-- V3.0.1 — banner kontekstual via query param (menggantikan flash yang tidak reliabel di artisan serve) --}}
+  @if (request()->query('catatan') === 'pilih-profesi')
+  <div class="sp-server-flash alert alert-warning alert-dismissible fade show" role="alert">
+    Pilih salah satu dari profesi yang tersedia terlebih dahulu, lalu buka Asesmen &amp; Hasil.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+  </div>
+  @endif
+
   <div class="mb-4"><h1 class="h2 fw-bold mb-1">Jelajahi Profesi</h1><p class="text-secondary mb-0">Pilih satu dari profesi yang tersedia dan lihat kompetensi dasar yang akan dipelajari.</p></div>
 
   <form class="profession-filter-bar mb-4" method="get">

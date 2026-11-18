@@ -22,6 +22,26 @@
   {{ session('flash_message') }}
   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
 </div>
+@elseif (session('flash_success'))
+<div class="sp-server-flash alert alert-success alert-dismissible fade show" role="alert">
+  {{ session('flash_success') }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+</div>
+@elseif (session('flash_warning'))
+<div class="sp-server-flash alert alert-warning alert-dismissible fade show" role="alert">
+  {{ session('flash_warning') }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+</div>
+@elseif (session('flash_danger'))
+<div class="sp-server-flash alert alert-danger alert-dismissible fade show" role="alert">
+  {{ session('flash_danger') }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+</div>
+@elseif (session('flash_info'))
+<div class="sp-server-flash alert alert-info alert-dismissible fade show" role="alert">
+  {{ session('flash_info') }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+</div>
 @endif
 <section class="admin-app-view">
 <aside class="admin-sidebar d-flex flex-column" id="appSidebar">
