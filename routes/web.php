@@ -178,7 +178,4 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/assessment-result', [AssessmentController::class, 'result'])->name('assessment.result');
 });
 
-// V3.0.0 M1 — Plans (catatan rencana pribadi) + plan actions
-use App\Http\Controllers\PlansController;
-Route::get('/plans', [PlansController::class, 'index'])->name('plans');
-Route::post('/plans', [PlansController::class, 'store'])->name('plans.store');
+require __DIR__.'/auth.php';

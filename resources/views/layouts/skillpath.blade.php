@@ -74,7 +74,6 @@
     <a class="nav-link nav-item {{ in_array($current,['assessment','assessment.take','assessment.result'],true)?'active':'' }}" href="{{ route('assessment') }}"><span class="nav-icon"><i class="bi bi-clipboard-check"></i></span><span>Asesmen &amp; Hasil</span></a>
     <a class="nav-link nav-item {{ in_array($current,['mapping'],true)?'active':'' }}" href="{{ route('mapping') }}"><span class="nav-icon"><i class="bi bi-diagram-3"></i></span><span>Hasil Pemetaan</span></a>
     <a class="nav-link nav-item {{ in_array($current,['assignments'],true)?'active':'' }}" href="{{ route('assignments') }}"><span class="nav-icon"><i class="bi bi-list-check"></i></span><span>Rencana Belajar</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['plans'],true)?'active':'' }}" href="{{ route('plans') }}"><span class="nav-icon"><i class="bi bi-journal-text"></i></span><span>Rencana Pribadi</span></a>
     <a class="nav-link nav-item {{ in_array($current,['learning','lesson','resources'],true)?'active':'' }}" href="{{ route('learning') }}"><span class="nav-icon"><i class="bi bi-book"></i></span><span>Materi Belajar</span></a>
     <a class="nav-link nav-item {{ in_array($current,['profile','experience.form'],true)?'active':'' }}" href="{{ route('profile') }}"><span class="nav-icon"><i class="bi bi-person"></i></span><span>Profil &amp; Riwayat</span></a>
     <a class="nav-link nav-item {{ $current === 'help' ? 'active' : '' }}" href="{{ route('help') }}"><span class="nav-icon"><i class="bi bi-question-circle"></i></span><span>Pusat Bantuan</span></a>
