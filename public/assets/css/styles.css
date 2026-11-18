@@ -1075,3 +1075,7 @@ html[data-bs-theme="dark"] .sp-answer-guide summary{color:#93C5FD}
 @media(max-width:575px){.sp-result-score{font-size:3.25rem}.sp-assess-choice{padding:16px}}
 
 
+
+/* V3.0.1 — alignment sidebar: logo rata dengan kolom ikon menu (21px), bukan 16px.
+   px-3 Bootstrap dipakai !important, jadi markup diganti class sendiri. */
+.sidebar-logo-align{padding-left:21px;padding-right:16px}

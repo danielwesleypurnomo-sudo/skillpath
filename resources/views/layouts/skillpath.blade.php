@@ -65,16 +65,18 @@
     $sidebarUser = auth()->user();
 @endphp
 <aside class="sidebar d-flex flex-column" id="appSidebar">
-  <div class="sidebar-logo-wrap px-3 pt-3 pb-4">
+  <div class="sidebar-logo-wrap sidebar-logo-align pt-3 pb-4">
     <a href="{{ route('dashboard') }}"><img src="/assets/images/skillpath-logo-horizontal-transparent.png" alt="SkillPath" class="sidebar-logo"></a>
   </div>
   <nav class="nav flex-column gap-1 px-2" aria-label="Menu utama SkillPath">
     <a class="nav-link nav-item {{ $current === 'dashboard' ? 'active' : '' }}" href="{{ route('dashboard') }}"><span class="nav-icon"><i class="bi bi-house-door"></i></span><span>Beranda</span></a>
     <a class="nav-link nav-item {{ in_array($current,['professions','saved-professions','compare'],true) ? 'active' : '' }}" href="{{ route('professions') }}"><span class="nav-icon"><i class="bi bi-compass"></i></span><span>Jelajahi Profesi</span></a>
     <a class="nav-link nav-item {{ in_array($current,['assessment','assessment.take','assessment.result'],true)?'active':'' }}" href="{{ route('assessment') }}"><span class="nav-icon"><i class="bi bi-clipboard-check"></i></span><span>Asesmen &amp; Hasil</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['assignments','plans'],true)?'active':'' }}" href="{{ route('assignments') }}"><span class="nav-icon"><i class="bi bi-list-check"></i></span><span>Rencana Belajar</span></a>
+    <a class="nav-link nav-item {{ in_array($current,['mapping'],true)?'active':'' }}" href="{{ route('mapping') }}"><span class="nav-icon"><i class="bi bi-diagram-3"></i></span><span>Hasil Pemetaan</span></a>
+    <a class="nav-link nav-item {{ in_array($current,['assignments'],true)?'active':'' }}" href="{{ route('assignments') }}"><span class="nav-icon"><i class="bi bi-list-check"></i></span><span>Rencana Belajar</span></a>
+    <a class="nav-link nav-item {{ in_array($current,['plans'],true)?'active':'' }}" href="{{ route('plans') }}"><span class="nav-icon"><i class="bi bi-journal-text"></i></span><span>Rencana Pribadi</span></a>
     <a class="nav-link nav-item {{ in_array($current,['learning','lesson','resources'],true)?'active':'' }}" href="{{ route('learning') }}"><span class="nav-icon"><i class="bi bi-book"></i></span><span>Materi Belajar</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['profile','experience.form','mapping'],true)?'active':'' }}" href="{{ route('profile') }}"><span class="nav-icon"><i class="bi bi-person"></i></span><span>Profil &amp; Riwayat</span></a>
+    <a class="nav-link nav-item {{ in_array($current,['profile','experience.form'],true)?'active':'' }}" href="{{ route('profile') }}"><span class="nav-icon"><i class="bi bi-person"></i></span><span>Profil &amp; Riwayat</span></a>
     <a class="nav-link nav-item {{ $current === 'help' ? 'active' : '' }}" href="{{ route('help') }}"><span class="nav-icon"><i class="bi bi-question-circle"></i></span><span>Pusat Bantuan</span></a>
   </nav>
   <a class="nav-link nav-item logout-item mt-auto mx-2 mb-3" href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span>Keluar</span></a>

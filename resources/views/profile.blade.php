@@ -53,7 +53,7 @@
 @else
   <div class="d-flex justify-content-between flex-wrap gap-3 mb-4">
     <div><h1 class="h2 fw-bold mb-1">Profil Saya</h1><p class="text-secondary mb-0">Lihat riwayat asesmen, progres belajar, dan informasi akunmu.</p></div>
-    <div class="d-flex gap-2 flex-wrap"><a href="{{ route('profile') }}?edit=1" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-pencil-square me-2"></i>Edit Profil</a><a href="{{ route('assignments') }}" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-bullseye me-2"></i>Rencana Belajar</a></div>
+    <div class="d-flex gap-2 flex-wrap"><a href="{{ route('profile') }}?edit=1" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-pencil-square me-2"></i>Edit Profil</a><a href="{{ route('assignments') }}" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-bullseye me-2"></i>Rencana Belajar</a><a href="{{ route('mapping') }}" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-diagram-3 me-2"></i>Hasil Pemetaan</a></div>
   </div>
 
   <section class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex flex-wrap justify-content-between gap-2 align-items-start"><div><span class="sp-eyebrow">RIWAYAT ASESMEN</span><h2 class="h5 mt-2">Riwayat Hasil Asesmen</h2><p class="small text-secondary mb-0">Riwayat nilai Asesmen Awal dan Tes Ulang.</p></div><a class="btn btn-outline-primary btn-sm" href="{{ route('assessment') }}">Buka Asesmen</a></div>

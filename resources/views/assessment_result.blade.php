@@ -23,7 +23,7 @@
 </div></div></div>
 @endif
 <div class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex flex-wrap align-items-center justify-content-between gap-3"><div><h2 class="h5 mb-1">Langkah berikutnya</h2><p class="small text-secondary mb-0">Materi direkomendasikan berdasarkan kompetensi dengan skor terendah.</p></div><a href="{{ route('assignments') }}" class="btn btn-primary">Lihat Rencana Belajar</a></div></div></div>
-<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="{{ route('learning', ['profession_id' => (int)$attempt->profession_id]) }}">Buka Materi Belajar</a><a class="btn btn-outline-secondary" href="{{ route('profile') }}">Lihat Riwayat</a></div>
+<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-primary" href="{{ route('learning', ['profession_id' => (int)$attempt->profession_id]) }}">Buka Materi Belajar</a><a class="btn btn-outline-primary" href="{{ route('mapping') }}"><i class="bi bi-diagram-3 me-1"></i>Lihat Hasil Pemetaan</a><a class="btn btn-outline-secondary" href="{{ route('profile') }}">Lihat Riwayat</a></div>
 
 <details class="card sp-panel"><summary class="card-body p-4 fw-semibold">Lihat jawaban, kunci dan pembahasan {{ $attempt->attempt_id ? '' : '' }} soal</summary><div class="card-body pt-0">
   @php($items = DB::table('assessment_attempt_items')->where('attempt_id', $attempt->attempt_id)->orderBy('display_order')->get())
