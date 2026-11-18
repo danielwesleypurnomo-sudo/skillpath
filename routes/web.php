@@ -107,9 +107,6 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
 
 
 Route::middleware('auth')->group(function () {
-    // V3.0.0 M5-fix — progres tutorial onboarding (JSON, dipakai onboarding.js)
-    Route::post('/onboarding', [\App\Http\Controllers\OnboardingController::class, 'store'])->name('onboarding.store');
-
     Route::get('/profile', [\App\Http\Controllers\ProfileViewController::class, 'show'])->name('profile');
     Route::post('/profile/update', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.update');
     Route::patch('/profile', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.patch');

@@ -8,7 +8,6 @@
 
   <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
     <div><h1 class="h2 fw-bold mb-1">Halo, {{ $user->name }}</h1><p class="text-secondary mb-0">Lihat hasil terakhirmu dan lanjutkan belajar.</p></div>
-    <a class="btn btn-outline-primary sp-onboarding-reopen" href="{{ url('/dashboard?tutorial=1') }}"><i class="bi bi-play-circle me-1"></i>Panduan Singkat</a>
   </div>
   <section class="card sp-panel mb-4"><div class="card-body p-4 p-lg-5">
     <div class="row align-items-center g-4">

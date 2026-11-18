@@ -51,21 +51,6 @@ class DashboardController extends Controller
 
         $lastScores = $lastAssessment ? $this->assScores((int) $lastAssessment->attempt_id) : [];
 
-        // Onboarding (fail-safe V2.6.6: tabel tidak ada → default)
-        $onboardingState = null;
-        try {
-            $onboardingState = DB::table('user_onboarding')->where('user_id', $userId)->first();
-        } catch (\Throwable $e) {
-            $onboardingState = null;
-        }
-        if (! $onboardingState) {
-            try {
-                DB::table('user_onboarding')->insert(['user_id' => $userId, 'status' => 'not_started', 'current_step' => 0]);
-            } catch (\Throwable $e) { /* tabel hilang: pakai default */ }
-            $onboardingState = (object) ['status' => 'not_started', 'current_step' => 0];
-        }
-        $onboardingAuto = in_array($onboardingState->status, ['not_started', 'in_progress'], true) || $request->get('tutorial') === '1';
-
         $homeProfessionId = (int) ($activeLearning->profession_id ?? $lastAssessment->profession_id ?? 0);
         if (! $activeLearning) {
             $nextLink = '/professions'; $nextLabel = 'Pilih Profesi'; $nextTitle = 'Mulai dengan memilih profesi'; $nextDesc = 'Lihat profesi yang tersedia dan pilih bidang yang ingin kamu pelajari.';
@@ -84,7 +69,7 @@ class DashboardController extends Controller
         return view('dashboard', compact(
             'user', 'active', 'activeLearning', 'lastAssessment', 'inProgressAttempt',
             'assessmentCount', 'lessonCount', 'pendingAssignments', 'nextLessons', 'lastScores',
-            'onboardingState', 'onboardingAuto', 'homeProfessionId',
+            'homeProfessionId',
             'nextLink', 'nextLabel', 'nextTitle', 'nextDesc'
         ))->with('pageTitle', 'Beranda | SkillPath')->with('breadcrumb', 'Beranda');
     }

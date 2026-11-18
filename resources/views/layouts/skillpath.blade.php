@@ -98,67 +98,6 @@
 <script src="/assets/js/feedback.js"></script>
 <script src="/assets/js/app.js"></script>
 
-{{-- ===== Tutorial pengguna (gaya game: menggandeng user berpindah halaman) ===== --}}
-@if (auth()->check())
-<div class="modal fade sp-onboarding-modal" id="spOnboardingModal" tabindex="-1" aria-labelledby="spOnboardingTitle" aria-hidden="true"
-     data-onboarding-modal
-     data-onboarding-auto="{{ $onboardingAuto ? '1' : '0' }}"
-     data-onboarding-status="{{ $onboardingState->status }}"
-     data-onboarding-step="{{ (int)$onboardingState->current_step }}"
-     data-onboarding-href-professions="{{ route('professions') }}"
-     data-onboarding-href-assessment="{{ url('/assessment') }}"
-     data-onboarding-href-assignments="{{ route('assignments') }}"
-     data-onboarding-href-profile="{{ route('profile') }}"
-     data-onboarding-csrf="{{ csrf_token() }}">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
-      <div class="modal-body">
-        <div class="sp-onboarding-head">
-          <div class="sp-onboarding-mascot-wrap">
-            <img src="/assets/images/pathy/curious.png" data-onboarding-mascot alt="Pathy menemanimu" style="width:120px;">
-            <div class="sp-onboarding-bubble" data-onboarding-bubble>Halo! Aku Pathy, panduanmu di SkillPath.</div>
-          </div>
-          <div>
-            <span class="sp-eyebrow">PANDUAN PENGGUNAAN SKILLPATH</span>
-            <h2 class="h4 fw-bold mb-2" id="spOnboardingTitle" data-onboarding-title>Kenalan dulu dengan SkillPath?</h2>
-            <p class="text-secondary mb-0" data-onboarding-intro>Ikuti lima langkah singkat untuk mengenal fitur utama. Tutorial ini opsional dan bisa kamu ulang kapan saja.</p>
-          </div>
-        </div>
-        <div data-onboarding-welcome>
-          <div class="sp-onboarding-stage">
-            <h3>Mulai dari kebutuhanmu</h3>
-            <p>Di tiap langkah, SkillPath akan membawamu langsung ke halaman yang ditunjuk.</p>
-          </div>
-          <div class="sp-onboarding-footer">
-            <button type="button" class="btn btn-link text-secondary" data-onboarding-skip>Nanti saja</button>
-            <button type="button" class="btn btn-primary" data-onboarding-start>Mulai tutorial <i class="bi bi-arrow-right ms-1"></i></button>
-          </div>
-        </div>
-        <div data-onboarding-steps hidden>
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="sp-onboarding-step-count" data-onboarding-count>LANGKAH 1 DARI 5</span>
-            <span class="small text-secondary" data-onboarding-menu>Jelajahi Profesi</span>
-          </div>
-          <div class="sp-onboarding-progress mb-3"><span data-onboarding-progress style="width:20%"></span></div>
-          <div class="sp-onboarding-stage">
-            <h3 data-onboarding-step-title></h3>
-            <p data-onboarding-step-description></p>
-          </div>
-          <div class="sp-onboarding-footer">
-            <button type="button" class="btn btn-link text-secondary" data-onboarding-skip>Lewati tutorial</button>
-            <div class="sp-onboarding-actions">
-              <button type="button" class="btn btn-outline-secondary" data-onboarding-prev disabled>Kembali</button>
-              <a class="btn btn-outline-primary" data-onboarding-open hidden>Buka halaman <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-              <button type="button" class="btn btn-primary" data-onboarding-next>Lanjut <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-@endif
-<script src="/assets/js/onboarding.js"></script>
 @stack('scripts')
 </body>
 </html>
