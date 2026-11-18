@@ -35,7 +35,6 @@
         </script>
     </head>
     <body>
-<a href="#main-content" class="sp-skip-link">Lewati ke konten utama</a>
         @include('layouts.partials.intro-loader')
         @yield('content')
 
