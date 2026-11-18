@@ -31,7 +31,6 @@
   @endif
 </head>
 <body>
-<a href="#main-content" class="sp-skip-link">Lewati ke konten utama</a>
 <section class="app-view">
 @if (session('flash_type'))
 <div class="sp-server-flash alert alert-{{ session('flash_type') }} alert-dismissible fade show" role="alert">
