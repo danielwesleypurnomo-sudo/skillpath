@@ -23,5 +23,5 @@
 @if (!$results->count())<tr><td colspan="5" class="text-secondary text-center">Belum ada hasil asesmen.</td></tr>@endif
 </tbody>
 </table></div></div></section>
-<p class="small text-secondary mt-3">Angka mencakup akun demo. Hasil ujian internal bukan sertifikasi IBM atau bukti kesiapan kerja.</p>
+<p class="small text-secondary mt-3">Angka mencakup akun demo. Hasil ujian internal bukan sertifikasi pihak ketiga atau bukti kesiapan kerja.</p>
 @endsection

@@ -23,7 +23,7 @@
 </div></fieldset>
 <div class="d-flex gap-2"><button class="btn btn-primary">Simpan Sumber</button><a href="{{ route('admin.resources') }}" class="btn btn-outline-secondary">Batal</a></div></form></div></section>
 @else
-<div class="sp-page-intro"><div><h1>Referensi Lama</h1><p>Referensi ini mendukung catatan eksplorasi lama, bukan kurikulum IBM yang digunakan pada asesmen saat ini.</p></div><a class="btn btn-primary" href="{{ route('admin.resources', ['form' => 1]) }}"><i class="bi bi-plus-lg me-2"></i>Tambah Sumber</a></div>
+<div class="sp-page-intro"><div><h1>Referensi Lama</h1><p>Referensi ini mendukung catatan eksplorasi lama, bukan kurikulum acuan yang digunakan pada asesmen saat ini.</p></div><a class="btn btn-primary" href="{{ route('admin.resources', ['form' => 1]) }}"><i class="bi bi-plus-lg me-2"></i>Tambah Sumber</a></div>
 <section class="card sp-panel"><div class="card-body p-4"><div class="table-responsive"><table class="table align-middle">
 <thead><tr><th>Judul</th><th>Profesi</th><th>Jenis</th><th>Tautan skill</th><th class="text-end">Aksi</th></tr></thead>
 <tbody>

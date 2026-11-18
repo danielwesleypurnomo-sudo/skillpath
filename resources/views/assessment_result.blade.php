@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="sp-learn-hero"><h1>Hasil {{ $attempt->profession_title }}</h1><p>Skor per kompetensi beserta rekomendasi materi. Hasil Asesmen Awal tersimpan terpisah dari Tes Ulang.</p></div>
-<div class="alert alert-info sp-assessment-notice" role="note"><strong>Hasil tes pembelajaran SkillPath.</strong> Angka ini bukan tingkat profesional, sertifikasi, atau kredensial IBM. Materi dan soal masih perlu validasi pakar.</div>
+<div class="alert alert-info sp-assessment-notice" role="note"><strong>Hasil tes pembelajaran SkillPath.</strong> Angka ini bukan tingkat profesional, sertifikasi, atau kredensial pihak ketiga. Materi dan soal masih perlu validasi pakar.</div>
 <div class="row g-3 mb-4">
   <div class="col-lg-4"><section class="card sp-panel h-100"><div class="card-body p-4"><p class="sp-eyebrow">SKOR KESELURUHAN</p><strong class="sp-result-score" style="font-size:3rem">{{ number_format((float)$attempt->score, 2, ',', '.') }}</strong><span class="text-secondary">/100</span><p class="small text-secondary mt-2 mb-0">{{ \App\Services\AssessmentHelper::status((float)$attempt->score) }}</p></div></section></div>
   <div class="col-lg-8"><section class="card sp-panel h-100"><div class="card-body p-4"><h2 class="h5">Hasil menurut kompetensi</h2>

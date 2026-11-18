@@ -36,14 +36,14 @@
   </div></article></div>
   <div class="col-xl-4"><aside class="card sp-panel"><div class="card-body p-4">
     <h2 class="h6">Dasar penyusunan materi</h2>
-    <p class="small text-secondary">Konten ini merupakan materi orisinal SkillPath yang mengikuti topik kursus IBM SkillsBuild. Materi ini tidak diterbitkan, dinilai, atau disertifikasi oleh IBM.</p>
+    <p class="small text-secondary">Konten ini merupakan materi orisinal SkillPath. Struktur kompetensi mengacu pada koleksi terbuka SkillsCommons (CC BY) — SkillPath tidak berafiliasi dengan penyedia kredensial eksternal mana pun.</p>
     @if ($sourceRecord)
     <p class="small mb-1"><strong>Kursus atau topik terkait:</strong> {{ $sourceRecord->catalog_course_titles }}</p>
     <p class="small text-secondary mb-2">{{ $sourceRecord->reference_scope }}</p>
-    <a href="{{ $sourceRecord->public_catalog_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Lihat katalog IBM</a>
-    <p class="small text-secondary mt-2">Tautan menuju katalog publik, bukan salinan atau jaminan akses ke modul IBM. Isi kursus yang memerlukan login belum diperiksa secara menyeluruh.</p>
+    <a href="{{ $sourceRecord->public_catalog_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Lihat koleksi terbuka</a>
+    <p class="small text-secondary mt-2">Tautan membuka pencarian koleksi terbuka SkillsCommons. Isi koleksi di luar SkillPath belum diperiksa secara menyeluruh.</p>
     @elseif (!empty($lesson->source_url))
-    <a href="{{ $lesson->source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Lihat katalog IBM</a>
+    <a href="{{ $lesson->source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Lihat koleksi terbuka</a>
     @endif
     <hr>
     <p class="small text-secondary mb-2">Latihan mandiri belum dinilai otomatis. Menandai selesai hanya mencatat progres, bukan bukti penguasaan kemampuan.</p>

@@ -122,7 +122,7 @@ class LearningController extends Controller
         $comp = $profession ? AssessmentHelper::competencies($pid) : [];
 
         return view('resources', compact('professions', 'pid', 'profession', 'comp'))
-            ->with('pageTitle', 'Referensi IBM SkillsBuild | SkillPath')->with('breadcrumb', 'Referensi Pembelajaran');
+            ->with('pageTitle', 'Referensi Pembelajaran | SkillPath')->with('breadcrumb', 'Referensi Pembelajaran');
     }
 
     public function methodology()

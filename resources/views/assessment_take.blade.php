@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="sp-learn-hero"><span class="sp-eyebrow">{{ $attempt->package === 'A' ? 'ASESMEN AWAL' : 'TES ULANG' }}</span><h1>{{ $attempt->profession_title }}</h1><p>24 soal — kerjakan seluruhnya sebelum kirim.</p></div>
-<div class="alert alert-warning" role="note">Ini adalah asesmen pembelajaran internal ({{ $reviewLabel }}), bukan ujian sertifikasi IBM. <a href="{{ route('methodology') }}">Baca metode penilaian</a>.</div>
+<div class="alert alert-warning" role="note">Ini adalah asesmen pembelajaran internal ({{ $reviewLabel }}), bukan ujian sertifikasi pihak ketiga. <a href="{{ route('methodology') }}">Baca metode penilaian</a>.</div>
 <div class="alert alert-info" role="note">Jawaban tersimpan sementara pada sesi browser ini saat kamu memilih opsi. Jika membuka perangkat atau sesi browser lain, jawaban perlu diisi kembali. Hasil baru tersimpan di database setelah kamu menekan Kirim Jawaban.</div>
 
 <form method="post" action="{{ url('/assessment-submit') }}" id="assessmentForm" data-assessment-draft="{{ $attempt->attempt_id }}" data-sp-confirm="Kamu akan mengirim jawaban untuk dinilai. Setelah terkirim, jawaban tidak dapat diubah." data-sp-confirm-title="Kirim Jawaban Sekarang?" data-sp-confirm-cancel="Periksa Lagi" data-sp-confirm-accept="Ya, Kirim Jawaban">

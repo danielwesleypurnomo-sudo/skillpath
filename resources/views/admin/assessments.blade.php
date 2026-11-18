@@ -4,7 +4,7 @@
 @section('page_title', 'SkillPath Admin')
 
 @section('content')
-<div class="mb-4"><h1 class="h2 fw-bold mb-1">Materi & Bank Soal</h1><p class="text-secondary">Kelola materi dan periksa soal asesmen internal. Mode saat ini: {{ $reviewMode }}. Dalam mode uji coba, soal draf masih dapat dikerjakan dengan peringatan. Atur environment SKILLPATH_ASSESSMENT_REVIEW_MODE=approved pada server untuk membatasi pemilihan hanya pada butir berstatus approved internal. Persetujuan editorial tetap bukan validasi IBM atau validasi psikometrik.</p></div>
+<div class="mb-4"><h1 class="h2 fw-bold mb-1">Materi & Bank Soal</h1><p class="text-secondary">Kelola materi dan periksa soal asesmen internal. Mode saat ini: {{ $reviewMode }}. Dalam mode uji coba, soal draf masih dapat dikerjakan dengan peringatan. Atur environment SKILLPATH_ASSESSMENT_REVIEW_MODE=approved pada server untuk membatasi pemilihan hanya pada butir berstatus approved internal. Persetujuan editorial tetap bukan validasi pakar atau validasi psikometrik.</p></div>
 <div class="row g-3 mb-4">
 @foreach ($counts as $name => $n)
 <div class="col-sm-6 col-xl"><div class="card sp-panel h-100"><div class="card-body p-3"><div class="text-secondary small">{{ $name }}</div><strong class="h3 mb-0">{{ (int)$n }}</strong></div></div></div>
