@@ -55,9 +55,4 @@ class AdminController extends Controller
 
         return view('admin.users', $this->withAdmin($request, 'users', compact('rows', 'q')));
     }
-
-    public function legacy(Request $request)
-    {
-        return view('admin.legacy', $this->withAdmin($request, 'legacy'));
-    }
 }

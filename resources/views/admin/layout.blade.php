@@ -33,8 +33,6 @@
     <a class="nav-link nav-item {{ $adminSection === 'results' ? 'active' : '' }}" href="{{ route('admin.results') }}"><span class="nav-icon"><i class="bi bi-clipboard-data"></i></span><span>Hasil Ujian</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'analytics' ? 'active' : '' }}" href="{{ route('admin.analytics') }}"><span class="nav-icon"><i class="bi bi-bar-chart"></i></span><span>Analitik</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'users' ? 'active' : '' }}" href="{{ route('admin.users') }}"><span class="nav-icon"><i class="bi bi-people"></i></span><span>Pengguna</span></a>
-    <div class="sp-nav-secondary-label px-3 pt-3 pb-1">Pengelolaan data lama</div>
-    <a class="nav-link nav-item {{ in_array($adminSection, ['legacy','categories','skills','profession_skills','activities','activity_skills','tools','resources','achievements','pathy_test'], true) ? 'active' : '' }}" href="{{ route('admin.legacy') }}"><span class="nav-icon"><i class="bi bi-archive"></i></span><span>Data Lama</span></a>
   </nav>
   <div class="mt-auto px-2 pb-3"><a class="nav-link nav-item" href="{{ url('/') }}"><span class="nav-icon"><i class="bi bi-box-arrow-up-right"></i></span><span>Lihat Website</span></a><a class="nav-link nav-item" href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span>Keluar</span></a></div>
   <form id="logout-form" method="POST" action="{{ route('logout') }}">@csrf</form>

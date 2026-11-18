@@ -67,10 +67,9 @@ Route::get('/dashboard', function () {
 
 // V3.0.0 M0 — panel admin dilindungi is_admin (pengganti require_admin V2.6.6)
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
-    // M4 — Dashboard + Users (admin/index.php) + Legacy (admin/legacy.php)
+    // M4 — Dashboard + Users (admin/index.php)
     Route::get('/', [\App\Http\Controllers\Admin\AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('/users', [\App\Http\Controllers\Admin\AdminController::class, 'users'])->name('admin.users');
-    Route::get('/legacy', [\App\Http\Controllers\Admin\AdminController::class, 'legacy'])->name('admin.legacy');
 
     // M4 — Profesi (admin/professions.php)
     Route::get('/professions', [\App\Http\Controllers\Admin\ProfessionsAdminController::class, 'index'])->name('admin.professions');
