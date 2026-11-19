@@ -82,6 +82,20 @@ class AssessmentController extends Controller
             return redirect('/assessment?profession_id='.$pid)->with('flash_warning', 'Soal belum tersedia: perlu 24 soal terbagi 8/8/8 di tiga kompetensi.');
         }
 
+        // V3.0.2 — randomize urutan soal per attempt (masukan dosen: soal sebaiknya diacak).
+        // Kompisi 8/8/8 tetap terjaga karena shuffle dilakukan per grup kompetensi, bukan global.
+        $grouped = $questions->groupBy('competency_code');
+        $shuffled = $grouped->flatMap(fn ($group) => $group->shuffle())->values();
+        // shuffle posisi awal: campur kompetensi agar tidak mengelompok (interleave proporsional)
+        $interleaved = collect();
+        $queues = $shuffled->groupBy('competency_code')->map(fn ($g) => $g->values());
+        while ($queues->contains(fn ($q) => $q->isNotEmpty())) {
+            foreach ($queues as $q) {
+                if ($q->isNotEmpty()) $interleaved->push($q->shift());
+            }
+        }
+        $questions = $interleaved;
+
         $attemptId = DB::table('assessment_attempts')->insertGetId([
             'user_id' => $uid, 'profession_id' => $pid, 'package' => $package,
             'status' => 'started', 'started_at' => now(),
