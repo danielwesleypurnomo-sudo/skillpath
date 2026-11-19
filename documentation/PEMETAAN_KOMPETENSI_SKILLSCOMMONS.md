@@ -234,35 +234,37 @@
 
 ## Bukti Verifikasi Modul (diperiksa langsung via REST API SkillsCommons, 19 November 2026)
 
-Berikut modul yang **sudah dibuka dan diperiksa isinya** (bukan sekadar judul) — membuktikan koleksi SkillsCommons benar-benar berisi modul pembelajaran terstruktur, bukan sekadar dokumen administratif:
+Berikut modul yang **sudah dibuka dan diperiksa isinya**
+
+> **⚠️ Catatan tautan:** SkillsCommons bermigrasi platform (situp lama `www.skillscommons.org/handle/taaccct/...` kini 404). Tautan resmi yang aktif berformat `library.skillscommons.org/items/<uuid>` — seluruh tautan di bawah sudah menggunakan format baru dan terverifikasi aktif (HTTP 200). (bukan sekadar judul) — membuktikan koleksi SkillsCommons benar-benar berisi modul pembelajaran terstruktur, bukan sekadar dokumen administratif:
 
 ### DA03 — BUSIT209 (Data Visualization: 2 modules) — Arapahoe CC
-- Handle: https://www.skillscommons.org/handle/taaccct/5439 · Lisensi: CC BY
+- Handle: https://library.skillscommons.org/items/da3ea934-af33-4326-a5c6-76c65b164504 · Lisensi: CC BY
 - Isi paket: **Syllabus, Course Docs, Storyline, SCORM, Lessons, Assignments, Module 1, Module 2** (8 berkas)
 - Mendukung: DA03 Data Visualization & Communication — ada modul pelajaran + tugas yang bisa dijadikan referensi struktur pembelajaran
 
 ### UX02 — UXUI 1471 Prototyping I (ACC) — Austin CC
-- Handle: https://www.skillscommons.org/handle/taaccct/7471 · Lisensi: CC BY
+- Handle: https://library.skillscommons.org/items/baec6c4e-8092-49f7-8e86-83dca54e451a · Lisensi: CC BY
 - Isi paket: **OER Information, Course Files, CommonCartridge (.imscc)** (4 berkas)
 - Mendukung: UX02 User Journey & Wireframing — prototyping tools & techniques untuk produk digital
 
 ### UX03 — HCS 180 Usability and Human Factors — Hazard CTC
-- Handle: https://www.skillscommons.org/handle/taaccct/15312 · Lisensi: CC BY
+- Handle: https://library.skillscommons.org/items/2951cec5-5e9a-470e-b771-5b1185153642 · Lisensi: CC BY
 - Isi paket: **Syllabus + 6 modul bab (C1–C6) lengkap dengan activities** (20+ berkas SCORM)
 - Mendukung: UX03 Usability Evaluation — kursus usability & human factors utuh dengan aktivitas interaktif
 
 ### QA02 — Learning Activity: CPS 161 Debugging with Print Statements — Jackson College
-- Handle: https://www.skillscommons.org/handle/taaccct/6944 · Lisensi: CC BY
+- Handle: https://library.skillscommons.org/items/1fbfa7ed-6789-420a-ae85-126eaa1ca9bb · Lisensi: CC BY
 - Isi paket: **SCORM interactive learning activity** (7 MB)
 - Mendukung: QA02 Debugging & Failure Analysis — aktivitas pembelajaran debugging interaktif siap pakai
 
 ### BA01 — Requirements Documentation — Western Technical College
-- Handle: https://www.skillscommons.org/handle/taaccct/9740 · Lisensi: CC BY
+- Handle: https://library.skillscommons.org/items/c7792a94-f848-424c-8b8f-51d73c75a2c7 · Lisensi: CC BY
 - Isi paket: **Course Design, Schedule, Quality Rubrics** (3 berkas)
 - Mendukung: BA01 Problem Framing & Analysis Planning — course design lengkap + rubrik penilaian
 
 ### WD01 — Fundamentals of Web Programming — RxTN (Tennessee Board of Regents)
-- Handle: https://www.skillscommons.org/handle/taaccct/8514 · Lisensi: CC BY
+- Handle: https://library.skillscommons.org/items/13cfb2f0-e5f8-4fa1-be93-1770dc639848 · Lisensi: CC BY
 - Isi paket: **Syllabus, SME Form, Course Package 24MB** (3 berkas)
 - Mendukung: WD01 HTML & CSS Fundamentals — paket kursus web dasar utuh
 
