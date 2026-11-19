@@ -122,12 +122,10 @@
 
 **Kandidat koleksi terbaik (hasil identifikasi):**
 
-- **Materials to Support Courses in Information Technology** — Savannah Technical College
-  - Alasan: Kumpulan materi pendukung mata kuliah TI — bisa mengandung modul debugging
-- **CMCC CPT 296 Python** — Central Maine Community College
-  - Alasan: Pendukung: praktik debugging di kode (konteks pemrograman)
+- **Learning Activity: CPS 161 Debugging with Print Statements** — Jackson College ✅ *terverifikasi*
+  - Alasan: Aktivitas pembelajaran debugging interaktif berformat SCORM — persis kompetensi QA02 (lihat Bukti Verifikasi Modul)
 
-**Catatan kurasi:** Kategori tipis. Debugging sebagai kompetensi tersendiri jarang dijadikan koleksi tersendiri.
+**Catatan kurasi:** Kategori tipis, tetapi item SCORM debugging yang terverifikasi menutup kebutuhan referensi inti.
 
 ### QA03 — Regression & Release Checks
 
@@ -176,8 +174,8 @@
 
 **Kandidat koleksi terbaik (hasil identifikasi):**
 
-- **HCS 180 Usability and Human Factors** — Hazard Community and Technical College
-  - Alasan: PERSIS kompetensi UX03: usability & human factors
+- **HCS 180 Usability and Human Factors** — Hazard Community and Technical College ✅ *terverifikasi*
+  - Alasan: Persis kompetensi UX03; paket berisi syllabus + 6 modul bab dengan aktivitas interaktif (SCORM) — lihat Bukti Verifikasi Modul
 
 **Catatan kurasi:** Satu materi yang sangat relevan — jadikan kandidat utama.
 
@@ -230,6 +228,45 @@
 **Catatan kurasi:** Hasil pencarian didominasi HVAC/otomotif (kata 'troubleshooting' ambigu). Yang relevan untuk testing web tipis — WD03 lebih kuat dengan materi orisinal.
 
 ---
+
+
+---
+
+## Bukti Verifikasi Modul (diperiksa langsung via REST API SkillsCommons, 19 November 2026)
+
+Berikut modul yang **sudah dibuka dan diperiksa isinya** (bukan sekadar judul) — membuktikan koleksi SkillsCommons benar-benar berisi modul pembelajaran terstruktur, bukan sekadar dokumen administratif:
+
+### DA03 — BUSIT209 (Data Visualization: 2 modules) — Arapahoe CC
+- Handle: https://www.skillscommons.org/handle/taaccct/5439 · Lisensi: CC BY
+- Isi paket: **Syllabus, Course Docs, Storyline, SCORM, Lessons, Assignments, Module 1, Module 2** (8 berkas)
+- Mendukung: DA03 Data Visualization & Communication — ada modul pelajaran + tugas yang bisa dijadikan referensi struktur pembelajaran
+
+### UX02 — UXUI 1471 Prototyping I (ACC) — Austin CC
+- Handle: https://www.skillscommons.org/handle/taaccct/7471 · Lisensi: CC BY
+- Isi paket: **OER Information, Course Files, CommonCartridge (.imscc)** (4 berkas)
+- Mendukung: UX02 User Journey & Wireframing — prototyping tools & techniques untuk produk digital
+
+### UX03 — HCS 180 Usability and Human Factors — Hazard CTC
+- Handle: https://www.skillscommons.org/handle/taaccct/15312 · Lisensi: CC BY
+- Isi paket: **Syllabus + 6 modul bab (C1–C6) lengkap dengan activities** (20+ berkas SCORM)
+- Mendukung: UX03 Usability Evaluation — kursus usability & human factors utuh dengan aktivitas interaktif
+
+### QA02 — Learning Activity: CPS 161 Debugging with Print Statements — Jackson College
+- Handle: https://www.skillscommons.org/handle/taaccct/6944 · Lisensi: CC BY
+- Isi paket: **SCORM interactive learning activity** (7 MB)
+- Mendukung: QA02 Debugging & Failure Analysis — aktivitas pembelajaran debugging interaktif siap pakai
+
+### BA01 — Requirements Documentation — Western Technical College
+- Handle: https://www.skillscommons.org/handle/taaccct/9740 · Lisensi: CC BY
+- Isi paket: **Course Design, Schedule, Quality Rubrics** (3 berkas)
+- Mendukung: BA01 Problem Framing & Analysis Planning — course design lengkap + rubrik penilaian
+
+### WD01 — Fundamentals of Web Programming — RxTN (Tennessee Board of Regents)
+- Handle: https://www.skillscommons.org/handle/taaccct/8514 · Lisensi: CC BY
+- Isi paket: **Syllabus, SME Form, Course Package 24MB** (3 berkas)
+- Mendukung: WD01 HTML & CSS Fundamentals — paket kursus web dasar utuh
+
+**Kesimpulan verifikasi:** modul-modul di atas berformat **SCORM / CommonCartridge** — format standar yang dapat diimpor ke LMS (Moodle, Canvas). Artinya koleksi ini bukan sekadar dokumen statis, melainkan modul pembelajaran terstruktur (tujuan, aktivitas, evaluasi) yang mendukung posisi SkillPath sebagai referensi struktur pembelajaran. Konten tetap bahasa Inggris dan perlu adaptasi — posisi SkillPath: **materi orisinal berbahasa Indonesia, koleksi SCORM ini sebagai kredensial keterlacakan struktur**.
 
 ## Teks Atribusi Siap Pakai (untuk laporan & aplikasi)
 
