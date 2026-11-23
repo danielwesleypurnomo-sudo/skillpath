@@ -892,6 +892,7 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-tree-node:hover,.sp-tree-node:focus-within {transform:translateY(-3px);box-shadow:0 13px 30px rgba(30,65,113,.13);}
 .sp-tree-node.is-reflected {border-color:#74cdbf;background:linear-gradient(145deg,#e8fbf5,#f5fffe);}
 .sp-tree-node.is-unreflected {background:#f7f9fc;}
+.sp-tree-node.is-unreflected p {color:#4c5d70;} /* V3.0.2 a11y: kontras teks Belum Tercermin ≥4.5:1 */
 .sp-tree-node .sp-node-icon {display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#e4ebf5;color:#607b97;font-size:1.2rem;margin-bottom:.85rem;}
 .sp-tree-node.is-reflected .sp-node-icon {background:#caf6e9;color:#176d57;}
 .sp-tree-node h3 {font-size:.96rem;font-weight:700;line-height:1.4;margin-bottom:.3rem;}
@@ -908,7 +909,7 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-badge-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;}
 .sp-badge-tile {border:1px solid #dce6f2;border-radius:15px;padding:1rem;background:#fbfdff;}
 .sp-badge-tile.is-earned {border-color:#a5dcd0;background:linear-gradient(135deg,#f2fcf8,#f6faff);}
-.sp-badge-tile:not(.is-earned) {opacity:.65;}
+.sp-badge-tile:not(.is-earned) {background:#f1f5f9;} /* V3.0.2 a11y: opacity 0.65 merusak kontras teks (WCAG); diganti background pudar */
 .sp-badge-icon {width:46px;height:46px;background:#e5ebf1;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;color:#66809a;margin-bottom:.7rem;}
 .sp-badge-tile.is-earned .sp-badge-icon {background:#d1f3eb;color:#267767;}
 .sp-badge-tile strong {font-size:.91rem;display:block;}
@@ -1000,7 +1001,9 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-badge-tile.is-earned .sp-badge-icon{background:#FFC928;color:#173A70}
 .sp-badge-tile.is-earned p{color:#5B4A1D}
 .sp-badge-earned-date{display:inline-block;margin-top:.35rem;color:#71520A!important;font-weight:700}
-.sp-badge-tile.is-locked{opacity:.72}
+.sp-badge-tile.is-locked{background:#f1f5f9;border-color:#e2e8f0} /* V3.0.2 a11y: ganti opacity (merusak kontras) dengan background pudar */
+.sp-badge-tile.is-locked .sp-badge-icon{opacity:.55}
+.sp-badge-tile.is-locked p{color:#51647a}
 [data-bs-theme=dark] .sp-badge-tile.is-earned,[data-theme=dark] .sp-badge-tile.is-earned{background:linear-gradient(145deg,#4C3B12 0%,#5B4718 100%);border-color:#D6A91F;color:#FFF4CE}
 [data-bs-theme=dark] .sp-badge-tile.is-earned p,[data-theme=dark] .sp-badge-tile.is-earned p{color:#F5E6B6}
 [data-bs-theme=dark] .sp-badge-earned-date,[data-theme=dark] .sp-badge-earned-date{color:#FFE28A!important}
