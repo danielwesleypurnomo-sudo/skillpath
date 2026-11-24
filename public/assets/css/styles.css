@@ -1082,3 +1082,21 @@ html[data-bs-theme="dark"] .sp-answer-guide summary{color:#93C5FD}
 /* V3.0.1 — alignment sidebar: logo rata dengan kolom ikon menu (21px), bukan 16px.
    px-3 Bootstrap dipakai !important, jadi markup diganti class sendiri. */
 .sidebar-logo-align{padding-left:21px;padding-right:16px}
+
+/* V3.0.2 — reading progress bar di atas halaman materi (gaya Cisco/SAP Learning Hub) */
+.sp-reading-progress{position:sticky;top:0;z-index:1050;height:4px;background:rgba(37,99,235,.12);border-radius:0 0 4px 4px;overflow:hidden}
+.sp-reading-progress span{display:block;height:100%;background:linear-gradient(90deg,#2563EB,#38BDF8);transition:width .1s linear}
+html[data-bs-theme="dark"] .sp-reading-progress{background:rgba(56,189,248,.15)}
+html[data-bs-theme="dark"] .sp-reading-progress span{background:linear-gradient(90deg,#2563EB,#7DD3FC)}
+@media (prefers-reduced-motion: reduce){.sp-reading-progress span{transition:none}}
+
+/* V3.0.2 — Pathy AI floating tutor widget di halaman materi */
+.sp-tutor-fab{position:fixed;right:24px;bottom:24px;z-index:1040;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:1px solid #BFDBFE;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(15,36,84,.18);cursor:pointer;font-weight:700;font-size:.9rem;color:#1D4ED8;transition:transform .18s ease}
+.sp-tutor-fab:hover{transform:translateY(-2px)}
+.sp-tutor-fab img{width:44px;height:44px}
+.sp-tutor-panel{position:fixed;right:24px;bottom:24px;z-index:1045;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow-y:auto;box-shadow:0 18px 50px rgba(15,36,84,.22);animation:spTutorIn .2s ease}
+@keyframes spTutorIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html[data-bs-theme="dark"] .sp-tutor-fab{background:#122A44;border-color:#2C4A73;color:#7DD3FC}
+html[data-bs-theme="dark"] .sp-tutor-panel{background:var(--bs-body-bg)}
+@media(max-width:575px){.sp-tutor-fab{right:14px;bottom:14px;padding:6px 14px 6px 6px}.sp-tutor-fab img{width:36px;height:36px}}
+@media (prefers-reduced-motion: reduce){.sp-tutor-fab,.sp-tutor-panel{animation:none;transition:none}}

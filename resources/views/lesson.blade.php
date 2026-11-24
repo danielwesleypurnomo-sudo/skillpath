@@ -14,6 +14,25 @@
 @endphp
 
 @section('content')
+{{-- V3.0.2 — reading progress bar gaya Cisco/SAP Learning Hub: penuh saat halaman materi selesai dibaca (scroll) --}}
+<div class="sp-reading-progress" aria-hidden="true"><span id="spReadingFill" style="width:0%"></span></div>
+@push('scripts')
+<script>
+  (function () {
+    var fill = document.getElementById('spReadingFill');
+    if (!fill) return;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? Math.min(100, Math.round(h.scrollTop / max * 100)) : 100;
+      fill.style.width = pct + '%';
+    }
+    document.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+@endpush
 <div class="sp-page-intro"><div><a class="small text-decoration-none" href="{{ route('assignments') }}"><i class="bi bi-arrow-left me-1"></i>Kembali ke Rencana Belajar</a><p class="sp-eyebrow mt-3 mb-1">{{ $lesson->competency_code }} · {{ $comp->title ?? '' }}</p><h1>{{ $lesson->title }}</h1><p>Profesi: {{ $profession->title ?? '-' }}</p></div><span class="badge {{ $isDone ? 'text-bg-success' : 'text-bg-secondary' }} align-self-start">{{ $isDone ? 'Ditandai selesai' : 'Belum selesai' }}</span></div>
 <div class="row g-4">
   <div class="col-xl-8"><article class="card sp-panel"><div class="card-body p-4 p-lg-5 sp-lesson-copy">
@@ -50,13 +69,13 @@
     <a class="small" href="{{ route('methodology') }}">Metode penilaian dan sumber kredensial</a>
     </div></aside>
 
-    {{-- ===== V3.1 — Pathy AI · Asisten Belajar ===== --}}
-    <aside class="card sp-panel mt-4" id="pathyTutorCard">
+    {{-- ===== V3.1 — Pathy AI · Asisten Belajar (floating widget, dibuka via tombol Pathy) ===== --}}
+    <aside class="card sp-panel sp-tutor-panel" id="pathyTutorCard" hidden>
       <div class="card-body p-4">
         <div class="d-flex align-items-center gap-2 mb-3">
           <img src="/images/pathy/animated/happy.gif" alt="Pathy AI" style="width:44px;height:44px;">
-          <div><strong>Pathy AI</strong> <span class="badge text-bg-primary-subtle text-primary border ms-1">Asisten Belajar</span>
-          <div class="small text-secondary">Menjelaskan materi ini — bukan mengerjakan ujian.</div></div>
+          <div><strong>Pathy AI</strong> <span class="badge text-bg-primary-subtle text-primary border ms-1">Asisten Belajar</span></div>
+          <button type="button" class="btn-close ms-auto" data-tutor-close aria-label="Tutup Pathy AI"></button>
         </div>
         <div id="tutorLog" class="d-grid gap-2 mb-3" style="max-height:340px;overflow-y:auto;">
           <div class="border rounded-3 p-2 px-3 small text-secondary" style="background:#fbfdff;">Halo! Aku Pathy. Tanya apa saja tentang materi <strong>{{ $lesson->title }}</strong> — aku jelaskan berdasarkan isinya.</div>
@@ -73,6 +92,24 @@
     </aside>
   </div>
 </div>
+<button type="button" id="pathyFab" class="sp-tutor-fab" aria-expanded="false" aria-controls="pathyTutorCard">
+  <img src="/images/pathy/animated/happy.gif" alt="" aria-hidden="true"><span>Tanya Pathy</span>
+</button>
+<script>
+  (function () {
+    var fab = document.getElementById('pathyFab');
+    var panel = document.getElementById('pathyTutorCard');
+    if (!fab || !panel) return;
+    function setOpen(open) {
+      panel.hidden = !open;
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fab.style.display = open ? 'none' : '';
+    }
+    fab.addEventListener('click', function () { setOpen(true); });
+    panel.querySelector('[data-tutor-close]').addEventListener('click', function () { setOpen(false); });
+    setOpen(false);
+  })();
+</script>
 @push('scripts')
 <script src="/assets/js/tutor.js"></script>
 @endpush
