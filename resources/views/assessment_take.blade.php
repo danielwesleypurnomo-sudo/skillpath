@@ -12,7 +12,8 @@
 @csrf
 <input type="hidden" name="attempt_id" value="{{ (int)$attempt->attempt_id }}">
 
-@php($lastCode=''); @php($shown=0)
+@php($lastCode='')
+    @php($shown=0)
 @foreach($items as $q)
     @php($shown++)
     @if($lastCode !== $q->competency_code)

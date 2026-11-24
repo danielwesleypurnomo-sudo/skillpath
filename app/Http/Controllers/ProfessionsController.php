@@ -72,6 +72,12 @@ class ProfessionsController extends Controller
             })
             ->distinct()->orderBy('c.name')->pluck('c.name');
 
+        // V3.0.2 — profesi aktif untuk penanda kartu (POV QA F-3: user perlu tahu
+        // "Mulai Asesmen" pada kartu lain tidak mengubah profesi aktifnya)
+        $activeProfessionId = (int) (DB::table('user_selected_professions')
+            ->where('user_id', $userId)->where('is_active', 1)
+            ->orderByDesc('selected_at')->value('profession_id') ?? 0);
+
         // detail profesi (?id=)
         $detail = null; $detailSkills = collect(); $detailCompetencies = collect();
         if ($request->filled('id')) {
@@ -96,7 +102,7 @@ class ProfessionsController extends Controller
         }
 
         return view('professions', compact(
-            'q', 'category', 'professions', 'categories', 'detail', 'detailSkills', 'detailCompetencies'
+            'q', 'category', 'professions', 'categories', 'detail', 'detailSkills', 'detailCompetencies', 'activeProfessionId'
         ))->with('pageTitle', 'SkillPath')->with('breadcrumb', 'Jelajahi Profesi');
     }
 

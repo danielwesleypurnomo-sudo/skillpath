@@ -33,3 +33,49 @@
   form.addEventListener('change', write);
   // Draft cleared only on the server-rendered submitted result page after success.
 })();
+
+/* V3.0.2 — submit guard (POV QA F-2): klik "Kirim Jawaban" saat ada soal kosong
+   → tidak membuka dialog konfirmasi; langsung highlight kartu merah + scroll
+   ke soal kosong pertama + hitungan sisa. Capture-phase click agar jalan
+   sebelum dialog konfirmasi feedback.js & native submit. */
+(function () {
+  'use strict';
+  var submitBtn = document.querySelector('#assessmentForm button[type="submit"]');
+  if (!submitBtn) return;
+
+  submitBtn.addEventListener('click', function (event) {
+    var cards = Array.from(document.querySelectorAll('.sp-question-card'));
+    var missing = [];
+    cards.forEach(function (card) {
+      var radios = card.querySelectorAll('input[type="radio"]');
+      var ok = radios.length && Array.from(radios).some(function (r) { return r.checked; });
+      card.classList.toggle('is-unanswered', !ok);
+      var note = card.querySelector('.sp-unanswered-note');
+      if (!ok && !note) {
+        note = document.createElement('p');
+        note.className = 'sp-unanswered-note';
+        note.textContent = 'Soal ini belum dijawab.';
+        card.querySelector('.card-body').appendChild(note);
+      }
+      if (!ok) missing.push(card);
+    });
+
+    if (!missing.length) return; // lengkap → dialog konfirmasi feedback.js jalan normal
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var bar = document.querySelector('[data-answer-progress]');
+    var host = bar ? bar.closest('.card-body') : null;
+    if (host) {
+      var msg = document.getElementById('sp-unanswered-count');
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.id = 'sp-unanswered-count';
+        msg.className = 'sp-unanswered-note small';
+        host.prepend(msg);
+      }
+      msg.textContent = 'Masih ada ' + missing.length + ' soal yang belum dijawab — sudah ditandai merah.';
+    }
+  }, true);
+})();

@@ -66,10 +66,14 @@
           <h2 class="h5 mt-3">{{ $p->title }}</h2>
           <p class="text-secondary small flex-grow-1">{{ $p->description }}</p>
           <div class="d-flex gap-2 mt-3 flex-wrap">
-            <a class="btn btn-primary rounded-pill px-3" href="{{ url('/assessment?profession_id='.$p->profession_id) }}">Mulai Asesmen</a>
+            @if ((int)$p->profession_id === $activeProfessionId)<span class="badge rounded-pill text-bg-success align-self-center">Profesi aktif</span>@endif
+            <a class="btn btn-primary rounded-pill px-3" href="{{ url('/assessment?profession_id='.$p->profession_id) }}">{{ (int)$p->profession_id === $activeProfessionId ? 'Lanjutkan Asesmen' : 'Mulai Asesmen' }}</a>
             <a class="btn btn-outline-primary rounded-pill px-3" href="{{ route('professions', ['id' => $p->profession_id]) }}#detail-profesi">Lihat Detail</a>
             <form method="post" action="{{ route('bookmark.toggle') }}" class="d-inline">@csrf<input type="hidden" name="profession_id" value="{{ (int)$p->profession_id }}"><input type="hidden" name="intent" value="{{ $p->is_saved ? 'remove' : 'save' }}"><button class="btn btn-light border rounded-pill px-3" type="submit" aria-label="{{ $p->is_saved ? 'Hapus dari tersimpan' : 'Simpan profesi' }}"><i class="bi bi-{{ $p->is_saved ? 'bookmark-fill' : 'bookmark' }}"></i></button></form>
           </div>
+          @if ((int)$p->profession_id !== $activeProfessionId)
+          <p class="small text-secondary mb-0 mt-2">Mencoba asesmen profesi ini tidak mengubah profesi aktifmu.</p>
+          @endif
         </div>
       </article>
     </div>
