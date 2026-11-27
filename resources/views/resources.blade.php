@@ -16,5 +16,24 @@
 @else
 <p>Belum ada referensi tersedia. Hubungi pengelola SkillPath.</p>
 @endif
+
+@if(!empty($extra))
+<div class="card sp-panel mt-4 mb-4"><div class="card-body p-4">
+  <h2 class="h5">Rujukan tambahan dari pengelola</h2>
+  <p class="small text-secondary mb-0">Daftar berikut dikurasi administrator SkillPath untuk profesi ini. Berbeda dari koleksi terbuka di atas, rujukan ini dapat berasal dari dokumentasi resmi atau materi pihak ketiga, dan tidak selalu berlisensi CC BY.</p>
+</div></div>
+<div class="row g-3">
+@foreach($extra as $r)
+<div class="col-lg-4"><article class="card sp-panel h-100"><div class="card-body p-4">
+  <span class="sp-code-pill">{{ $r['type'] }}</span>
+  <h3 class="h6 mt-3">{{ $r['title'] }}</h3>
+  @if(!empty($r['description']))<p class="small text-secondary">{{ $r['description'] }}</p>@endif
+  @if(!empty($r['skills']))<p class="small mb-2"><strong>Keterampilan terkait:</strong> {{ implode(', ', $r['skills']) }}</p>@endif
+  @if(!empty($r['url']))<a class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer" href="{{ $r['url'] }}">Buka rujukan</a>@endif
+  @if(!empty($r['source']))<p class="small text-secondary mt-2 mb-0">Sumber: {{ $r['source'] }}</p>@endif
+</div></article></div>
+@endforeach
+</div>
+@endif
 <div class="alert alert-info mt-4"><strong>Atribusi lisensi:</strong> Materi referensi pada SkillsCommons dilisensikan <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> oleh US Department of Labor (program TAACCCT). SkillPath tidak berafiliasi dengan SkillsCommons, US DOL, atau IBM; konten asesmen dan materi SkillPath adalah karya orisinal tim. <br><strong>Kredensial:</strong> SkillPath tidak menerbitkan kredensial resmi pihak ketiga — skor adalah hasil asesmen internal.</div>
 @endsection

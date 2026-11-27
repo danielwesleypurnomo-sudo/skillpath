@@ -30,17 +30,17 @@ class MappingsAdminController extends Controller
                     }
                 } else {
                     $oldRows = [];
-                    foreach (DB::table('profession_skill_sources')->where('profession_id', $itemId)->get() as $r) {
+                    foreach (DB::table('profession_skills')->where('profession_id', $itemId)->get() as $r) {
                         $oldRows[(int) $r->skill_id] = (array) $r;
                     }
                     DB::table('profession_skills')->where('profession_id', $itemId)->delete();
                     foreach ($ids as $sid) {
-                        DB::table('profession_skills')->insert(['profession_id' => $itemId, 'skill_id' => $sid, 'is_core' => 1]);
                         $prev = $oldRows[$sid] ?? [];
                         $input = fn ($key, $default) => trim((string) ($request->input("$key.$sid") ?? ($prev[$key] ?? $default)));
-                        DB::table('profession_skill_sources')->insert([
+                        DB::table('profession_skills')->insert([
                             'profession_id' => $itemId,
                             'skill_id' => $sid,
+                            'is_core' => 1,
                             'source_name' => $input('source_names', 'Kurasi internal SkillPath') ?: 'Kurasi internal SkillPath',
                             'source_url' => $input('source_urls', '') ?: null,
                             'mapping_method' => $input('mapping_methods', 'Kurasi administrator') ?: 'Kurasi administrator',
@@ -68,7 +68,7 @@ class MappingsAdminController extends Controller
                 ? DB::table('activity_skill_mapping')->where('activity_id', $itemId)->pluck('skill_id')->all()
                 : DB::table('profession_skills')->where('profession_id', $itemId)->pluck('skill_id')->all();
             if (! $isActivity) {
-                foreach (DB::table('profession_skill_sources')->where('profession_id', $itemId)->get() as $r) {
+                foreach (DB::table('profession_skills')->where('profession_id', $itemId)->get() as $r) {
                     $provenance[(int) $r->skill_id] = $r;
                 }
             }

@@ -120,8 +120,9 @@ class LearningController extends Controller
         }
         $profession = AssessmentHelper::profession($pid);
         $comp = $profession ? AssessmentHelper::competencies($pid) : [];
+        $extra = $this->extraResources($pid);
 
-        return view('resources', compact('professions', 'pid', 'profession', 'comp'))
+        return view('resources', compact('professions', 'pid', 'profession', 'comp', 'extra'))
             ->with('pageTitle', 'Referensi Pembelajaran | SkillPath')->with('breadcrumb', 'Referensi Pembelajaran');
     }
 
@@ -142,5 +143,44 @@ class LearningController extends Controller
             ->where('usp.user_id', $userId)->where('usp.is_active', 1)
             ->orderByDesc('usp.selected_at')->orderByDesc('usp.selection_id')
             ->first(['usp.profession_id', 'p.title', 'p.description']);
+    }
+
+    /**
+     * Rujukan tambahan yang dikelola administrator (reference_resources),
+     * dikelompokkan menurut jenis dan dilengkapi keterampilan terkait
+     * lewat resource_skills.
+     */
+    private function extraResources(int $pid): array
+    {
+        if ($pid <= 0) {
+            return [];
+        }
+
+        $rows = DB::table('reference_resources as r')
+            ->leftJoin('resource_skills as rs', 'rs.resource_id', '=', 'r.resource_id')
+            ->leftJoin('skills as s', 's.skill_id', '=', 'rs.skill_id')
+            ->where('r.profession_id', $pid)
+            ->orderBy('r.type')->orderBy('r.title')
+            ->get(['r.resource_id', 'r.title', 'r.type', 'r.description', 'r.url', 'r.source', 's.name as skill_name']);
+
+        $grouped = [];
+        foreach ($rows as $r) {
+            $id = (int) $r->resource_id;
+            if (! isset($grouped[$id])) {
+                $grouped[$id] = [
+                    'title' => $r->title,
+                    'type' => $r->type ?: 'Rujukan',
+                    'description' => $r->description,
+                    'url' => $r->url,
+                    'source' => $r->source,
+                    'skills' => [],
+                ];
+            }
+            if ($r->skill_name) {
+                $grouped[$id]['skills'][] = $r->skill_name;
+            }
+        }
+
+        return array_values($grouped);
     }
 }

@@ -18,11 +18,13 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_can_register(): void
     {
+        // Kata sandi harus memenuhi kebijakan V3.0.0: minimal 8 karakter,
+        // ada huruf besar, huruf kecil, dan angka.
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
+            'password' => 'Rahasia123',
+            'password_confirmation' => 'Rahasia123',
         ]);
 
         $this->assertAuthenticated();

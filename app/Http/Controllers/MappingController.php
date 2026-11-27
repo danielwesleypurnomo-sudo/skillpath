@@ -28,15 +28,12 @@ class MappingController extends Controller
             $pid = (int) $active->profession_id;
             $rows = DB::table('profession_skills as ps')
                 ->join('skills as s', 's.skill_id', '=', 'ps.skill_id')
-                ->leftJoin('profession_skill_sources as pss', function ($j) {
-                    $j->on('pss.profession_id', '=', 'ps.profession_id')->on('pss.skill_id', '=', 'ps.skill_id');
-                })
                 ->where('ps.profession_id', $pid)
                 ->select(
                     's.skill_id', 's.name', 's.description', 'ps.is_core',
-                    DB::raw("COALESCE(pss.source_name, 'Kurasi internal SkillPath') as mapping_source"),
-                    DB::raw("COALESCE(pss.mapping_method, 'Kurasi administrator') as mapping_method"),
-                    'pss.source_url', 'pss.rationale',
+                    DB::raw("COALESCE(ps.source_name, 'Kurasi internal SkillPath') as mapping_source"),
+                    DB::raw("COALESCE(ps.mapping_method, 'Kurasi administrator') as mapping_method"),
+                    'ps.source_url', 'ps.rationale',
                     DB::raw("CASE WHEN EXISTS(
                         SELECT 1 FROM experiences e
                         JOIN experience_activities ea ON ea.experience_id = e.experience_id

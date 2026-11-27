@@ -61,8 +61,6 @@
     <p class="small text-secondary mb-2">{{ $sourceRecord->reference_scope }}</p>
     <a href="{{ $sourceRecord->public_catalog_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Lihat koleksi terbuka</a>
     <p class="small text-secondary mt-2">Tautan membuka pencarian koleksi terbuka SkillsCommons. Isi koleksi di luar SkillPath belum diperiksa secara menyeluruh.</p>
-    @elseif (!empty($lesson->source_url))
-    <a href="{{ $lesson->source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Lihat koleksi terbuka</a>
     @endif
     <hr>
     <p class="small text-secondary mb-2">Latihan mandiri belum dinilai otomatis. Menandai selesai hanya mencatat progres, bukan bukti penguasaan kemampuan.</p>

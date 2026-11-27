@@ -65,7 +65,7 @@ class NativeDataSeeder extends Seeder
         $this->command->info("Selesai — $done pernyataan SQL dieksekusi.");
         $this->command->table(['Tabel'], [
             ['users'], ['professions'], ['assessment_questions'], ['assessment_lessons'],
-            ['experiences'], ['reflections'], ['achievements'],
-        ])->setDefinition(['data demo native tersedia di']);
+            ['experiences'], ['achievements'],
+        ]);
     }
 }

@@ -34,54 +34,10 @@ return new class extends Migration
             $table->integer('expiration');
         });
 
-        Schema::create('cache_locks', function (Blueprint $table) {
-            $table->string('key')->primary();
-            $table->string('owner');
-            $table->integer('expiration');
-        });
-
-        Schema::create('jobs', function (Blueprint $table) {
-            $table->id();
-            $table->string('queue')->index();
-            $table->longText('payload');
-            $table->unsignedTinyInteger('attempts');
-            $table->unsignedInteger('reserved_at')->nullable();
-            $table->unsignedInteger('available_at');
-            $table->unsignedInteger('created_at');
-        });
-
-        Schema::create('job_batches', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->string('name');
-            $table->integer('total_jobs');
-            $table->integer('pending_jobs');
-            $table->integer('failed_jobs');
-            $table->longText('failed_job_ids');
-            $table->mediumText('options')->nullable();
-            $table->integer('cancelled_at')->nullable();
-            $table->integer('created_at');
-            $table->integer('finished_at')->nullable();
-        });
-
-        Schema::create('failed_jobs', function (Blueprint $table) {
-            $table->id();
-            $table->string('uuid')->unique();
-            $table->text('connection');
-            $table->text('queue');
-            $table->longText('payload');
-            $table->longText('exception');
-            $table->timestamp('failed_at')->useCurrent();
-        });
-
-        // chat_logs (M6 placeholder) — user_id int unsigned native-compatible
-        Schema::create('chat_logs', function (Blueprint $table) {
-            $table->id('log_id');
-            $table->unsignedInteger('user_id')->index();
-            $table->enum('role', ['user', 'assistant']);
-            $table->text('message');
-            $table->timestamp('created_at')->nullable()->useCurrent();
-            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
-        });
+        // cache_locks, jobs, job_batches, failed_jobs, chat_logs tidak dibuat:
+        // aplikasi tidak memakai Cache::lock, tidak memanggil dispatch(), tidak memakai Bus::batch,
+        // dan tutor Pathy tidak menyimpan riwayat percakapan. Migration
+        // 2026_11_27_100000_drop_unused_tables menghapus sisa tabel ini pada basis data lama.
 
         // kolom Laravel standar yang dibutuhkan auth Breeze — additive ke skema native
         Schema::table('users', function (Blueprint $table) {

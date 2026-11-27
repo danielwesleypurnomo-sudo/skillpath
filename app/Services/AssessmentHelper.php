@@ -41,8 +41,16 @@ class AssessmentHelper
 
     public static function competencies(int $professionId): array
     {
-        return DB::table('assessment_competencies')->where('profession_id', $professionId)
-            ->orderBy('sort_order')->get()->map(fn ($r) => (array) $r)->all();
+        return DB::table('assessment_competencies as c')
+            ->leftJoin('assessment_source_register as s', 's.competency_code', '=', 'c.competency_code')
+            ->where('c.profession_id', $professionId)
+            ->orderBy('c.sort_order')
+            ->get([
+                'c.competency_code', 'c.profession_id', 'c.title', 'c.objective',
+                'c.indicator', 'c.sort_order',
+                's.catalog_course_titles as source_title',
+                's.public_catalog_url as source_url',
+            ])->map(fn ($r) => (array) $r)->all();
     }
 
     public static function attempt($userId, int $professionId, string $package): ?array
@@ -102,8 +110,8 @@ class AssessmentHelper
                 ->orderBy('p.title')->orderBy('c.sort_order')
                 ->get([
                     'p.title as profession', 'c.competency_code', 'c.title as competency',
-                    DB::raw('COALESCE(s.catalog_course_titles, c.source_title) as source_title'),
-                    DB::raw('COALESCE(s.public_catalog_url, c.source_url) as source_url'),
+                    's.catalog_course_titles as source_title',
+                    's.public_catalog_url as source_url',
                     's.reference_scope', 's.verification_level',
                 ])->map(fn ($r) => (array) $r)->all();
         } catch (\Throwable $e) {
@@ -113,9 +121,9 @@ class AssessmentHelper
                 })
                 ->join('professions as p', 'p.profession_id', '=', 'c.profession_id')
                 ->orderBy('p.title')->orderBy('c.sort_order')
-                ->get(['p.title as profession', 'c.competency_code', 'c.title as competency',
-                       'c.source_title', 'c.source_url'])
-                ->map(fn ($r) => (array) $r)->all();
+                ->get(['p.title as profession', 'c.competency_code', 'c.title as competency'])
+                ->map(fn ($r) => (array) $r + ['source_title' => null, 'source_url' => null])
+                ->all();
         }
     }
 }

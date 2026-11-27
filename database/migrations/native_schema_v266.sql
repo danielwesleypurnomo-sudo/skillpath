@@ -173,8 +173,6 @@ CREATE TABLE `assessment_competencies` (
   `title` varchar(180) NOT NULL,
   `objective` text NOT NULL,
   `indicator` text NOT NULL,
-  `source_title` varchar(400) NOT NULL,
-  `source_url` varchar(400) NOT NULL,
   `sort_order` tinyint(3) unsigned NOT NULL,
   PRIMARY KEY (`competency_code`),
   UNIQUE KEY `uq_asscomp_prof_order` (`profession_id`,`sort_order`),
@@ -237,7 +235,6 @@ CREATE TABLE `assessment_lessons` (
   `worked_example` text NOT NULL,
   `practice_prompt` text NOT NULL,
   `practice_guidance` text NOT NULL,
-  `source_url` varchar(400) NOT NULL,
   PRIMARY KEY (`lesson_code`),
   UNIQUE KEY `uq_asslesson_order` (`competency_code`,`sequence_no`),
   CONSTRAINT `fk_asslesson_comp` FOREIGN KEY (`competency_code`) REFERENCES `assessment_competencies` (`competency_code`) ON UPDATE CASCADE
@@ -335,25 +332,6 @@ CREATE TABLE `bookmarked_professions` (
 DROP TABLE IF EXISTS `development_plans`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `development_plans` (
-  `plan_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` int(10) unsigned NOT NULL,
-  `profession_id` int(10) unsigned NOT NULL,
-  `skill_id` int(10) unsigned DEFAULT NULL,
-  `title` varchar(160) NOT NULL,
-  `action_note` text NOT NULL,
-  `target_date` date DEFAULT NULL,
-  `status` enum('planned','in_progress','completed') NOT NULL DEFAULT 'planned',
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  PRIMARY KEY (`plan_id`),
-  KEY `idx_plans_user` (`user_id`,`status`),
-  KEY `fk_plan_profession` (`profession_id`),
-  KEY `fk_plan_skill` (`skill_id`),
-  CONSTRAINT `fk_plan_profession` FOREIGN KEY (`profession_id`) REFERENCES `professions` (`profession_id`) ON UPDATE CASCADE,
-  CONSTRAINT `fk_plan_skill` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`skill_id`) ON DELETE SET NULL ON UPDATE CASCADE,
-  CONSTRAINT `fk_plan_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -462,6 +440,11 @@ CREATE TABLE `profession_skills` (
   `profession_id` int(10) unsigned NOT NULL,
   `skill_id` int(10) unsigned NOT NULL,
   `is_core` tinyint(1) NOT NULL DEFAULT 1,
+  `source_name` varchar(160) NOT NULL DEFAULT 'Kurasi internal SkillPath',
+  `source_url` varchar(500) DEFAULT NULL,
+  `mapping_method` varchar(100) NOT NULL DEFAULT 'Kurasi administrator',
+  `rationale` text DEFAULT NULL,
+  `provenance_updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`profession_id`,`skill_id`),
   KEY `fk_ps_skill` (`skill_id`),
   CONSTRAINT `fk_ps_profession` FOREIGN KEY (`profession_id`) REFERENCES `professions` (`profession_id`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -522,21 +505,6 @@ CREATE TABLE `reference_resources` (
 DROP TABLE IF EXISTS `reflections`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `reflections` (
-  `reflection_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` int(10) unsigned NOT NULL,
-  `profession_id` int(10) unsigned NOT NULL,
-  `title` varchar(160) NOT NULL,
-  `content` text NOT NULL,
-  `development_note` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  PRIMARY KEY (`reflection_id`),
-  KEY `fk_reflection_user` (`user_id`),
-  KEY `fk_reflection_profession` (`profession_id`),
-  CONSTRAINT `fk_reflection_profession` FOREIGN KEY (`profession_id`) REFERENCES `professions` (`profession_id`) ON UPDATE CASCADE,
-  CONSTRAINT `fk_reflection_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -662,17 +630,6 @@ CREATE TABLE `user_notifications` (
 DROP TABLE IF EXISTS `user_onboarding`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `user_onboarding` (
-  `user_id` int(10) unsigned NOT NULL,
-  `status` enum('not_started','in_progress','completed','skipped') NOT NULL DEFAULT 'not_started',
-  `current_step` tinyint(3) unsigned NOT NULL DEFAULT 0,
-  `started_at` datetime DEFAULT NULL,
-  `completed_at` datetime DEFAULT NULL,
-  `dismissed_at` datetime DEFAULT NULL,
-  `last_seen_at` datetime DEFAULT NULL,
-  PRIMARY KEY (`user_id`),
-  CONSTRAINT `fk_user_onboarding_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
