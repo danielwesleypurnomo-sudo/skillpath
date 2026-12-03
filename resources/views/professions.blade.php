@@ -62,7 +62,7 @@
       <article class="card border-0 shadow-sm h-100 profession-card-bs">
         <div class="card-body p-4 d-flex flex-column">
           <div class="d-flex justify-content-between align-items-center gap-2"><label class="small text-secondary d-flex align-items-center gap-2"><input type="checkbox" name="ids[]" class="form-check-input sp-compare-check" form="compareForm" value="{{ (int)$p->profession_id }}">Bandingkan</label>@if($p->is_saved)<span class="sp-state sp-state-saved"><i class="bi bi-bookmark-fill"></i> Tersimpan</span>@endif</div>
-          <span class="badge mt-2 rounded-pill text-bg-primary-subtle text-primary border">{{ $p->category_name }}</span>
+          <span class="badge align-self-start mt-2 rounded-pill bg-primary-subtle text-primary-emphasis border">{{ $p->category_name }}</span>
           <h2 class="h5 mt-3">{{ $p->title }}</h2>
           <p class="text-secondary small flex-grow-1">{{ $p->description }}</p>
           <div class="d-flex gap-2 mt-3 flex-wrap">

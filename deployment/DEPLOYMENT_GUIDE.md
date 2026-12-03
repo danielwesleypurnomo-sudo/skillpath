@@ -18,7 +18,7 @@
 
 1. **Package**: gunakan `deployment/skillpath-deploy.zip` (vendor + app + public, TANPA .env)
 2. Upload via **File Manager hosting** atau FTP → extract di folder `htdocs/`
-3. Buat **MySQL database** di panel → import `database/skillpath_v266_data.sql` via phpMyAdmin hosting
+3. Buat **MySQL database** di panel → import `deployment/skillpath_v3_latest.sql` via phpMyAdmin hosting (sudah termasuk struktur 33 tabel + data terbaru)
 4. Rename `.env.production.example` → `.env`:
    - isi `APP_URL=https://domainmu`
    - isi DB_* dari panel hosting

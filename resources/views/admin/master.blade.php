@@ -15,7 +15,7 @@ $idcol = ['categories' => 'category_id', 'activities' => 'activity_id', 'tools' 
       <div class="mb-3"><label class="form-label">Nama *</label><input name="name" class="form-control" required value="{{ old('name', $edit->name ?? '') }}"></div>
       <div class="mb-3"><label class="form-label">Deskripsi</label><textarea name="description" rows="3" class="form-control">{{ old('description', $edit->description ?? '') }}</textarea></div>
       @if ($type === 'skills')
-      <div class="mb-3"><label class="form-label">O*NET Code</label><input name="onet_code" class="form-control" value="{{ old('onet_code', $edit->onet_code ?? '') }}"></div>
+      <div class="mb-3"><label class="form-label">Kode Okupasi (Opsional)</label><input name="onet_code" class="form-control" value="{{ old('onet_code', $edit->onet_code ?? '') }}"></div>
       @endif
       <button class="btn btn-primary w-100">{{ $edit ? 'Simpan Perubahan' : 'Tambah' }}</button>
       @if ($edit)<a class="btn btn-outline-secondary w-100 mt-2" href="{{ route('admin.master', ['type' => $type]) }}">Batal Edit</a>@endif

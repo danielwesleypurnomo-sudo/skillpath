@@ -44,7 +44,7 @@ class ProfessionsAdminController extends Controller
             $category = (int) $request->input('category_id', 0);
             $title = trim((string) $request->input('title', ''));
             $description = trim((string) $request->input('description', ''));
-            $source = trim((string) $request->input('source', 'O*NET'));
+            $source = trim((string) $request->input('source', 'SkillsCommons'));
             $onet = trim((string) $request->input('onet_code', ''));
             $updated = $request->input('last_updated') ?: null;
 
@@ -56,12 +56,12 @@ class ProfessionsAdminController extends Controller
                 if ($id) {
                     DB::table('professions')->where('profession_id', $id)->update([
                         'category_id' => $category, 'title' => $title, 'description' => $description,
-                        'onet_code' => $onet ?: null, 'source' => $source ?: 'O*NET', 'last_updated' => $updated,
+                        'onet_code' => $onet ?: null, 'source' => $source ?: 'SkillsCommons', 'last_updated' => $updated,
                     ]);
                 } else {
                     $id = DB::table('professions')->insertGetId([
                         'category_id' => $category, 'title' => $title, 'description' => $description,
-                        'onet_code' => $onet ?: null, 'source' => $source ?: 'O*NET', 'last_updated' => $updated,
+                        'onet_code' => $onet ?: null, 'source' => $source ?: 'SkillsCommons', 'last_updated' => $updated,
                     ]);
                 }
                 return redirect()->route('admin.professions', ['form' => 1, 'id' => $id])

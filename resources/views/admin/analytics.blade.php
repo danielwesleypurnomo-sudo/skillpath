@@ -7,7 +7,7 @@
 <div class="mb-4"><h1 class="h2 fw-bold mb-1">Analitik SkillPath</h1><p class="text-secondary mb-0">Ringkasan penggunaan asesmen dan pembelajaran. Akun demo termasuk dalam perhitungan.</p></div>
 <div class="row g-3 mb-4">
 @foreach (['Ujian selesai' => $assCompleted, 'Pengguna yang diuji' => $assUsers, 'Tugas belajar aktif' => $assAssignment, 'Rata-rata skor' => $assAverage] as $label => $n)
-<div class="col-sm-6 col-xl-3"><div class="card sp-panel h-100"><div class="card-body p-4"><span class="text-secondary">{{ $label }}</span><div class="display-6 fw-bold">{{ $n }}</div></div></div></div>
+<div class="col-sm-6 col-xl-3"><div class="card sp-panel h-100"><div class="card-body p-4"><span class="text-secondary">{{ $label }}</span><div class="display-6 fw-bold">{{ is_float($n) ? number_format($n, 2, ',', '.') : $n }}</div></div></div></div>
 @endforeach
 </div>
 <h2 class="h5 mb-3">Aktivitas Eksplorasi Lama</h2>

@@ -49,9 +49,13 @@
   <nav class="nav flex-column gap-1 px-2" aria-label="Menu administrasi">
     <a class="nav-link nav-item {{ $adminSection === 'dashboard' ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><span class="nav-icon"><i class="bi bi-grid"></i></span><span>Beranda Admin</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'professions' ? 'active' : '' }}" href="{{ route('admin.professions') }}"><span class="nav-icon"><i class="bi bi-briefcase"></i></span><span>Profesi</span></a>
+    <a class="nav-link nav-item {{ in_array($adminSection, ['categories', 'activities', 'tools', 'skills'], true) ? 'active' : '' }}" href="{{ route('admin.master', ['type' => 'categories']) }}"><span class="nav-icon"><i class="bi bi-collection"></i></span><span>Master Data</span></a>
+    <a class="nav-link nav-item {{ in_array($adminSection, ['profession_skills', 'activity_skills'], true) ? 'active' : '' }}" href="{{ route('admin.mappings') }}"><span class="nav-icon"><i class="bi bi-diagram-3"></i></span><span>Relasi</span></a>
+    <a class="nav-link nav-item {{ $adminSection === 'resources' ? 'active' : '' }}" href="{{ route('admin.resources') }}"><span class="nav-icon"><i class="bi bi-link-45deg"></i></span><span>Sumber Karier</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'assessment' ? 'active' : '' }}" href="{{ route('admin.assessments') }}"><span class="nav-icon"><i class="bi bi-journal-check"></i></span><span>Materi &amp; Bank Soal</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'results' ? 'active' : '' }}" href="{{ route('admin.results') }}"><span class="nav-icon"><i class="bi bi-clipboard-data"></i></span><span>Hasil Ujian</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'analytics' ? 'active' : '' }}" href="{{ route('admin.analytics') }}"><span class="nav-icon"><i class="bi bi-bar-chart"></i></span><span>Analitik</span></a>
+    <a class="nav-link nav-item {{ $adminSection === 'achievements' ? 'active' : '' }}" href="{{ route('admin.achievements') }}"><span class="nav-icon"><i class="bi bi-award"></i></span><span>Lencana</span></a>
     <a class="nav-link nav-item {{ $adminSection === 'users' ? 'active' : '' }}" href="{{ route('admin.users') }}"><span class="nav-icon"><i class="bi bi-people"></i></span><span>Pengguna</span></a>
   </nav>
   <div class="mt-auto px-2 pb-3"><a class="nav-link nav-item" href="{{ url('/') }}"><span class="nav-icon"><i class="bi bi-box-arrow-up-right"></i></span><span>Lihat Website</span></a><a class="nav-link nav-item" href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span>Keluar</span></a></div>

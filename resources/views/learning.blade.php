@@ -31,7 +31,7 @@
 @endphp
 <div class="col-lg-4"><section class="card sp-panel h-100"><div class="card-body p-4"><span class="sp-code-pill">{{ $c['competency_code'] }}</span><h3 class="h5 mt-3">{{ $c['title'] }}</h3><p class="small text-secondary">{{ $c['objective'] }}</p><div class="sp-mini-progress mb-2"><span style="width:{{ count($lessons) ? (int)(100 * $done / count($lessons)) : 0 }}%"></span></div><p class="small text-secondary">{{ $done }} dari {{ count($lessons) }} materi ditandai selesai</p><div class="list-group list-group-flush mb-3">
 @foreach ($lessons as $l)
-<a class="list-group-item list-group-item-action px-0 d-flex justify-content-between gap-2 align-items-center" href="{{ route('lesson', ['id' => $l->lesson_code]) }}"><span>{{ $l->title }}</span><span class="d-flex gap-2 align-items-center">{{ ($progress[$l->lesson_code] ?? false) ? '<i class="bi bi-check-circle-fill text-success"></i>' : '' }}<i class="bi bi-chevron-right small text-secondary"></i></span></a>
+<a class="list-group-item list-group-item-action px-0 d-flex justify-content-between gap-2 align-items-center" href="{{ route('lesson', ['id' => $l->lesson_code]) }}"><span>{{ $l->title }}</span><span class="d-flex gap-2 align-items-center">@if ($progress[$l->lesson_code] ?? false)<i class="bi bi-check-circle-fill text-success"></i>@endif<i class="bi bi-chevron-right small text-secondary"></i></span></a>
 @endforeach
 </div></div></section></div>
 @endforeach

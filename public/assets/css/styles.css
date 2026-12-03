@@ -1004,6 +1004,8 @@ html[data-bs-theme="dark"] .btn-success {--bs-btn-bg:#15803D;--bs-btn-border-col
 .sp-badge-tile.is-locked{background:#f1f5f9;border-color:#e2e8f0} /* V3.0.2 a11y: ganti opacity (merusak kontras) dengan background pudar */
 .sp-badge-tile.is-locked .sp-badge-icon{opacity:.55}
 .sp-badge-tile.is-locked p{color:#51647a}
+[data-bs-theme=dark] .sp-badge-tile.is-locked,[data-theme=dark] .sp-badge-tile.is-locked{background:#1a2634;border-color:#33475c;color:#cbd5e1}
+[data-bs-theme=dark] .sp-badge-tile.is-locked p,[data-theme=dark] .sp-badge-tile.is-locked p{color:#94a3b8}
 [data-bs-theme=dark] .sp-badge-tile.is-earned,[data-theme=dark] .sp-badge-tile.is-earned{background:linear-gradient(145deg,#4C3B12 0%,#5B4718 100%);border-color:#D6A91F;color:#FFF4CE}
 [data-bs-theme=dark] .sp-badge-tile.is-earned p,[data-theme=dark] .sp-badge-tile.is-earned p{color:#F5E6B6}
 [data-bs-theme=dark] .sp-badge-earned-date,[data-theme=dark] .sp-badge-earned-date{color:#FFE28A!important}
@@ -1059,6 +1061,8 @@ html[data-bs-theme="dark"] .sp-answer-guide summary{color:#93C5FD}
 [data-theme="dark"] .sp-assess-choice,[data-bs-theme="dark"] .sp-assess-choice,
 [data-theme="dark"] .sp-answer-choice,[data-bs-theme="dark"] .sp-answer-choice,
 [data-theme="dark"] .sp-assignment-link,[data-bs-theme="dark"] .sp-assignment-link {background:#1d2b43;border-color:#354966;color:#f4f8ff}
+[data-theme="dark"] .sp-answer-choice:hover,[data-bs-theme="dark"] .sp-answer-choice:hover,
+[data-theme="dark"] .sp-answer-choice:has(input:checked),[data-bs-theme="dark"] .sp-answer-choice:has(input:checked) {background:#24365a;border-color:#6fa1f4;color:#f4f8ff}
 
 /* V2.6.1: navigasi ringkas dan fokus hasil asesmen. */
 .sp-nav-secondary-label {font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7889a3;}

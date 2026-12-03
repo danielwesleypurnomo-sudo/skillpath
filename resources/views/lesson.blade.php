@@ -72,7 +72,7 @@
       <div class="card-body p-4">
         <div class="d-flex align-items-center gap-2 mb-3">
           <img src="/images/pathy/animated/happy.gif" alt="Pathy AI" style="width:44px;height:44px;">
-          <div><strong>Pathy AI</strong> <span class="badge text-bg-primary-subtle text-primary border ms-1">Asisten Belajar</span></div>
+          <div><strong>Pathy AI</strong> <span class="badge bg-primary-subtle text-primary-emphasis border ms-1">Asisten Belajar</span></div>
           <button type="button" class="btn-close ms-auto" data-tutor-close aria-label="Tutup Pathy AI"></button>
         </div>
         <div id="tutorLog" class="d-grid gap-2 mb-3" style="max-height:340px;overflow-y:auto;">

@@ -12,8 +12,8 @@
   <div class="col-md-6"><label class="form-label">Nama Profesi *</label><input name="title" class="form-control" required value="{{ old('title', $row->title ?? '') }}"></div>
   <div class="col-md-6"><label class="form-label">Kategori *</label><select name="category_id" class="form-select" required><option value="">Pilih kategori</option>@foreach ($cats as $c)<option value="{{ (int)$c->category_id }}" {{ (int) old('category_id', $row->category_id ?? 0) === (int)$c->category_id ? 'selected' : '' }}>{{ $c->name }}</option>@endforeach</select></div>
   <div class="col-12"><label class="form-label">Deskripsi *</label><textarea name="description" rows="4" class="form-control" required>{{ old('description', $row->description ?? '') }}</textarea></div>
-  <div class="col-md-4"><label class="form-label">O*NET Code</label><input name="onet_code" class="form-control" value="{{ old('onet_code', $row->onet_code ?? '') }}"></div>
-  <div class="col-md-4"><label class="form-label">Sumber</label><input name="source" class="form-control" value="{{ old('source', $row->source ?? 'O*NET') }}"></div>
+  <div class="col-md-4"><label class="form-label">Kode Okupasi (Opsional)</label><input name="onet_code" class="form-control" value="{{ old('onet_code', $row->onet_code ?? '') }}"></div>
+  <div class="col-md-4"><label class="form-label">Sumber</label><input name="source" class="form-control" value="{{ old('source', $row->source ?? 'SkillsCommons') }}"></div>
   <div class="col-md-4"><label class="form-label">Last Updated</label><input type="date" name="last_updated" class="form-control" value="{{ old('last_updated', $row->last_updated ?? '') }}"></div>
 </div>
 <button class="btn btn-primary rounded-pill px-4 mt-4">Simpan Profesi</button>
@@ -31,7 +31,7 @@
   <td>{{ (int)$r->skill_count }}</td>
   <td>{{ $r->source }}</td>
   <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.professions', ['form' => 1, 'id' => (int)$r->profession_id]) }}">Edit</a>
-    <form method="post" class="d-inline" data-sp-confirm="Hapus profesi ini? Pilihan dan refleksi terkait akan dihapus. Profesi yang masih dipakai dalam rencana pengembangan tidak dapat dihapus." data-sp-confirm-intent="danger" data-sp-confirm-title="Konfirmasi Penghapusan" data-sp-confirm-cancel="Batal" data-sp-confirm-accept="Ya, Hapus">@csrf<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ (int)$r->profession_id }}"><button class="btn btn-sm btn-outline-danger">Hapus</button></form></td>
+    <form method="post" class="d-inline" data-sp-confirm="Hapus profesi ini? Pilihan profesi dan pemetaan skill terkait akan ikut terpengaruh." data-sp-confirm-intent="danger" data-sp-confirm-title="Konfirmasi Penghapusan" data-sp-confirm-cancel="Batal" data-sp-confirm-accept="Ya, Hapus">@csrf<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ (int)$r->profession_id }}"><button class="btn btn-sm btn-outline-danger">Hapus</button></form></td>
 </tr>
 @endforeach
 </tbody>

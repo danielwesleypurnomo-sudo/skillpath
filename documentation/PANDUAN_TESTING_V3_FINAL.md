@@ -1,7 +1,7 @@
 # PANDUAN TESTING SKILLPATH — V3 Final (Live InfinityFree)
 **Untuk: (1) kamu yang testing sendiri sebelum presentasi, (2) moderator yang memandu responden user testing Milestone 4**
 
-Situs: **http://skillpath-umn.freehosting.dev** (juga bisa https)
+Situs: **http://127.0.0.1:8000** (situs live lama sudah tidak aktif)
 Semua skenario di bawah mencerminkan kondisi aplikasi **V3 final** — kredensial SkillsCommons (CC BY), soal ter-randomize, tanpa fitur refleksi/rencana pribadi.
 
 ---
@@ -11,8 +11,8 @@ Semua skenario di bawah mencerminkan kondisi aplikasi **V3 final** — kredensia
 Lakukan berurutan, ± 20 menit. Centang yang lulus.
 
 ### A1. Buka situs & halaman publik
-- [ ] Buka http://skillpath-umn.freehosting.dev — landing tampil lengkap (hero, katalog, FAQ)
-- [ ] FAQ menyebut SkillsCommons (CC BY), **tidada ada lagi klaim IBM**
+- [ ] Buka http://127.0.0.1:8000 — landing tampil lengkap (hero, katalog, FAQ)
+- [ ] FAQ menyebut SkillsCommons (CC BY), **tidak ada lagi klaim IBM**
 - [ ] Coba buka dari HP (WiFi sama atau data) — tampilan mobile rapi
 - **Lulus jika**: semua tampil tanpa error; **Gagal jika**: 404/500/tampilan rusak
 
@@ -118,7 +118,7 @@ Observasi: apakah responden memahami ini referensi eksplorasi mandiri, bukan low
 
 1. **Jangan menjawab sebelum responden mencoba** — tugas yang gagal adalah data, bukan kegagalan moderator
 2. **Rekam layar** (OBS/Win+Alt+R) — bukti untuk laporan & video lampiran
-3. **Jangan klaim kredensial** — kalau responden bertanya "ini sertifikat IBM?", jawab: *"Bukan. Ini asesmen internal SkillPath yang topiknya mengacu pada kurikulum IBM SkillsBuild."*
+3. **Jangan klaim kredensial** — kalau responden bertanya "ini sertifikat?", jawab: *"Bukan. Ini asesmen internal SkillPath. Topik soalnya mengacu pada koleksi terbuka SkillsCommons dengan lisensi CC BY, bukan sertifikasi resmi."*
 4. **Kalau responden bilang "Belum Tercermin berarti aku tidak bisa"** — itu temuan emas untuk Bab 5 (saran perbaikan label), tidak perlu dikoreksi saat sesi
 5. **Error 419 Page Expired** kalau halaman dibiarkan lama → refresh, ulangi langkah terakhir; catat kalau terjadi > 2×
 6. **Throttle AI** — maksimal 10 pertanyaan/menit per pengguna; kalau Pathy lambat menjawab, itu normal (API eksternal)
