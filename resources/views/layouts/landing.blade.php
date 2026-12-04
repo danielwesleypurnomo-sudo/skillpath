@@ -4,6 +4,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="google-site-verification" content="AYJdKRGaI03wT4iU7HnN89WxeT7FQLbv-ETb88EXjyY" />
 
         <title>SkillPath | Jelajahi Profesi dan Uji Kemampuan Dasar</title>
         <meta name="description" content="SkillPath — pilih profesi, uji kompetensi dasar, dan pelajari materi yang ditulis Tim SkillPath UMN. Jelajahi • Uji • Pelajari • Tingkatkan.">
