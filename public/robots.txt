@@ -1,8 +1,0 @@
-User-agent: *
-Disallow: /admin
-Disallow: /login
-Disallow: /register
-Disallow: /assessment-take
-Disallow: /assessment-submit
-
-Sitemap: http://127.0.0.1:8002/sitemap.xml

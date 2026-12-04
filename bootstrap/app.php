@@ -39,9 +39,22 @@ return Application::configure(basePath: dirname(__DIR__))
                 $xml .= '</urlset>';
                 return response($xml, 200)->header('Content-Type', 'application/xml');
             });
+
+            // V3.2.2 — robots.txt dinamis agar Sitemap mengikuti APP_URL / domain produksi
+            Illuminate\Support\Facades\Route::get('/robots.txt', function () {
+                $txt = "User-agent: *\n"
+                    ."Disallow: /admin\n"
+                    ."Disallow: /login\n"
+                    ."Disallow: /register\n"
+                    ."Disallow: /assessment-take\n"
+                    ."Disallow: /assessment-submit\n\n"
+                    .'Sitemap: '.url('/sitemap.xml')."\n";
+                return response($txt, 200)->header('Content-Type', 'text/plain; charset=UTF-8');
+            });
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->alias([
             'is_admin' => \App\Http\Middleware\IsAdmin::class,
         ]);

@@ -58,6 +58,7 @@ class ProfileViewController extends Controller
         ]);
 
         $photoFilename = DB::table('users')->where('user_id', $userId)->value('profile_photo');
+        $photoNotice = null;
         if ($request->hasFile('profile_photo')) {
             $file = $request->file('profile_photo');
             $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$file->getMimeType()] ?? null;
@@ -66,12 +67,17 @@ class ProfileViewController extends Controller
             }
             $newName = 'user_' . $userId . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
             $uploadDir = base_path('public/assets/images/uploads/profiles');
-            if (! is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
-            $file->move($uploadDir, $newName);
-            if ($photoFilename && is_file($uploadDir . '/' . basename($photoFilename))) {
-                @unlink($uploadDir . '/' . basename($photoFilename));
+            $canWrite = ! isset($_SERVER['VERCEL'])
+                && ((is_dir($uploadDir) && is_writable($uploadDir)) || (! is_dir($uploadDir) && @mkdir($uploadDir, 0755, true)));
+            if ($canWrite) {
+                $file->move($uploadDir, $newName);
+                if ($photoFilename && is_file($uploadDir . '/' . basename($photoFilename))) {
+                    @unlink($uploadDir . '/' . basename($photoFilename));
+                }
+                $photoFilename = $newName;
+            } else {
+                $photoNotice = 'Upload foto profil tidak tersedia pada lingkungan hosting read-only; perubahan data profil lainnya tetap tersimpan.';
             }
-            $photoFilename = $newName;
         }
 
         DB::table('users')->where('user_id', $userId)->update([
@@ -84,6 +90,6 @@ class ProfileViewController extends Controller
             'updated_at' => now(),
         ]);
 
-        return redirect()->route('profile')->with('flash_success', 'Profil berhasil diperbarui.');
+        return redirect()->route('profile')->with('flash_success', $photoNotice ?: 'Profil berhasil diperbarui.');
     }
 }
