@@ -15,33 +15,55 @@ class InferHubService
 
     /**
      * Chat completion satu-turn. Return string jawaban, atau null bila gagal/backup.
-     * Timeout 20s — fitur AI boleh gagal tanpa mematahkan alur utama.
+     * Timeout 12s per kandidat model + fallback otomatis agar tetap responsif di serverless.
      */
-    public function chat(string $systemPrompt, string $userPrompt, int $maxTokens = 400): ?string
+    public function chat(string $systemPrompt, string $userPrompt, int $maxTokens = 450): ?string
     {
         if (! $this->enabled()) return null;
 
-        try {
-            $response = Http::withToken(config('services.inferhub.key'))
-                ->timeout(20)
-                ->acceptJson()
-                ->post(rtrim(config('services.inferhub.base_url'), '/') . '/v1/chat/completions', [
-                    'model' => config('services.inferhub.model'),
-                    'max_tokens' => $maxTokens,
-                    'temperature' => 0.4,
-                    'messages' => [
-                        ['role' => 'system', 'content' => $systemPrompt],
-                        ['role' => 'user', 'content' => $userPrompt],
-                    ],
-                ]);
-
-            if ($response->failed()) return null;
-
-            return trim($response->json('choices.0.message.content') ?? '') ?: null;
-        } catch (Throwable $e) {
-            report($e);
-            return null;
+        $configured = trim((string) config('services.inferhub.model', 'qwen3.8-flash'));
+        // Normalisasi alias model lama yang sudah tidak tersedia di InferHub (HTTP 503)
+        if ($configured === '' || $configured === 'ali/qwen3.8-flash') {
+            $configured = 'qwen3.8-flash';
         }
+
+        $models = array_values(array_unique([
+            $configured,
+            'qwen3.8-flash',
+            'ali/qwen3.8-omni-flash',
+        ]));
+
+        $endpoint = rtrim((string) config('services.inferhub.base_url'), '/') . '/v1/chat/completions';
+
+        foreach ($models as $model) {
+            try {
+                $response = Http::withToken(config('services.inferhub.key'))
+                    ->timeout(12)
+                    ->acceptJson()
+                    ->post($endpoint, [
+                        'model' => $model,
+                        'max_tokens' => $maxTokens,
+                        'temperature' => 0.4,
+                        'messages' => [
+                            ['role' => 'system', 'content' => $systemPrompt],
+                            ['role' => 'user', 'content' => $userPrompt],
+                        ],
+                    ]);
+
+                if ($response->failed()) {
+                    continue;
+                }
+
+                $text = trim((string) ($response->json('choices.0.message.content') ?? ''));
+                if ($text !== '') {
+                    return $text;
+                }
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -60,7 +82,7 @@ class InferHubService
             . 'Berdasarkan skor kompetensi di bawah, sebutkan kompetensi terlemah dan satu saran latihan konkret. '
             . 'Jangan mengklaim sertifikasi IBM. Jika skor semua bagus, puji dan sarankan Tes Ulang.',
             "Profesi: {$profession}\nSkor kompetensi:\n{$list}",
-            250
+            350
         );
     }
 
@@ -74,7 +96,7 @@ class InferHubService
             'Kamu tutor SkillPath. Bahasa Indonesia santai, maksimal 5 kalimat. Jawab HANYA berdasarkan '
             . 'materi yang diberikan; jika di luar materi, arahkan kembali ke materi. Jangan mengklaim sertifikasi IBM.',
             "Materi: {$lessonTitle}\nIsi:\n" . mb_substr($lessonContent, 0, 3000) . "\n\nPertanyaan: {$question}",
-            300
+            450
         );
     }
 }

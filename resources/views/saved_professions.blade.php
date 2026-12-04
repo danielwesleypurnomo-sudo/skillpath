@@ -19,7 +19,7 @@
     </div>
     <div class="profession-category-group">
       <label for="savedProfessionCategory" class="visually-hidden">Kategori profesi</label>
-      <select id="savedProfessionCategory" class="form-select form-select-lg profession-category-select" name="category" onchange="this.form.submit()">
+      <select id="savedProfessionCategory" class="form-select form-select-lg profession-category-select" name="category" aria-label="Filter kategori profesi tersimpan" onchange="this.form.submit()">
         <option value="">Semua kategori</option>
         @foreach ($categories as $c)<option value="{{ $c }}" {{ $category === $c ? 'selected' : '' }}>{{ $c }}</option>@endforeach
       </select>

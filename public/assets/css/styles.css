@@ -295,7 +295,7 @@ html[data-bs-theme="dark"] textarea::placeholder{
   color:#60738B
 }
 html[data-bs-theme="dark"] .form-control:focus,
-html[data-bs-theme="dark"] .form-select:focus{background:#0D1B2B;color:#EDF6FF;border-color:#3B82F6;box-shadow:0 0 0 .25rem rgba(37,99,235,.15)}
+html[data-bs-theme="dark"] .form-select:focus{background-color:#0D1B2B;color:#EDF6FF;border-color:#3B82F6;box-shadow:0 0 0 .25rem rgba(37,99,235,.15)}
 html[data-bs-theme="dark"] .sidebar{background:linear-gradient(180deg,#0A1523,#0D1B2A);border-color:#1F3044}
 html[data-bs-theme="dark"] .nav-item{color:#9FB0C3}
 html[data-bs-theme="dark"] .nav-item:hover{background:#12233A;color:#D8E8F7}
@@ -540,7 +540,8 @@ html[data-bs-theme="dark"] .profile-photo-preview{border-color:#2B3C52}
 .profession-category-group>.profession-category-select{height:100%}
 .profession-search-input .form-control,
 .profession-category-select{font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:1rem;font-weight:400}
-.profession-category-select{color:var(--sp-dark);padding-top:.7rem;padding-bottom:.7rem}
+.profession-category-select{color:var(--sp-dark);padding-top:.7rem;padding-bottom:.7rem;-webkit-appearance:none;-moz-appearance:none;appearance:none;white-space:nowrap}
+.profession-category-select::picker-icon{display:none}
 .search-prefix{background:transparent;border-right:0;color:#8191A4;padding-left:1rem}
 .profession-search-input .form-control{border-left:0;padding-left:.25rem}
 .profession-search-input .form-control:focus{box-shadow:none}
@@ -576,10 +577,10 @@ html[data-bs-theme="dark"] .profession-search-input:focus-within .form-control{
 }
 
 @media (max-width:575.98px){
-  .profession-search-input{display:grid;grid-template-columns:auto 1fr}
+  .profession-search-input{display:grid;grid-template-columns:auto minmax(0,1fr)}
   .profession-search-input .profession-search-button{grid-column:1 / -1;margin-top:.65rem;width:100%;border-radius:.75rem!important}
   .profession-search-input .search-prefix{border-radius:.75rem 0 0 .75rem!important}
-  .profession-search-input .form-control{border-radius:0 .75rem .75rem 0!important}
+  .profession-search-input .form-control{width:100%;min-width:0;border-radius:0 .75rem .75rem 0!important}
   .profession-category-select{font-size:.95rem}
 }
 .landing-hero-title{

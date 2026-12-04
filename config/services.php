@@ -40,7 +40,7 @@ return [
     'inferhub' => [
         'key' => env('INFERHUB_API_KEY'),
         'base_url' => env('INFERHUB_BASE_URL', 'https://api.inferhub.dev'),
-        'model' => env('INFERHUB_MODEL', 'glm-5'),
+        'model' => env('INFERHUB_MODEL', 'qwen3.8-flash'),
     ],
 
 ];

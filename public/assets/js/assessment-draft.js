@@ -11,7 +11,7 @@
   const questions = Array.from(new Set(radios.map(item => item.name)));
   function refresh() {
     const answered = questions.filter(name => radios.some(r => r.name === name && r.checked)).length;
-    if (progress) progress.textContent = answered + ' dari ' + questions.length + ' soal terjawab';
+    if (progress) progress.textContent = String(answered);
   }
   function read() {
     try {
