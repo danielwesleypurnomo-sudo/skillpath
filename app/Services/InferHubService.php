@@ -21,19 +21,30 @@ class InferHubService
     {
         if (! $this->enabled()) return null;
 
-        $configured = trim((string) config('services.inferhub.model', 'qwen3.8-flash'));
-        // Normalisasi alias model lama yang sudah tidak tersedia di InferHub (HTTP 503)
-        if ($configured === '' || $configured === 'ali/qwen3.8-flash') {
-            $configured = 'qwen3.8-flash';
+        $baseUrl = rtrim((string) config('services.inferhub.base_url'), '/');
+        $isGemini = str_contains($baseUrl, 'generativelanguage.googleapis.com');
+
+        // Google Gemini OpenAI-compatible memakai /v1beta/openai/chat/completions (tanpa /v1 tambahan)
+        $endpoint = (str_ends_with($baseUrl, '/openai') || str_ends_with($baseUrl, '/v1'))
+            ? $baseUrl . '/chat/completions'
+            : $baseUrl . '/v1/chat/completions';
+
+        $configured = trim((string) config('services.inferhub.model', $isGemini ? 'gemini-2.5-flash' : 'qwen3.8-flash'));
+        if ($isGemini) {
+            if ($configured === '' || str_contains($configured, 'qwen')) {
+                $configured = 'gemini-2.5-flash';
+            }
+            $models = array_values(array_unique([$configured, 'gemini-2.5-flash', 'gemini-3.5-flash-lite']));
+            // Gemini 2.5/3.5 menyertakan token thinking internal; naikkan batas agar jawaban tidak terpotong
+            $maxTokens = max($maxTokens, 1024);
+        } else {
+            if ($configured === '' || $configured === 'ali/qwen3.8-flash') {
+                $configured = 'qwen3.8-flash';
+            }
+            $models = str_contains($baseUrl, 'inferhub.dev')
+                ? array_values(array_unique([$configured, 'qwen3.8-flash', 'ali/qwen3.8-omni-flash']))
+                : [$configured];
         }
-
-        $models = array_values(array_unique([
-            $configured,
-            'qwen3.8-flash',
-            'ali/qwen3.8-omni-flash',
-        ]));
-
-        $endpoint = rtrim((string) config('services.inferhub.base_url'), '/') . '/v1/chat/completions';
 
         foreach ($models as $model) {
             try {
