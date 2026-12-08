@@ -25,8 +25,8 @@
         <link rel="icon" href="/images/favicon-32.png" type="image/png">
         <script type="application/ld+json">
         {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'WebApplication',
+            '@' . 'context' => 'https://schema.org',
+            '@' . 'type' => 'WebApplication',
             'name' => 'SkillPath',
             'url' => url('/'),
             'applicationCategory' => 'EducationalApplication',
@@ -34,7 +34,7 @@
             'inLanguage' => 'id',
             'description' => 'Platform eksplorasi 5 profesi digital, asesmen kompetensi dasar, gap analysis, materi belajar mandiri, dan asisten belajar Pathy AI buatan Tim SkillPath UMN.',
             'offers' => [
-                '@type' => 'Offer',
+                '@' . 'type' => 'Offer',
                 'price' => '0',
                 'priceCurrency' => 'IDR',
             ],
