@@ -35,4 +35,17 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    public static function photoUrl(?string $photo): ?string
+    {
+        $photo = trim((string) $photo);
+        if ($photo === '') {
+            return null;
+        }
+        if (str_starts_with($photo, 'data:image/') || str_starts_with($photo, 'http://') || str_starts_with($photo, 'https://')) {
+            return $photo;
+        }
+
+        return asset('assets/images/uploads/profiles/' . ltrim($photo, '/'));
+    }
 }

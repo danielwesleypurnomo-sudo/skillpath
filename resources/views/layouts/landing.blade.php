@@ -8,10 +8,38 @@
 
         <title>SkillPath | Jelajahi Profesi dan Uji Kemampuan Dasar</title>
         <meta name="description" content="SkillPath — pilih profesi, uji kompetensi dasar, dan pelajari materi yang ditulis Tim SkillPath UMN. Jelajahi • Uji • Pelajari • Tingkatkan.">
+        <link rel="canonical" href="{{ url()->current() }}">
         <meta property="og:title" content="SkillPath | Jelajahi Profesi dan Uji Kemampuan Dasar">
-        <meta property="og:description" content="Pilih profesi, kerjakan Asesmen Awal, pelajari materi sesuai hasilmu.">
+        <meta property="og:description" content="Pilih profesi, kerjakan Asesmen Awal, pelajari materi sesuai hasilmu bersama Pathy AI.">
         <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:site_name" content="SkillPath">
+        <meta property="og:locale" content="id_ID">
+        <meta property="og:image" content="{{ asset('assets/images/og-skillpath.png') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="SkillPath | Jelajahi Profesi dan Uji Kemampuan Dasar">
+        <meta name="twitter:description" content="Pilih profesi, kerjakan Asesmen Awal, pelajari materi sesuai hasilmu bersama Pathy AI.">
+        <meta name="twitter:image" content="{{ asset('assets/images/og-skillpath.png') }}">
         <link rel="icon" href="/images/favicon-32.png" type="image/png">
+        <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'SkillPath',
+            'url' => url('/'),
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'inLanguage' => 'id',
+            'description' => 'Platform eksplorasi 5 profesi digital, asesmen kompetensi dasar, gap analysis, materi belajar mandiri, dan asisten belajar Pathy AI buatan Tim SkillPath UMN.',
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'IDR',
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        </script>
 
         {{-- Font asli V2.6.6: Inter + Poppins --}}
         <link rel="preconnect" href="https://fonts.googleapis.com">

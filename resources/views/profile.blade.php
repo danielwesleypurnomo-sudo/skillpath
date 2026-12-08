@@ -21,8 +21,9 @@
         <input type="hidden" name="action" value="update_profile">
 
         <div class="profile-photo-editor mb-4">
-          @if (!empty($user->profile_photo))
-            <img src="{{ asset('assets/images/uploads/profiles/'.$user->profile_photo) }}" class="profile-photo-preview" id="profilePhotoPreview" alt="Foto profil">
+          @php($profilePhotoUrl = \App\Models\User::photoUrl($user->profile_photo ?? null))
+          @if ($profilePhotoUrl)
+            <img src="{{ $profilePhotoUrl }}" class="profile-photo-preview" id="profilePhotoPreview" alt="Foto profil">
           @else
             <div class="profile-photo-preview profile-photo-placeholder" id="profilePhotoPlaceholder">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
             <img src="" class="profile-photo-preview d-none" id="profilePhotoPreview" alt="Preview foto">
@@ -68,8 +69,9 @@
   <div class="row g-3 mb-4">
     <div class="col-lg-7"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4"><h2 class="h5">Informasi Dasar</h2>
       <div class="profile-identity mb-3">
-        @if (!empty($user->profile_photo))
-          <img src="{{ asset('assets/images/uploads/profiles/'.$user->profile_photo) }}" class="profile-photo-lg" alt="Foto profil">
+        @php($profilePhotoUrl = \App\Models\User::photoUrl($user->profile_photo ?? null))
+        @if ($profilePhotoUrl)
+          <img src="{{ $profilePhotoUrl }}" class="profile-photo-lg" alt="Foto profil">
         @else
           <div class="profile-photo-lg profile-photo-placeholder">{{ strtoupper(substr($user->name,0,1)) }}</div>
         @endif

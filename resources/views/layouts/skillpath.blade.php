@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#F8FAFC" id="themeColorMeta">
   <title>@yield('page_title', 'SkillPath')</title>
   <meta name="description" content="@yield('meta_description', 'SkillPath — platform eksplorasi profesi, asesmen kompetensi dasar, dan rencana belajar untuk mahasiswa Sistem Informasi. Buatan Tim SkillPath UMN.')">
+  <link rel="canonical" href="{{ url()->current() }}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,7 +94,8 @@
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema"><i class="bi bi-moon-stars-fill theme-icon-dark"></i><i class="bi bi-sun-fill theme-icon-light"></i></button>
     <div class="dropdown">
       <button class="account-chip account-profile-button dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-        @if (!empty($sidebarUser->profile_photo))<img src="{{ asset('assets/images/uploads/profiles/'.$sidebarUser->profile_photo) }}" alt="Foto profil" class="avatar avatar-image">@else<span class="avatar">{{ strtoupper(substr($sidebarUser->name ?? 'A', 0, 1)) }}</span>@endif
+        @php($headerPhotoUrl = \App\Models\User::photoUrl($sidebarUser->profile_photo ?? null))
+        @if ($headerPhotoUrl)<img src="{{ $headerPhotoUrl }}" alt="Foto profil" class="avatar avatar-image">@else<span class="avatar">{{ strtoupper(substr($sidebarUser->name ?? 'A', 0, 1)) }}</span>@endif
         <span>{{ $sidebarUser->name ?? 'User' }}</span><i class="bi bi-chevron-down account-chevron" aria-hidden="true"></i>
       </button>
       <ul class="dropdown-menu dropdown-menu-end profile-dropdown shadow-sm">

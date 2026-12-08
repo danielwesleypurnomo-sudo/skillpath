@@ -58,10 +58,10 @@ class ProfileViewController extends Controller
         ]);
 
         $photoFilename = DB::table('users')->where('user_id', $userId)->value('profile_photo');
-        $photoNotice = null;
         if ($request->hasFile('profile_photo')) {
             $file = $request->file('profile_photo');
-            $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$file->getMimeType()] ?? null;
+            $mime = (string) $file->getMimeType();
+            $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
             if (! $ext) {
                 return back()->with('flash_danger', 'Format foto harus JPG, PNG, atau WEBP.');
             }
@@ -71,12 +71,17 @@ class ProfileViewController extends Controller
                 && ((is_dir($uploadDir) && is_writable($uploadDir)) || (! is_dir($uploadDir) && @mkdir($uploadDir, 0755, true)));
             if ($canWrite) {
                 $file->move($uploadDir, $newName);
-                if ($photoFilename && is_file($uploadDir . '/' . basename($photoFilename))) {
+                if ($photoFilename && ! str_starts_with($photoFilename, 'data:image/') && is_file($uploadDir . '/' . basename($photoFilename))) {
                     @unlink($uploadDir . '/' . basename($photoFilename));
                 }
                 $photoFilename = $newName;
             } else {
-                $photoNotice = 'Upload foto profil tidak tersedia pada lingkungan hosting read-only; perubahan data profil lainnya tetap tersimpan.';
+                // Serverless (Vercel read-only filesystem): simpan avatar terkompresi sebagai Data URI di TiDB Cloud
+                $rawBytes = @file_get_contents($file->getRealPath());
+                if ($rawBytes === false || $rawBytes === '') {
+                    return back()->with('flash_danger', 'Gagal membaca berkas foto. Silakan coba lagi.');
+                }
+                $photoFilename = $this->encodeAvatarDataUri($rawBytes, $mime);
             }
         }
 
@@ -90,6 +95,43 @@ class ProfileViewController extends Controller
             'updated_at' => now(),
         ]);
 
-        return redirect()->route('profile')->with('flash_success', $photoNotice ?: 'Profil berhasil diperbarui.');
+        return redirect()->route('profile')->with('flash_success', 'Profil berhasil diperbarui.');
+    }
+
+    /**
+     * Kompres foto profil menjadi avatar 256x256 JPEG Data URI (~10-25 KB) bila GD tersedia,
+     * atau fallback ke Data URI asli yang sudah divalidasi (maks 2 MB).
+     */
+    private function encodeAvatarDataUri(string $rawBytes, string $mime): string
+    {
+        if (function_exists('imagecreatefromstring') && function_exists('imagecreatetruecolor')) {
+            $src = @imagecreatefromstring($rawBytes);
+            if ($src !== false) {
+                $w = imagesx($src);
+                $h = imagesy($src);
+                $side = min($w, $h);
+                $srcX = (int) floor(($w - $side) / 2);
+                $srcY = (int) floor(($h - $side) / 2);
+                $target = 256;
+
+                $dst = imagecreatetruecolor($target, $target);
+                $white = imagecolorallocate($dst, 255, 255, 255);
+                imagefill($dst, 0, 0, $white);
+                imagecopyresampled($dst, $src, 0, 0, $srcX, $srcY, $target, $target, $side, $side);
+
+                ob_start();
+                imagejpeg($dst, null, 82);
+                $jpegBytes = ob_get_clean();
+
+                imagedestroy($src);
+                imagedestroy($dst);
+
+                if (is_string($jpegBytes) && $jpegBytes !== '') {
+                    return 'data:image/jpeg;base64,' . base64_encode($jpegBytes);
+                }
+            }
+        }
+
+        return 'data:' . $mime . ';base64,' . base64_encode($rawBytes);
     }
 }

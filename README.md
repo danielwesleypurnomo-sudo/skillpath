@@ -1,98 +1,67 @@
 # SkillPath V3 (Laravel)
 
-Pengembangan ulang aplikasi web SkillPath (porting 1:1 dari versi native PHP V2.6.6) ke framework Laravel 13.42 (PHP 8.3). Fungsi, halaman, dan perilaku identik dengan versi asli — lihat laporan kelompok untuk detail fitur.
+Platform web eksplorasi profesi digital, asesmen kompetensi dasar, *gap analysis*, rencana belajar mandiri, dan asisten belajar **Pathy AI** — dikembangkan dengan **Laravel 13** (PHP 8.3) oleh Tim SkillPath UMN.
 
-## Persyaratan
+- **Live Production:** https://skillpath-career.vercel.app
+- **Kualitas Audit (Google PageSpeed Insights):** Accessibility **100** · Best Practices **100** · SEO **100** · Performance **89–91**
+- **SEO & Indexing:** Terverifikasi di Google Search Console (`sitemap.xml` 40 URL, `robots.txt` dinamis, `<link rel="canonical">`, Open Graph, JSON-LD `WebApplication`), dan sudah terindeks di Google (`site:skillpath-career.vercel.app`).
 
-| Komponen | Versi |
+---
+
+## Arsitektur & Teknologi
+
+| Lapisan | Teknologi |
 |---|---|
-| PHP | 8.3+ (project memakai 8.3.36 side-by-side di C:/xampp/php83) |
-| MySQL / MariaDB | 8.x / MariaDB (XAMPP) |
-| Composer | 2.x |
-| Browser | modern (desktop / mobile) |
+| Backend Framework | Laravel 13.42 (PHP 8.3, Blade, MVC) |
+| Hosting Produksi | Vercel Serverless (`vercel-php@0.7.4`) |
+| Database Produksi | TiDB Cloud Serverless (MySQL-compatible, AWS Singapore, TLS SSL) |
+| AI Assistant (Pathy AI) | Google Gemini (`gemini-2.5-flash` + fallback `gemini-3.5-flash-lite`) via OpenAI-compatible API |
+| Frontend | Bootstrap 5.3, Bootstrap Icons, Light & Dark Mode, Responsive Desktop & Mobile |
+| Kurikulum & Bank Soal | 5 Profesi Aktif, 15 Kompetensi, 30 Materi Belajar, 240 Soal (Paket A & B), acuan terbuka SkillsCommons (CC BY) |
 
-## Langkah instalasi (XAMPP, Windows)
+---
 
-1. **Nyalakan Apache & MySQL** melalui XAMPP Control Panel.
+## Fitur Utama
 
-2. **Letakkan project** di mana saja, misal `C:\xampp\htdocs\skillpath-v3`.
+1. **Jelajahi & Bandingkan Profesi:** 5 profesi aktif (*Business Analyst*, *Data Analyst*, *UX Designer*, *Software QA Analyst*, *Web Developer*), filter kategori, bookmark, dan perbandingan 2 profesi berdampingan.
+2. **Asesmen Kompetensi & Gap Analysis:** Asesmen Awal & Tes Ulang (24 soal dengan pengacakan, *auto-save draft*, dan *submit guard*), skor per kompetensi, pembahasan 24 soal, serta **Catatan Pathy AI**.
+3. **Rencana Belajar & Pathy AI Tutor:** 30 materi terstruktur sesuai gap kompetensi, latihan mandiri, pelacakan progres persisten, dan widget Q&A kontekstual **Tanya Pathy AI**.
+4. **Profil, Pengalaman & Gamifikasi:** Upload foto profil (dukungan disk lokal & Data URI terkompresi 256×256 untuk serverless), pencatatan riwayat pengalaman, pemetaan keterampilan, dan sistem lencana (*achievements*).
+5. **Panel Administrator (`/admin`):** Dashboard metrik, manajemen pengguna, profesi, master data, bank soal & materi, hasil ujian, analitik, dan achievement (dilindungi RBAC `is_admin`).
 
-3. **Install dependensi:**
+---
+
+## Akun Demo (Live & Lokal)
+
+| Peran | Nama | Email | Password |
+|---|---|---|---|
+| **Admin** | SkillPath Admin | `admin@skillpath.local` | `AdminSkillPath123` |
+| **User Demo Utama** | Dimas Pratama (Business Analyst · `60,32/100`) | `dimas.pratama.demo@gmail.com` | `SkillPath2026!` |
+| Dummy Pemula | Clara Wijaya (Data Analyst · `24,60/100`) | `clara.wijaya.sp@gmail.com` | `SkillPath2026!` |
+| Dummy Mahir | Reza Mahendra (UX Designer · `88,73/100`) | `reza.mahendra.sp@gmail.com` | `SkillPath2026!` |
+| Dummy Menengah | Salsabila Putri (Software QA · `62,48/100`) | `salsabila.putri.sp@gmail.com` | `SkillPath2026!` |
+| Dummy Pemula–Menengah | Bagas Kurniawan (Web Developer · `47,03/100`) | `bagas.kurniawan.sp@gmail.com` | `SkillPath2026!` |
+
+---
+
+## Instalasi Lokal (XAMPP, Windows)
+
+1. Nyalakan Apache & MySQL di XAMPP, pastikan PHP **8.3+** tersedia.
+2. Install dependensi:
    ```bash
    composer install
    ```
-
-4. **Buat file `.env`** (salin dari contoh):
+3. Salin `.env.example` menjadi `.env`, sesuaikan koneksi MySQL & `INFERHUB_*` (atau Gemini OpenAI-compatible), lalu jalankan:
    ```bash
-   copy .env.example .env
    php artisan key:generate
-   ```
-   Sesuaikan bagian database bila perlu:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=skillpath_v3_laravel
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-
-5. **Buat database kosong** melalui phpMyAdmin atau CLI:
-   ```sql
-   CREATE DATABASE skillpath_v3_laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-
-6. **Buat struktur tabel + isi data demo:**
-   ```bash
-   php artisan migrate          --force
+   php artisan migrate --force
    php artisan db:seed --class=NativeDataSeeder --force
-   ```
-   `NativeDataSeeder` mengisi seluruh data demo native V2.6.6 (13 akun, 240 soal, 30 materi, 15 kompetensi, riwayat pengalaman/refleksi/ujian, achievements, notifikasi). Seeder ini idempoten — aman dijalankan ulang.
-
-7. **Jalankan server:**
-   ```bash
    php artisan serve
    ```
-   Buka `http://127.0.0.1:8000`.
+4. Buka `http://127.0.0.1:8000`.
 
-## Akun demo
-
-| Email | Password | Peran |
-|---|---|---|
-| `admin@skillpath.local` | `AdminSkillPath123` | Administrator |
-| `skillpath.demo01@gmail.com` | `SkillPathDemo2026!` | Mahasiswa (profil kosong — mulai dari awal) |
-| `skillpath.demo02@gmail.com` | `SkillPathDemo2026!` | Mahasiswa (Data Analyst — punya riwayat) |
-| `alex@gmail.com` | `alex12345` | Mahasiswa (akun lama) |
-
-10 akun demo berpola `skillpath.demoNN@gmail.com` (NN=01..10), password sama `SkillPathDemo2026!`.
-
-## Struktur penting
-
-```
-app/Http/Controllers/          25 controller (user + Auth + Admin/)
-resources/views/               19 view user + 14 view admin + layout
-routes/web.php                 semua route (group auth + is_admin)
-database/migrations/           skema native V2.6.6 sebagai sumber kebenaran
-database/skillpath_v266_data.sql   dump data demo (dipakai NativeDataSeeder)
-database/seeders/NativeDataSeeder.php
-public/assets/css/styles.css   CSS asli V2.6.6 (tidak diubah)
-public/assets/js/              app.js, intro-loader.js, onboarding.js, feedback.js
-```
-
-## Pengujian
+## Pengujian Otomatis
 
 ```bash
-php artisan test
+php artisan test --testsuite=Unit
 ```
-Test suite menggunakan database terpisah `skillpath_v3_test` (lihat `phpunit.xml`) sehingga data dev tidak terganggu. Pastikan database tersebut ada:
-```sql
-CREATE DATABASE IF NOT EXISTS skillpath_v3_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-## Catatan teknis
-
-- Skema database **persis sama** dengan native V2.6.6 (PK `user_id`, kolom `password_hash`, `role` enum) — bukan skema default Laravel.
-- Login/logout, registrasi, reset password memakai Breeze yang diadaptasi ke kolom native.
-- Panel admin dilindungi middleware `is_admin` (pengganti `require_admin()`).
-- Halaman error (400/403/404/405/419/500/503) memakai tampilan Pathy native (`app/support/sp_error_pages.php`).
-- Intro animasi Pathy 8,5 detik tampil sekali per sesi di landing, menghormati `prefers-reduced-motion`.

@@ -9,6 +9,19 @@
   const sendBtn = document.getElementById('tutorSend');
   if (!form || !log || !input || !sendBtn) return;
 
+  function formatSafeMarkdown(text) {
+    const escaped = String(text ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+    return escaped
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>')
+      .replace(/\n/g, '<br>');
+  }
+
   function bubble(text, who) {
     const wrap = document.createElement('div');
     const bubbleEl = document.createElement('div');
@@ -16,12 +29,13 @@
       wrap.className = 'd-flex justify-content-end';
       bubbleEl.className = 'small rounded-3 p-2 px-3';
       bubbleEl.style.cssText = 'background:#2563EB;color:#fff;max-width:85%;';
+      bubbleEl.textContent = text; // textContent = anti-XSS (escape otomatis)
     } else {
       wrap.className = 'd-flex justify-content-start';
       bubbleEl.className = 'small rounded-3 p-2 px-3 border';
-      bubbleEl.style.cssText = 'background:#fbfdff;max-width:92%;';
+      bubbleEl.style.cssText = 'background:#fbfdff;color:#1e293b;max-width:92%;';
+      bubbleEl.innerHTML = formatSafeMarkdown(text); // HTML-escaped dulu sebelum bold/italic aman
     }
-    bubbleEl.textContent = text; // textContent = anti-XSS (escape otomatis)
     wrap.appendChild(bubbleEl);
     log.appendChild(wrap);
     log.scrollTop = log.scrollHeight;
