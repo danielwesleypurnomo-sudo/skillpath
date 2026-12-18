@@ -41,12 +41,12 @@ class AiTutorService
             ? $baseUrl . '/chat/completions'
             : $baseUrl . '/v1/chat/completions';
 
-        $primaryModel = trim((string) config('services.ai.model', 'gemini-2.5-flash-lite'));
+        $primaryModel = trim((string) config('services.ai.model', 'gemini-3.5-flash-lite'));
         $fallbackModel = trim((string) config('services.ai.fallback_model', $isGemini ? 'gemini-2.5-flash' : ''));
 
         $models = array_values(array_unique(array_filter([$primaryModel, $fallbackModel])));
         if ($models === []) {
-            $models = ['gemini-2.5-flash-lite'];
+            $models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash'];
         }
 
         if ($isGemini) {
@@ -65,8 +65,8 @@ class AiTutorService
                     ],
                 ];
 
-                // Matikan internal thinking pada Gemini 2.5 agar respon chat singkat jauh lebih cepat
-                if ($isGemini && str_starts_with($model, 'gemini-2.5')) {
+                // Matikan internal thinking pada Gemini 2.5/3.5 agar respon chat singkat jauh lebih cepat
+                if ($isGemini && (str_starts_with($model, 'gemini-2.5') || str_starts_with($model, 'gemini-3.'))) {
                     $payload['reasoning_effort'] = 'none';
                 }
 

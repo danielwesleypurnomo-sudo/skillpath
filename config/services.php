@@ -40,7 +40,7 @@ return [
     'ai' => [
         'key' => env('AI_API_KEY') ?: env('GEMINI_API_KEY'),
         'base_url' => env('AI_BASE_URL') ?: env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta/openai'),
-        'model' => env('AI_MODEL') ?: env('GEMINI_MODEL', 'gemini-2.5-flash-lite'),
+        'model' => env('AI_MODEL') ?: env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
         'fallback_model' => env('AI_FALLBACK_MODEL', 'gemini-2.5-flash'),
     ],
 

@@ -15,7 +15,7 @@ Platform web eksplorasi profesi digital, asesmen kompetensi dasar, *gap analysis
 | Backend Framework | Laravel 13.42 (PHP 8.3, Blade, MVC) |
 | Hosting Produksi | Vercel Serverless (`vercel-php@0.7.4`) |
 | Database Produksi | TiDB Cloud Serverless (MySQL-compatible, AWS Singapore, TLS SSL) |
-| AI Assistant (Pathy AI) | Model AI Gemini (`gemini-2.5-flash-lite` + fallback `gemini-2.5-flash`) via OpenAI-compatible API (`AiTutorService`) |
+| AI Assistant (Pathy AI) | Model AI Gemini (`gemini-3.5-flash-lite` + fallback `gemini-2.5-flash`) via OpenAI-compatible API (`AiTutorService`) |
 | Frontend | Bootstrap 5.3, Bootstrap Icons, Light & Dark Mode, Responsive Desktop & Mobile |
 | Kurikulum & Bank Soal | 5 Profesi Aktif, 15 Kompetensi, 30 Materi Belajar, 240 Soal (Paket A & B), acuan terbuka SkillsCommons (CC BY) |
 
