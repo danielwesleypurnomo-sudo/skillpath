@@ -24,11 +24,6 @@ Route::get('/', function () {
     $secondaryHref = $isLoggedIn ? ($isAdmin ? '/admin' : '/profile') : '#how';
     $secondaryText = $isLoggedIn ? ($isAdmin ? 'Panel Admin' : 'Lihat Riwayatmu') : 'Pelajari Cara Kerja';
 
-    $landingStats = [
-        'profesi'      => DB::table('assessment_professions')->where('is_active', 1)->count(),
-        'keterampilan' => DB::table('assessment_competencies')->count(),
-    ];
-
     $landingFeatured = DB::table('professions as p')
         ->join('assessment_professions as ap', function ($j) {
             $j->on('ap.profession_id', '=', 'p.profession_id')->where('ap.is_active', 1);
@@ -53,7 +48,7 @@ Route::get('/', function () {
 
     return view('landing', compact(
         'isLoggedIn', 'isAdmin', 'ctaHref', 'ctaText', 'ctaIcon',
-        'secondaryHref', 'secondaryText', 'landingStats',
+        'secondaryHref', 'secondaryText',
         'landingFeatured', 'landingPreview', 'previewSkills'
     ));
 });
@@ -102,14 +97,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [\App\Http\Controllers\ProfileViewController::class, 'show'])->name('profile');
     Route::post('/profile/update', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.update');
     Route::patch('/profile', [\App\Http\Controllers\ProfileViewController::class, 'update'])->name('profile.patch');
-    Route::delete('/profile', function (\Illuminate\Http\Request $request) {
-        $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current_password:web'],
-        ]);
-        $uid = auth()->id();
-        DB::table('users')->where('user_id', $uid)->delete();
-        auth()->logout();
-        return redirect('/')->with('flash_success', 'Akun berhasil dihapus.');
+    Route::delete('/profile', function () {
+        abort(403, 'Penghapusan akun dilakukan terpusat melalui layanan SSO.');
     })->name('profile.destroy');
 });
 

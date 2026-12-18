@@ -12,8 +12,8 @@ class DashboardController extends Controller
     {
         $userId = auth()->id();
         $user = DB::table('users')->where('user_id', $userId)->first();
-        $active = $this->activeProfession($userId);
-        $activeLearning = $active ? $this->assProfession((int) $active->profession_id) : null;
+        $active = $this->activeProfessionWithCatalog($userId);
+        $activeLearning = ($active && (int) $active->is_assessment_active === 1) ? $active : null;
 
         $dashboardPid = (int) ($activeLearning->profession_id ?? 0);
         $dashboardPid0 = $dashboardPid ?: 0;
@@ -74,21 +74,17 @@ class DashboardController extends Controller
         ))->with('pageTitle', 'Beranda | SkillPath')->with('breadcrumb', 'Beranda');
     }
 
-    private function activeProfession($userId)
+    private function activeProfessionWithCatalog($userId)
     {
         return DB::table('user_selected_professions as usp')
             ->join('professions as p', 'p.profession_id', '=', 'usp.profession_id')
+            ->leftJoin('assessment_professions as ap', 'ap.profession_id', '=', 'p.profession_id')
             ->where('usp.user_id', $userId)->where('usp.is_active', 1)
             ->orderByDesc('usp.selected_at')->orderByDesc('usp.selection_id')
-            ->first(['usp.profession_id', 'p.title', 'p.description']);
-    }
-
-    private function assProfession(int $professionId)
-    {
-        return DB::table('assessment_professions as ap')
-            ->join('professions as p', 'p.profession_id', '=', 'ap.profession_id')
-            ->where('ap.profession_id', $professionId)->where('ap.is_active', 1)
-            ->first(['ap.profession_id', 'p.title', 'p.description']);
+            ->first([
+                'usp.profession_id', 'p.title', 'p.description',
+                DB::raw('COALESCE(ap.is_active, 0) as is_assessment_active'),
+            ]);
     }
 
     private function assScores(int $attemptId): array

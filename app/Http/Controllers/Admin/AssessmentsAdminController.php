@@ -65,7 +65,9 @@ class AssessmentsAdminController extends Controller
             ->get(['lesson_code', 'competency_code', 'sequence_no', 'title'])
             ->groupBy('competency_code');
 
-        $reviewMode = env('SKILLPATH_ASSESSMENT_REVIEW_MODE', 'draft') === 'approved' ? 'approved (hanya butir approved)' : 'uji coba (draft dapat dikerjakan)';
+        $reviewMode = \App\Services\AssessmentHelper::pilotMode()
+            ? 'uji coba (draft dapat dikerjakan)'
+            : 'approved (hanya butir approved)';
 
         return view('admin.assessments', [
             'adminSection' => 'assessment', 'adminUser' => auth()->user(),

@@ -15,7 +15,7 @@ class AssessmentController extends Controller
     public function choice(Request $request)
     {
         $uid = auth()->id();
-        $pid = (int) ($request->input('profession_id', $request->input('profession_id', 0)));
+        $pid = (int) $request->input('profession_id', 0);
         if (! $pid) {
             $a = $this->activeProfession($uid);
             $pid = (int) ($a->profession_id ?? 0);
@@ -65,7 +65,17 @@ class AssessmentController extends Controller
         }
         $existing = AssessmentHelper::attempt($uid, $pid, $package);
         if ($existing) {
-            return redirect(($existing['status'] === 'submitted' ? '/assessment-result?id=' : '/assessment-take?id=').(int)$existing['attempt_id']);
+            if ($existing['status'] === 'submitted') {
+                return redirect('/assessment-result?id='.(int) $existing['attempt_id']);
+            }
+            $existingItemCount = DB::table('assessment_attempt_items')
+                ->where('attempt_id', (int) $existing['attempt_id'])
+                ->count();
+            if ($existingItemCount === 24) {
+                return redirect('/assessment-take?id='.(int) $existing['attempt_id']);
+            }
+            // Bersihkan sesi rusak (0 butir) agar dapat dibuat ulang secara atomik
+            DB::table('assessment_attempts')->where('attempt_id', (int) $existing['attempt_id'])->delete();
         }
 
         $questions = DB::table('assessment_questions as q')
@@ -98,12 +108,7 @@ class AssessmentController extends Controller
         }
         $questions = $interleaved;
 
-        $attemptId = DB::table('assessment_attempts')->insertGetId([
-            'user_id' => $uid, 'profession_id' => $pid, 'package' => $package,
-            'status' => 'started', 'started_at' => now(),
-        ]);
-
-        $rows = [];
+        $rowsTemplate = [];
         $idx = 1;
         foreach ($questions as $q) {
             // Acak posisi opsi A–D per attempt sekaligus memetakan ulang kunci jawaban snapshot
@@ -114,9 +119,10 @@ class AssessmentController extends Controller
                 'D' => (string) $q->option_d,
             ], (string) $q->correct_option);
 
-            $rows[] = [
-                'attempt_id' => $attemptId, 'question_code' => $q->question_code,
-                'competency_code' => $q->competency_code, 'display_order' => $idx++,
+            $rowsTemplate[] = [
+                'question_code' => $q->question_code,
+                'competency_code' => $q->competency_code,
+                'display_order' => $idx++,
                 'stem_snapshot' => $q->stem,
                 'option_a_snapshot' => $shuffledOpts['option_a'],
                 'option_b_snapshot' => $shuffledOpts['option_b'],
@@ -127,7 +133,26 @@ class AssessmentController extends Controller
                 'points_max' => $q->points,
             ];
         }
-        DB::table('assessment_attempt_items')->insert($rows);
+
+        try {
+            $attemptId = DB::transaction(function () use ($uid, $pid, $package, $rowsTemplate) {
+                $newAttemptId = DB::table('assessment_attempts')->insertGetId([
+                    'user_id' => $uid, 'profession_id' => $pid, 'package' => $package,
+                    'status' => 'started', 'started_at' => now(),
+                ]);
+                $rows = array_map(fn ($r) => ['attempt_id' => $newAttemptId] + $r, $rowsTemplate);
+                DB::table('assessment_attempt_items')->insert($rows);
+                return $newAttemptId;
+            });
+        } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+            // Proteksi double-click bersamaan: arahkan ke sesi yang baru terbuat
+            $concurrent = AssessmentHelper::attempt($uid, $pid, $package);
+            if ($concurrent) {
+                return redirect(($concurrent['status'] === 'submitted' ? '/assessment-result?id=' : '/assessment-take?id=').(int) $concurrent['attempt_id']);
+            }
+            report($e);
+            return redirect('/assessment?profession_id='.$pid)->with('flash_danger', 'Sesi ujian belum dapat dimulai. Silakan coba lagi.');
+        }
 
         return redirect('/assessment-take?id='.$attemptId);
     }

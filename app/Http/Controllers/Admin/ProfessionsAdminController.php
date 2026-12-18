@@ -42,6 +42,7 @@ class ProfessionsAdminController extends Controller
                         DB::table('assessment_professions')->where('profession_id', $deleteId)->delete();
                         DB::table('professions')->where('profession_id', $deleteId)->delete();
                     });
+                    \App\Services\AssessmentHelper::clearRequestCache();
                     return redirect()->route('admin.professions')->with('flash_success', 'Profesi berhasil dihapus.');
                 } catch (Throwable $e) {
                     report($e);
@@ -97,6 +98,7 @@ class ProfessionsAdminController extends Controller
                         return $newId;
                     });
                 }
+                \App\Services\AssessmentHelper::clearRequestCache();
                 return redirect()->route('admin.professions', ['form' => 1, 'id' => $id])
                     ->with('flash_success', 'Profesi berhasil disimpan.');
             } catch (Throwable $e) {

@@ -67,7 +67,6 @@ class ProfileViewController extends Controller
         $userId = auth()->id();
         $request->validate([
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:150|unique:users,email,' . $userId . ',user_id',
             'university' => 'nullable|string|max:150',
             'study_program' => 'nullable|string|max:150',
             'about_me' => 'nullable|string|max:1000',
@@ -104,7 +103,6 @@ class ProfileViewController extends Controller
 
         DB::table('users')->where('user_id', $userId)->update([
             'name' => trim($request->input('name')),
-            'email' => trim($request->input('email')),
             'university' => trim($request->input('university')) ?: null,
             'study_program' => trim($request->input('study_program')) ?: null,
             'about_me' => trim($request->input('about_me')) ?: null,

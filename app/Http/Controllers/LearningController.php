@@ -27,23 +27,20 @@ class LearningController extends Controller
         $progress = []; $last = []; $lessonsByComp = [];
         if ($profession) {
             $compCodes = array_column($competencies, 'competency_code');
-            if ($compCodes !== []) {
-                $groupedLessons = DB::table('assessment_lessons')
-                    ->whereIn('competency_code', $compCodes)
-                    ->orderBy('sequence_no')
-                    ->get(['lesson_code', 'competency_code', 'title', 'sequence_no'])
-                    ->groupBy('competency_code');
-                foreach ($compCodes as $code) {
-                    $lessonsByComp[$code] = $groupedLessons->get($code, collect());
-                }
+            $rows = $compCodes !== []
+                ? DB::table('assessment_lessons as l')
+                    ->leftJoin('assessment_lesson_progress as lp', function ($j) use ($uid) {
+                        $j->on('lp.lesson_code', '=', 'l.lesson_code')->where('lp.user_id', $uid);
+                    })
+                    ->whereIn('l.competency_code', $compCodes)
+                    ->orderBy('l.sequence_no')
+                    ->get(['l.lesson_code', 'l.competency_code', 'l.title', 'l.sequence_no', 'lp.completed_at'])
+                : collect();
+
+            $groupedLessons = $rows->groupBy('competency_code');
+            foreach ($compCodes as $code) {
+                $lessonsByComp[$code] = $groupedLessons->get($code, collect());
             }
-            $rows = DB::table('assessment_lessons as l')
-                ->join('assessment_competencies as c', 'c.competency_code', '=', 'l.competency_code')
-                ->leftJoin('assessment_lesson_progress as lp', function ($j) use ($uid) {
-                    $j->on('lp.lesson_code', '=', 'l.lesson_code')->where('lp.user_id', $uid);
-                })
-                ->where('c.profession_id', $pid)
-                ->get(['l.lesson_code', 'lp.completed_at']);
             foreach ($rows as $p) {
                 $progress[$p->lesson_code] = ! empty($p->completed_at);
             }
@@ -84,18 +81,33 @@ class LearningController extends Controller
     {
         $request->validate(['action' => 'required|in:complete']);
         $uid = auth()->id();
+
+        if (! DB::table('assessment_lessons')->where('lesson_code', $id)->exists()) {
+            return redirect()->route('learning')->with('flash_danger', 'Materi tidak ditemukan.');
+        }
+
+        $hasAssignmentForUser = false;
         try {
             DB::table('assessment_lesson_progress')->updateOrInsert(
                 ['user_id' => $uid, 'lesson_code' => $id],
                 ['completed_at' => now()]
             );
             // Native parity (lesson.php): tandai tugas belajar yang ditugaskan menjadi selesai
-            DB::table('assessment_assignments')
+            $updated = DB::table('assessment_assignments')
                 ->where('user_id', $uid)->where('lesson_code', $id)->where('status', 'assigned')
                 ->update(['status' => 'completed', 'completed_at' => now()]);
-        } catch (\Throwable $e) { report($e); }
+            $hasAssignmentForUser = $updated > 0 || DB::table('assessment_assignments')
+                ->where('user_id', $uid)->where('lesson_code', $id)->exists();
+        } catch (\Throwable $e) {
+            report($e);
+            return redirect()->route('lesson', ['id' => $id])->with('flash_danger', 'Progres belajar belum dapat disimpan. Silakan coba lagi.');
+        }
 
-        return redirect()->route('assignments')->with('flash_success', 'Materi ditandai selesai. Lanjutkan materi berikutnya di Rencana Belajarmu.');
+        if ($hasAssignmentForUser) {
+            return redirect()->route('assignments')->with('flash_success', 'Materi ditandai selesai. Lanjutkan materi berikutnya di Rencana Belajarmu.');
+        }
+
+        return redirect()->route('lesson', ['id' => $id])->with('flash_success', 'Materi ditandai selesai dipelajari.');
     }
 
     /**

@@ -37,7 +37,7 @@
 
         <div class="row g-3">
           <div class="col-md-6"><label class="form-label">Nama</label><input name="name" class="form-control" required value="{{ old('name', $user->name) }}"></div>
-          <div class="col-md-6"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required value="{{ old('email', $user->email) }}"></div>
+          <div class="col-md-6"><label class="form-label">Email SSO</label><input type="email" class="form-control bg-body-secondary" value="{{ $user->email }}" readonly aria-readonly="true"><div class="form-text">Email akun dikelola oleh layanan Simulasi SSO.</div></div>
           <div class="col-md-6"><label class="form-label">Universitas</label><input name="university" class="form-control" value="{{ old('university', $user->university) }}"></div>
           <div class="col-md-6"><label class="form-label">Program Studi</label><input name="study_program" class="form-control" value="{{ old('study_program', $user->study_program) }}"></div>
           <div class="col-12"><label class="form-label">Tentang Saya</label><textarea name="about_me" class="form-control" rows="4" maxlength="1000" placeholder="Ceritakan sedikit tentang dirimu">{{ old('about_me', $user->about_me) }}</textarea></div>

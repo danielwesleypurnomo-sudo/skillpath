@@ -85,26 +85,6 @@ $(document).ready(function () {
     $(this).attr("aria-label", isHidden ? "Sembunyikan password" : "Tampilkan password");
   });
 
-  // Password requirements on register page
-  function setPasswordRule(name, valid) {
-    var item = $('[data-rule="' + name + '"]');
-    item.toggleClass("valid", valid);
-    item.find("i").attr("class", valid ? "bi bi-check-circle-fill" : "bi bi-circle");
-  }
-
-  function updatePasswordRules() {
-    var password = $("#registerPassword").val() || "";
-    setPasswordRule("length", password.length >= 8);
-    setPasswordRule("upper", /[A-Z]/.test(password));
-    setPasswordRule("lower", /[a-z]/.test(password));
-    setPasswordRule("number", /[0-9]/.test(password));
-  }
-
-  if ($("#registerPassword").length) {
-    $("#registerPassword").on("input", updatePasswordRules);
-    updatePasswordRules();
-  }
-
   // Profile photo preview
   $("#profilePhoto").change(function () {
     var file = this.files[0];

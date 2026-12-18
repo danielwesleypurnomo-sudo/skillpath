@@ -47,9 +47,11 @@ class MasterDataAdminController extends Controller
                             DB::table($table)->insert(['name' => $name, 'description' => $description ?: null]);
                         }
                     }
+                    \App\Services\AssessmentHelper::clearRequestCache();
                     return redirect()->route('admin.master', ['type' => $type])->with('flash_success', $t['single'] . ' berhasil disimpan.');
                 } elseif ($action === 'delete') {
                     DB::table($table)->where($idcol, $id)->delete();
+                    \App\Services\AssessmentHelper::clearRequestCache();
                     return redirect()->route('admin.master', ['type' => $type])->with('flash_success', $t['single'] . ' berhasil dihapus.');
                 }
             } catch (Throwable $e) {

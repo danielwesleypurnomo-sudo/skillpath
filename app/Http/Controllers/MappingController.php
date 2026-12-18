@@ -14,11 +14,19 @@ class MappingController extends Controller
 
         $lastMapAss = null;
         if ($active) {
-            DB::table('user_activity_events')->insert([
-                'user_id' => $userId, 'event_name' => 'skill_map_opened',
-                'entity_type' => 'profession', 'entity_id' => (int) $active->profession_id,
-                'occurred_at' => now(),
-            ]);
+            $eventSessionKey = 'sp_map_logged_' . (int) $active->profession_id;
+            if (! session()->has($eventSessionKey)) {
+                try {
+                    DB::table('user_activity_events')->insert([
+                        'user_id' => $userId, 'event_name' => 'skill_map_opened',
+                        'entity_type' => 'profession', 'entity_id' => (int) $active->profession_id,
+                        'occurred_at' => now(),
+                    ]);
+                    session()->put($eventSessionKey, true);
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            }
             \App\Services\GamificationService::award($userId, 'PENEROKA');
 
             $lastMapAss = DB::table('assessment_attempts')

@@ -26,6 +26,8 @@ class SkillPathCoreTest extends TestCase
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $this->assertStringContainsString("object-src 'none'", (string) $response->headers->get('Content-Security-Policy'));
+        $this->assertStringContainsString("form-action 'self'", (string) $response->headers->get('Content-Security-Policy'));
     }
 
     public function test_sitemap_only_lists_public_root_url(): void
@@ -143,5 +145,43 @@ class SkillPathCoreTest extends TestCase
 
         $response->assertStatus(404);
         $response->assertJson(['ok' => false]);
+    }
+
+    public function test_admin_mappings_rejects_unsafe_source_url(): void
+    {
+        $admin = $this->createAdmin();
+        $catId = DB::table('profession_categories')->insertGetId(['name' => 'Cat Map Test']);
+        $profId = DB::table('professions')->insertGetId([
+            'category_id' => $catId,
+            'title' => 'Prof Map Test',
+            'description' => 'Desc',
+            'source' => 'SkillsCommons',
+        ]);
+        $skillId = DB::table('skills')->insertGetId(['name' => 'Skill Map Test']);
+
+        $response = $this->actingAs($admin)->post('/admin/mappings', [
+            'type' => 'profession',
+            'item_id' => $profId,
+            'skill_ids' => [$skillId],
+            'source_urls' => [$skillId => 'javascript:alert(1)'],
+        ]);
+
+        $response->assertSessionHas('flash_danger');
+        $this->assertDatabaseMissing('profession_skills', [
+            'profession_id' => $profId,
+            'skill_id' => $skillId,
+        ]);
+    }
+
+    public function test_mark_lesson_complete_rejects_unknown_lesson_code(): void
+    {
+        $student = User::factory()->create();
+
+        $response = $this->actingAs($student)->post('/lesson/UNKNOWN-L99', [
+            'action' => 'complete',
+        ]);
+
+        $response->assertRedirect(route('learning'));
+        $response->assertSessionHas('flash_danger');
     }
 }

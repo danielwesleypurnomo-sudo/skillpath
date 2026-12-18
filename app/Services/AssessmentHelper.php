@@ -6,9 +6,18 @@ use Illuminate\Support\Facades\DB;
 
 class AssessmentHelper
 {
+    private static ?array $professionsCache = null;
+    private static array $competenciesCache = [];
+
+    public static function clearRequestCache(): void
+    {
+        self::$professionsCache = null;
+        self::$competenciesCache = [];
+    }
+
     public static function pilotMode(): bool
     {
-        return getenv('SKILLPATH_ASSESSMENT_REVIEW_MODE') !== 'approved';
+        return config('skillpath.assessment_review_mode', 'draft') !== 'approved';
     }
 
     public static function reviewModeLabel(): string
@@ -23,7 +32,11 @@ class AssessmentHelper
 
     public static function professions(): array
     {
-        return DB::table('assessment_professions as ap')
+        if (self::$professionsCache !== null) {
+            return self::$professionsCache;
+        }
+
+        return self::$professionsCache = DB::table('assessment_professions as ap')
             ->join('professions as p', 'p.profession_id', '=', 'ap.profession_id')
             ->where('ap.is_active', 1)->orderBy('ap.profession_id')
             ->get(['p.profession_id', 'p.title', 'p.description', 'ap.curriculum_provider', 'ap.curriculum_url'])
@@ -32,16 +45,21 @@ class AssessmentHelper
 
     public static function profession(int $professionId): ?array
     {
-        $r = DB::table('assessment_professions as ap')
-            ->join('professions as p', 'p.profession_id', '=', 'ap.profession_id')
-            ->where('p.profession_id', $professionId)->where('ap.is_active', 1)
-            ->first(['p.profession_id', 'p.title', 'p.description', 'ap.curriculum_provider', 'ap.curriculum_url']);
-        return $r ? (array) $r : null;
+        foreach (self::professions() as $prof) {
+            if ((int) $prof['profession_id'] === $professionId) {
+                return $prof;
+            }
+        }
+        return null;
     }
 
     public static function competencies(int $professionId): array
     {
-        return DB::table('assessment_competencies as c')
+        if (isset(self::$competenciesCache[$professionId])) {
+            return self::$competenciesCache[$professionId];
+        }
+
+        return self::$competenciesCache[$professionId] = DB::table('assessment_competencies as c')
             ->leftJoin('assessment_source_register as s', 's.competency_code', '=', 'c.competency_code')
             ->where('c.profession_id', $professionId)
             ->orderBy('c.sort_order')
