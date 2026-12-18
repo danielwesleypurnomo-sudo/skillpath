@@ -10,7 +10,7 @@
 <div class="col-sm-6 col-xl-3"><div class="card sp-panel h-100"><div class="card-body p-4"><span class="text-secondary">{{ $label }}</span><div class="display-6 fw-bold">{{ is_float($n) ? number_format($n, 2, ',', '.') : $n }}</div></div></div></div>
 @endforeach
 </div>
-<h2 class="h5 mb-3">Aktivitas Eksplorasi Lama</h2>
+<h2 class="h5 mb-3">Aktivitas Eksplorasi Pengguna</h2>
 <div class="row g-3 mb-4">
 @foreach (['Total event' => $eventTotal, 'Profesi dibuka' => $viewTotal, 'Peta keterampilan dibuka' => $mapTotal] as $label => $n)
 <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body p-4"><span class="text-secondary">{{ $label }}</span><div class="display-6 fw-bold">{{ $n }}</div></div></div></div>

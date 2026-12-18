@@ -43,11 +43,11 @@
     <p class="text-secondary">{{ $detail->description }}</p>
     <h3 class="h6 mt-2">Kompetensi dasar yang dipelajari</h3>
     <div class="row g-3 mb-4">@foreach($detailCompetencies as $c)<div class="col-md-4"><div class="sp-competency-tile h-100"><span class="sp-code-pill">{{ $c->competency_code }}</span><strong class="d-block mt-2">{{ $c->title }}</strong><p class="text-secondary small mb-0 mt-2">{{ $c->objective }}</p></div></div>@endforeach</div>
-    <form method="post" action="{{ route('professions') }}" class="mt-3">
+    <form method="post" action="{{ route('professions') }}" class="mt-3" data-sp-loading-title="Memperbarui Profesi Aktif..." data-sp-loading="Menyiapkan halaman asesmen dan pemetaan untuk {{ $detail->title }}.">
       @csrf
       <input type="hidden" name="action" value="select_profession">
       <input type="hidden" name="profession_id" value="{{ (int)$detail->profession_id }}">
-      <button class="btn btn-primary rounded-pill px-4">Pilih Profesi &amp; Buka Asesmen</button>
+      <button class="btn btn-primary rounded-pill px-4" type="submit">Pilih &amp; Mulai Asesmen</button>
     </form>
   </div></div>
   @endif
@@ -66,14 +66,20 @@
           <h2 class="h5 mt-3">{{ $p->title }}</h2>
           <p class="text-secondary small flex-grow-1">{{ $p->description }}</p>
           <div class="d-flex gap-2 mt-3 flex-wrap">
-            @if ((int)$p->profession_id === $activeProfessionId)<span class="badge rounded-pill text-bg-success align-self-center">Profesi aktif</span>@endif
-            <a class="btn btn-primary rounded-pill px-3" href="{{ url('/assessment?profession_id='.$p->profession_id) }}">{{ (int)$p->profession_id === $activeProfessionId ? 'Lanjutkan Asesmen' : 'Mulai Asesmen' }}</a>
+            @if ((int)$p->profession_id === $activeProfessionId)
+              <span class="badge rounded-pill text-bg-success align-self-center">Profesi aktif</span>
+              <a class="btn btn-primary rounded-pill px-3" href="{{ url('/assessment?profession_id='.$p->profession_id) }}">Lanjutkan Asesmen</a>
+            @else
+              <form method="post" action="{{ route('professions') }}" class="d-inline" data-sp-loading-title="Memperbarui Profesi Aktif..." data-sp-loading="Mengaktifkan {{ $p->title }} dan membuka halaman asesmen.">
+                @csrf
+                <input type="hidden" name="action" value="select_profession">
+                <input type="hidden" name="profession_id" value="{{ (int)$p->profession_id }}">
+                <button class="btn btn-primary rounded-pill px-3" type="submit">Pilih &amp; Mulai Asesmen</button>
+              </form>
+            @endif
             <a class="btn btn-outline-primary rounded-pill px-3" href="{{ route('professions', ['id' => $p->profession_id]) }}#detail-profesi">Lihat Detail</a>
             <form method="post" action="{{ route('bookmark.toggle') }}" class="d-inline">@csrf<input type="hidden" name="profession_id" value="{{ (int)$p->profession_id }}"><input type="hidden" name="intent" value="{{ $p->is_saved ? 'remove' : 'save' }}"><button class="btn btn-light border rounded-pill px-3" type="submit" aria-label="{{ $p->is_saved ? 'Hapus dari tersimpan' : 'Simpan profesi' }}"><i class="bi bi-{{ $p->is_saved ? 'bookmark-fill' : 'bookmark' }}"></i></button></form>
           </div>
-          @if ((int)$p->profession_id !== $activeProfessionId)
-          <p class="small text-secondary mb-0 mt-2">Mencoba asesmen profesi ini tidak mengubah profesi aktifmu.</p>
-          @endif
         </div>
       </article>
     </div>

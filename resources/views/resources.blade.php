@@ -5,7 +5,13 @@
 
 @section('content')
 <div class="sp-learn-hero"><h1>Referensi Pembelajaran</h1><p>SkillPath menyusun materi dan soal sendiri. Struktur kompetensi mengacu pada koleksi terbuka SkillsCommons (CC BY, US Department of Labor).</p></div>
-<div class="d-flex flex-wrap gap-2 mb-4">@foreach($professions as $p)<a class="btn {{ (int)$p['profession_id']===$pid ? 'btn-primary' : 'btn-outline-primary' }} btn-sm rounded-pill" href="{{ url('/resources?profession_id='.((int)$p['profession_id'])) }}">{{ $p['title'] }}</a>@endforeach</div>
+<div class="d-flex flex-wrap gap-2 mb-3">@foreach($professions as $p)<a class="btn {{ (int)$p['profession_id']===$pid ? 'btn-primary' : 'btn-outline-primary' }} btn-sm rounded-pill" href="{{ url('/resources?profession_id='.((int)$p['profession_id'])) }}">{{ $p['title'] }}</a>@endforeach</div>
+@if(!empty($activeSkill))
+<div class="alert alert-primary d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4" role="status">
+  <span><i class="bi bi-funnel me-1"></i>Menampilkan rujukan tambahan terkait keterampilan: <strong>{{ $activeSkill->name }}</strong></span>
+  <a href="{{ route('resources', ['profession_id' => (int)$pid]) }}" class="btn btn-sm btn-outline-primary">Tampilkan semua rujukan</a>
+</div>
+@endif
 @if($profession)
 <div class="card sp-panel mb-4"><div class="card-body p-4"><h2 class="h5">{{ $profession['title'] }}</h2><p class="small text-secondary mb-0">Tautan berikut membuka pencarian koleksi terbuka SkillsCommons untuk topik terkait. Semua koleksi berlisensi CC BY — bebas digunakan dengan atribusi.</p></div></div>
 <div class="row g-3">
@@ -35,5 +41,5 @@
 @endforeach
 </div>
 @endif
-<div class="alert alert-info mt-4"><strong>Atribusi lisensi:</strong> Materi referensi pada SkillsCommons dilisensikan <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> oleh US Department of Labor (program TAACCCT). SkillPath tidak berafiliasi dengan SkillsCommons, US DOL, atau IBM; konten asesmen dan materi SkillPath adalah karya orisinal tim. <br><strong>Kredensial:</strong> SkillPath tidak menerbitkan kredensial resmi pihak ketiga — skor adalah hasil asesmen internal.</div>
+<div class="alert alert-info mt-4"><strong>Atribusi lisensi:</strong> Materi referensi pada SkillsCommons dilisensikan <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> oleh US Department of Labor (program TAACCCT). SkillPath tidak berafiliasi dengan SkillsCommons, US DOL, atau penyedia kredensial pihak ketiga mana pun; konten asesmen dan materi SkillPath adalah karya orisinal tim. <br><strong>Kredensial:</strong> SkillPath tidak menerbitkan kredensial resmi pihak ketiga — skor adalah hasil asesmen internal.</div>
 @endsection

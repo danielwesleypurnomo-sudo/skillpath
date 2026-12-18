@@ -21,6 +21,10 @@
   <header class="sp-top"><img class="sp-logo" src="/images/skillpath-logo-horizontal-transparent.png" alt="SkillPath"><span class="sp-eyebrow">Status {{ $statusCode }}</span></header>
   <main class="sp-main"><section class="sp-panel" aria-labelledby="error-title">
     <div class="sp-copy"><p class="sp-code">{{ $statusCode }}</p><span class="sp-tag"><span class="sp-tag-dot" aria-hidden="true"></span>{{ $tag }}</span><h1 class="sp-title" id="error-title">{{ $title }}</h1><p class="sp-desc">{{ $desc }}</p>
+      <div class="sp-actions">
+        <a class="sp-button sp-primary" href="/">Kembali ke Beranda</a>
+        <a class="sp-button sp-secondary" href="javascript:history.back()">Halaman Sebelumnya</a>
+      </div>
     </div><div class="sp-picture"><img class="sp-mascot" src="{{ $mascot }}" alt="Pathy menemanimu saat ada kendala pada halaman"></div>
   </section></main>
   <footer class="sp-foot" style="text-align:center;color:var(--sp-muted);font-size:13px;padding:20px 0">SkillPath · Jelajahi, uji, pelajari, tingkatkan</footer>

@@ -10,13 +10,50 @@ class AssessmentsExtraAdminController extends Controller
 {
     public function results(Request $request)
     {
-        $results = DB::table('assessment_attempts as a')
+        $q = trim((string) $request->input('q', ''));
+        $package = (string) $request->input('package', '');
+        if (! in_array($package, ['A', 'B'], true)) {
+            $package = '';
+        }
+
+        $allowedSorts = [
+            'submitted_at' => 'a.submitted_at',
+            'score' => 'a.score',
+            'user_name' => 'u.name',
+            'profession_title' => 'p.title',
+        ];
+        $sort = (string) $request->input('sort', 'submitted_at');
+        if (! isset($allowedSorts[$sort])) {
+            $sort = 'submitted_at';
+        }
+        $dir = strtolower((string) $request->input('dir', 'desc')) === 'asc' ? 'asc' : 'desc';
+
+        $perPage = (int) $request->input('per_page', 15);
+        if (! in_array($perPage, [10, 15, 20, 50], true)) {
+            $perPage = 15;
+        }
+
+        $query = DB::table('assessment_attempts as a')
             ->join('users as u', 'u.user_id', '=', 'a.user_id')
             ->join('professions as p', 'p.profession_id', '=', 'a.profession_id')
-            ->where('a.status', 'submitted')
-            ->orderByDesc('a.submitted_at')->orderByDesc('a.attempt_id')
-            ->limit(100)
-            ->get(['a.attempt_id', 'a.package', 'a.score', 'a.submitted_at', 'p.title as profession_title', 'u.name as user_name', 'u.email as user_email']);
+            ->where('a.status', 'submitted');
+
+        if ($q !== '') {
+            $query->where(function ($w) use ($q) {
+                $w->where('u.name', 'like', "%$q%")
+                    ->orWhere('u.email', 'like', "%$q%")
+                    ->orWhere('p.title', 'like', "%$q%");
+            });
+        }
+        if ($package !== '') {
+            $query->where('a.package', $package);
+        }
+
+        $results = $query
+            ->orderBy($allowedSorts[$sort], $dir)
+            ->orderByDesc('a.attempt_id')
+            ->paginate($perPage, ['a.attempt_id', 'a.package', 'a.score', 'a.submitted_at', 'p.title as profession_title', 'u.name as user_name', 'u.email as user_email'])
+            ->withQueryString();
 
         $summary = DB::table('assessment_attempts as a')
             ->join('professions as p', 'p.profession_id', '=', 'a.profession_id')
@@ -28,6 +65,7 @@ class AssessmentsExtraAdminController extends Controller
         return view('admin.results', [
             'adminSection' => 'results', 'adminUser' => auth()->user(),
             'results' => $results, 'summary' => $summary,
+            'q' => $q, 'package' => $package, 'sort' => $sort, 'dir' => $dir, 'perPage' => $perPage,
         ]);
     }
 

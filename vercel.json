@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "regions": ["sin1"],
   "framework": null,
   "installCommand": "echo skip-npm",
   "buildCommand": "echo skip-build",
@@ -54,8 +55,10 @@
     "APP_ROUTES_CACHE": "/tmp/routes.php",
     "APP_SERVICES_CACHE": "/tmp/services.php",
     "CACHE_STORE": "database",
-    "SESSION_DRIVER": "database",
+    "SESSION_DRIVER": "cookie",
     "SESSION_SECURE_COOKIE": "true",
+    "SESSION_HTTP_ONLY": "true",
+    "SESSION_SAME_SITE": "lax",
     "QUEUE_CONNECTION": "sync",
     "MAIL_MAILER": "log",
     "DB_CONNECTION": "mysql",

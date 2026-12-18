@@ -29,6 +29,7 @@
       <div class="spi-progress-meta"><span>LOADING...</span><span class="spi-progress-number" aria-hidden="true">0%</span></div>
       <div class="spi-progress-track"><div class="spi-progress-fill"></div></div>
     </div>
+    <button type="button" data-skip-intro class="btn btn-sm btn-outline-primary rounded-pill px-3 mt-3">Lewati <i class="bi bi-arrow-right ms-1"></i></button>
   </div>
 </div>
-<script src="/js/intro-loader.js" defer></script>
+<script src="/assets/js/intro-loader.js" defer></script>

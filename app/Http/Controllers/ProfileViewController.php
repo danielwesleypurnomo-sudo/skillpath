@@ -40,7 +40,21 @@ class ProfileViewController extends Controller
             ->join('professions as p', 'p.profession_id', '=', 'a.profession_id')
             ->where('a.user_id', $userId)->where('a.status', 'submitted')
             ->orderByDesc('a.submitted_at')
-            ->get(['a.attempt_id', 'a.package', 'a.score', 'a.submitted_at', 'p.title as profession_title']);
+            ->get(['a.attempt_id', 'a.profession_id', 'a.package', 'a.score', 'a.submitted_at', 'p.title as profession_title']);
+
+        // Hitung perbandingan skor Paket A vs Paket B per profesi agar konteks naik/turun langsung terlihat
+        $scoreMapA = [];
+        foreach ($attempts as $ar) {
+            if ($ar->package === 'A') {
+                $scoreMapA[(int) $ar->profession_id] = (float) $ar->score;
+            }
+        }
+        $attempts->transform(function ($ar) use ($scoreMapA) {
+            $ar->delta_from_a = ($ar->package === 'B' && isset($scoreMapA[(int) $ar->profession_id]))
+                ? round((float) $ar->score - $scoreMapA[(int) $ar->profession_id], 2)
+                : null;
+            return $ar;
+        });
 
         $editMode = request()->input('edit') === '1';
 
@@ -52,8 +66,11 @@ class ProfileViewController extends Controller
     {
         $userId = auth()->id();
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $userId . ',user_id',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:150|unique:users,email,' . $userId . ',user_id',
+            'university' => 'nullable|string|max:150',
+            'study_program' => 'nullable|string|max:150',
+            'about_me' => 'nullable|string|max:1000',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 

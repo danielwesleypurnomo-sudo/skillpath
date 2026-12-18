@@ -78,4 +78,30 @@
       msg.textContent = 'Masih ada ' + missing.length + ' soal yang belum dijawab — sudah ditandai merah.';
     }
   }, true);
+
+  // Bersihkan tanda merah & pesan sisa secara real-time saat mahasiswa memilih jawaban
+  var form = document.getElementById('assessmentForm');
+  if (form) {
+    form.addEventListener('change', function (event) {
+      if (!event.target.matches('input[type="radio"]')) return;
+      var card = event.target.closest('.sp-question-card');
+      if (card) {
+        card.classList.remove('is-unanswered');
+        var note = card.querySelector('.sp-unanswered-note');
+        if (note) note.remove();
+      }
+      var summary = document.getElementById('sp-unanswered-count');
+      if (summary) {
+        var remaining = Array.from(document.querySelectorAll('.sp-question-card')).filter(function (c) {
+          var rs = c.querySelectorAll('input[type="radio"]');
+          return rs.length && !Array.from(rs).some(function (r) { return r.checked; });
+        }).length;
+        if (remaining === 0) {
+          summary.remove();
+        } else {
+          summary.textContent = 'Masih ada ' + remaining + ' soal yang belum dijawab — sudah ditandai merah.';
+        }
+      }
+    });
+  }
 })();

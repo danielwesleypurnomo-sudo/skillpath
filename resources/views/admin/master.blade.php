@@ -8,7 +8,14 @@ $idcol = ['categories' => 'category_id', 'activities' => 'activity_id', 'tools' 
 @endphp
 
 @section('content')
-<div class="mb-4"><h1 class="h2 fw-bold mb-1">{{ $title }}</h1><p class="text-secondary mb-0">Tambah, ubah, atau hapus data yang digunakan pada SkillPath.</p></div>
+<div class="mb-3"><h1 class="h2 fw-bold mb-1">Master Data · {{ $title }}</h1><p class="text-secondary mb-0">Tambah, ubah, atau hapus data master yang digunakan pada SkillPath.</p></div>
+<ul class="nav nav-pills gap-2 mb-4" aria-label="Jenis master data">
+  @foreach (['categories' => 'Kategori Profesi', 'skills' => 'Keterampilan', 'activities' => 'Aktivitas', 'tools' => 'Perangkat'] as $tabKey => $tabLabel)
+    <li class="nav-item">
+      <a class="nav-link {{ $type === $tabKey ? 'active' : 'bg-body-tertiary text-body border' }}" href="{{ route('admin.master', ['type' => $tabKey]) }}">{{ $tabLabel }}</a>
+    </li>
+  @endforeach
+</ul>
 <div class="row g-3">
   <div class="col-lg-4"><div class="card border-0 shadow-sm"><div class="card-body p-4"><h2 class="h5">{{ $edit ? 'Edit' : 'Tambah' }} {{ $single }}</h2>
     <form method="post">@csrf<input type="hidden" name="type" value="{{ $type }}"><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="{{ (int) ($edit->{$idcol} ?? 0) }}">

@@ -9,17 +9,16 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_can_be_rendered(): void
+    public function test_registration_screen_redirects_to_sso_login(): void
     {
         $response = $this->get('/register');
 
-        $response->assertStatus(200);
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHas('status');
     }
 
-    public function test_new_users_can_register(): void
+    public function test_self_registration_post_is_disabled(): void
     {
-        // Kata sandi harus memenuhi kebijakan V3.0.0: minimal 8 karakter,
-        // ada huruf besar, huruf kecil, dan angka.
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
@@ -27,7 +26,7 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'Rahasia123',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertGuest();
+        $response->assertStatus(405);
     }
 }

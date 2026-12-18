@@ -48,24 +48,30 @@ class ExperienceController extends Controller
             'experience_type' => 'required|string|max:80',
             'institution' => 'required|string|max:160',
             'start_date' => 'nullable|date',
-            'end_date' => 'nullable|date',
-            'description' => 'nullable|string',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'description' => 'nullable|string|max:3000',
             'project_url' => 'nullable|url|max:500',
             'activity_ids' => 'required|array|min:1',
             'activity_ids.*' => 'integer|exists:activities,activity_id',
             'tool_ids' => 'nullable|array',
             'tool_ids.*' => 'integer|exists:tools,tool_id',
+        ], [
+            'end_date.after_or_equal' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+            'activity_ids.required' => 'Pilih minimal satu aktivitas yang kamu lakukan.',
         ]);
+
+        if ($id) {
+            // Verifikasi kepemilikan sebelum memulai transaksi
+            $exists = DB::table('experiences')->where('experience_id', $id)->where('user_id', $userId)->exists();
+            if (! $exists) {
+                return redirect()->route('profile')->with('flash_danger', 'Pengalaman tidak ditemukan.');
+            }
+        }
 
         DB::beginTransaction();
         try {
             if ($id) {
-                // Update: verifikasi kepemilikan dulu (V2.6.6 behavior)
-                $exists = DB::table('experiences')->where('experience_id', $id)->where('user_id', $userId)->first();
-                if (! $exists) {
-                    return redirect()->route('profile')->with('flash_danger', 'Pengalaman tidak ditemukan.');
-                }
-                DB::table('experiences')->where('experience_id', $id)->update([
+                DB::table('experiences')->where('experience_id', $id)->where('user_id', $userId)->update([
                     'title' => $validated['title'],
                     'experience_type' => $validated['experience_type'],
                     'institution' => $validated['institution'],

@@ -7,12 +7,9 @@
 @section('content')
 <a class="sp-link-back" href="{{ route('profile') }}"><i class="bi bi-arrow-left me-1"></i>Profil &amp; Riwayat</a><div class="alert alert-info">Pemetaan pengalaman hanya catatan eksplorasi. Hasil ujian tersedia pada <a href="{{ route('assessment') }}" class="alert-link">Asesmen &amp; Hasil</a>.</div>
   <div class="mb-4"><h1 class="h2 fw-bold mb-1">Riwayat Pemetaan Pengalaman</h1><p class="text-secondary mb-0">Halaman ini menampilkan hubungan antara pengalaman lama dan daftar keterampilan. Untuk skala proyek ini, pemetaan bersifat informasional.</p></div>
-  @if($active)
-    @php($lastMapAss = DB::table('assessment_attempts')->where('user_id', auth()->id())->where('profession_id', $active->profession_id)->where('status', 'submitted')->orderByDesc('submitted_at')->orderByDesc('attempt_id')->limit(1)->first())
-  @endif
 
   @if($active)
-    <section class="card sp-panel mb-4"><div class="card-body p-4"><span class="sp-eyebrow">BUKTI PENILAIAN</span><h2 class="h5 mt-2">Hasil Tes Kompetensi Dasar</h2>@if($lastMapAss)<p class="mb-2">Skor terakhir {{ \App\Services\AssessmentHelper::packageLabel($lastMapAss->package) }}: <strong>{{ number_format((float)$lastMapAss->score, 2, ',', '.') }} / 100</strong></p><a class="btn btn-sm btn-outline-primary" href="{{ url('/assessment-result?id='.$lastMapAss->attempt_id) }}">Lihat hasil</a>@else<p class="text-secondary mb-2">Belum ada hasil ujian pada profesi ini.</p>@endif</div></section>
+    <section class="card sp-panel mb-4"><div class="card-body p-4"><span class="sp-eyebrow">BUKTI PENILAIAN</span><h2 class="h5 mt-2">Hasil Tes Kompetensi Dasar</h2>@if(!empty($lastMapAss))<p class="mb-2">Skor terakhir {{ \App\Services\AssessmentHelper::packageLabel($lastMapAss->package) }}: <strong>{{ number_format((float)$lastMapAss->score, 2, ',', '.') }} / 100</strong></p><a class="btn btn-sm btn-outline-primary" href="{{ url('/assessment-result?id='.$lastMapAss->attempt_id) }}">Lihat hasil</a>@else<p class="text-secondary mb-2">Belum ada hasil ujian pada profesi ini.</p>@endif</div></section>
   @endif
 
   @if(!$active)

@@ -6,7 +6,7 @@
 @section('content')
 @if ($formMode)
 <a href="{{ route('admin.resources') }}" class="sp-link-back"><i class="bi bi-arrow-left me-2"></i>Kembali ke daftar</a>
-<section class="card sp-panel admin-form-card"><div class="card-body p-4 p-lg-5"><h1 class="h3 fw-bold mt-2">{{ $row ? 'Edit Sumber' : 'Tambah Sumber' }}</h1><p class="small text-secondary">Pilih keterampilan yang benar-benar berkaitan dengan sumber ini. Tautan ini tersimpan dalam data eksplorasi historis.</p>
+<section class="card sp-panel admin-form-card"><div class="card-body p-4 p-lg-5"><h1 class="h3 fw-bold mt-2">{{ $row ? 'Edit Sumber Karier' : 'Tambah Sumber Karier' }}</h1><p class="small text-secondary">Pilih keterampilan yang berkaitan dengan sumber referensi ini agar tampil relevan pada halaman Referensi Pembelajaran mahasiswa.</p>
 <form method="post" class="sp-form-stack mt-4">@csrf<input type="hidden" name="action" value="{{ $row ? 'update' : 'create' }}"><input type="hidden" name="id" value="{{ (int) ($row->resource_id ?? 0) }}">
 <div class="row g-3">
   <div class="col-md-6"><label class="form-label" for="resourceProfession">Profesi *</label><select id="resourceProfession" data-profession-skill-selector name="profession_id" required class="form-select"><option value="">Pilih profesi</option>@foreach ($professions as $p)<option value="{{ (int)$p->profession_id }}" {{ (int) old('profession_id', $row->profession_id ?? 0) === (int)$p->profession_id ? 'selected' : '' }}>{{ $p->title }}</option>@endforeach</select></div>
@@ -23,7 +23,7 @@
 </div></fieldset>
 <div class="d-flex gap-2"><button class="btn btn-primary">Simpan Sumber</button><a href="{{ route('admin.resources') }}" class="btn btn-outline-secondary">Batal</a></div></form></div></section>
 @else
-<div class="sp-page-intro"><div><h1>Referensi Lama</h1><p>Referensi ini mendukung catatan eksplorasi lama, bukan kurikulum acuan yang digunakan pada asesmen saat ini.</p></div><a class="btn btn-primary" href="{{ route('admin.resources', ['form' => 1]) }}"><i class="bi bi-plus-lg me-2"></i>Tambah Sumber</a></div>
+<div class="sp-page-intro"><div><h1>Sumber Karier &amp; Referensi</h1><p>Kelola rujukan belajar tambahan yang dikurasi pengelola untuk mendukung setiap profesi dan keterampilan.</p></div><a class="btn btn-primary" href="{{ route('admin.resources', ['form' => 1]) }}"><i class="bi bi-plus-lg me-2"></i>Tambah Sumber</a></div>
 <section class="card sp-panel"><div class="card-body p-4"><div class="table-responsive"><table class="table align-middle">
 <thead><tr><th>Judul</th><th>Profesi</th><th>Jenis</th><th>Tautan skill</th><th class="text-end">Aksi</th></tr></thead>
 <tbody>

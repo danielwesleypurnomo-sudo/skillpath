@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8FAFC" id="themeColorMeta">
   <title>@yield('page_title', 'SkillPath Admin')</title>
@@ -15,6 +16,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <script src="/assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/feedback.css">
 </head>
 <body>
 @if (session('flash_type'))
@@ -64,7 +66,7 @@
 <div class="admin-main">
 <header class="admin-header d-flex justify-content-between align-items-center px-3 px-lg-4 sticky-top">
   <div class="d-flex align-items-center gap-2"><button class="mobile-menu-button d-lg-none" type="button" id="mobileMenuToggle" aria-label="Buka menu admin"><i class="bi bi-list"></i></button></div>
-  <div class="d-flex align-items-center gap-2"><button class="theme-toggle" type="button" data-theme-toggle><i class="bi bi-moon-stars-fill theme-icon-dark"></i><i class="bi bi-sun-fill theme-icon-light"></i></button><div class="dropdown"><button class="account-chip account-profile-button dropdown-toggle-no-caret" data-bs-toggle="dropdown"><span class="avatar">{{ strtoupper(substr(($adminUser->name ?? 'A'), 0, 1)) }}</span><span>{{ $adminUser->name ?? 'Admin' }}</span><i class="bi bi-chevron-down account-chevron"></i></button><ul class="dropdown-menu dropdown-menu-end profile-dropdown shadow-sm"><li><a class="dropdown-item" href="{{ route('profile') }}"><i class="bi bi-person me-2"></i>Profil Saya</a></li><li><a class="dropdown-item" href="{{ url('/') }}"><i class="bi bi-globe me-2"></i>Lihat Website</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li></ul></div></div>
+  <div class="d-flex align-items-center gap-2"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema"><i class="bi bi-moon-stars-fill theme-icon-dark"></i><i class="bi bi-sun-fill theme-icon-light"></i></button><div class="dropdown"><button class="account-chip account-profile-button dropdown-toggle-no-caret" data-bs-toggle="dropdown"><span class="avatar">{{ strtoupper(substr(($adminUser->name ?? 'A'), 0, 1)) }}</span><span>{{ $adminUser->name ?? 'Admin' }}</span><i class="bi bi-chevron-down account-chevron"></i></button><ul class="dropdown-menu dropdown-menu-end profile-dropdown shadow-sm"><li><a class="dropdown-item" href="{{ route('profile') }}"><i class="bi bi-person me-2"></i>Profil Saya</a></li><li><a class="dropdown-item" href="{{ url('/') }}"><i class="bi bi-globe me-2"></i>Lihat Website</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li></ul></div></div>
 </header>
 <main class="container-fluid p-3 p-lg-4">
   @yield('content')
@@ -74,6 +76,7 @@
 <footer class="sp-site-footer sp-site-footer-admin" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath</div></footer>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/feedback.js"></script>
 <script src="/assets/js/app.js"></script>
 </body>
 </html>

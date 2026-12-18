@@ -21,22 +21,24 @@ class ProfessionsController extends Controller
             if (! $exists) {
                 return redirect()->route('professions')->with('flash_danger', 'Profesi tidak ditemukan.');
             }
-            DB::beginTransaction();
-            try {
+            DB::transaction(function () use ($userId, $professionId) {
                 DB::table('user_selected_professions')->where('user_id', $userId)->update(['is_active' => 0]);
                 DB::table('user_selected_professions')->insert(['user_id' => $userId, 'profession_id' => $professionId, 'is_active' => 1]);
-                DB::commit();
-                $this->logEvent($userId, 'profession_selected', 'profession', $professionId);
-                try {
-                    $this->createNotification($userId, 'activity_success', 'Profesi aktif diperbarui', 'Pilihan profesi aktifmu berhasil diperbarui.', 'profession', $professionId);
-                } catch (\Throwable $e) { /* notifikasi gagal tidak menggagalkan pilihan */ }
+            });
 
-                // Badge otomatis (native: professions.php → gamification, TIGA_ARAH via sync)
+            // Aksi pendukung dijalankan setelah transaksi selesai agar tidak memicu rollBack() tanpa transaksi aktif
+            $this->logEvent($userId, 'profession_selected', 'profession', $professionId);
+            try {
+                $this->createNotification($userId, 'activity_success', 'Profesi aktif diperbarui', 'Pilihan profesi aktifmu berhasil diperbarui.', 'profession', $professionId);
+            } catch (\Throwable $e) {
+                report($e);
+            }
+            try {
                 \App\Services\GamificationService::sync($userId);
             } catch (\Throwable $e) {
-                DB::rollBack();
-                throw $e;
+                report($e);
             }
+
             return redirect('/assessment?profession_id='.$professionId)->with('flash_success', 'Profesi aktif sudah diperbarui.');
         }
 

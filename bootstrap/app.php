@@ -13,23 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            // V3.1 M13 — XML sitemap untuk search engines (Week 13)
+            // XML sitemap hanya mencantumkan URL publik (HTTP 200 tanpa redirect login) agar SEO bersih di Search Console
             Illuminate\Support\Facades\Route::get('/sitemap.xml', function () {
-                $pages = [];
-                foreach ([['/', '1.0', 'weekly'], ['/professions', '0.9', 'weekly'], ['/learning', '0.8', 'weekly'], ['/methodology', '0.6', 'monthly'], ['/help', '0.5', 'monthly']] as $pg) {
-                    $pages[] = ['loc' => url($pg[0]), 'priority' => $pg[1], 'freq' => $pg[2]];
-                }
-                $professions = Illuminate\Support\Facades\DB::table('professions as p')
-                    ->join('assessment_professions as ap', function ($j) {
-                        $j->on('ap.profession_id', '=', 'p.profession_id')->where('ap.is_active', 1);
-                    })
-                    ->select('p.profession_id')->get();
-                foreach ($professions as $pr) {
-                    $pages[] = ['loc' => url('/professions?id='.$pr->profession_id), 'priority' => '0.8', 'freq' => 'monthly'];
-                }
-                foreach (Illuminate\Support\Facades\DB::table('assessment_lessons')->get(['lesson_code']) as $l) {
-                    $pages[] = ['loc' => url('/lesson/'.rawurlencode($l->lesson_code)), 'priority' => '0.7', 'freq' => 'monthly'];
-                }
+                $pages = [
+                    ['loc' => url('/'), 'priority' => '1.0', 'freq' => 'weekly'],
+                ];
                 $xml = '<?xml version="1.0" encoding="UTF-8"?>'.PHP_EOL
                     .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.PHP_EOL;
                 foreach ($pages as $pg) {
@@ -55,16 +43,21 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->alias([
             'is_admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // V3.0.0 M5 — render halaman error native SkillPath (porting error_pages.php V2.6.6)
-        foreach ([400, 403, 404, 405, 419, 500, 503] as $code) {
-            $exceptions->renderable(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, $request) use ($code) {
-                if ($e->getStatusCode() !== $code) return null;
-                sp_render_error_page($code);
-            });
-        }
+        // Render halaman error SkillPath khusus untuk request HTML (JSON/AJAX tetap menerima respons JSON)
+        $exceptions->renderable(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson() || $request->is('lesson/*/tutor')) {
+                return null;
+            }
+            $code = $e->getStatusCode();
+            if (! in_array($code, [400, 403, 404, 405, 419, 500, 503], true)) {
+                return null;
+            }
+            return sp_error_response($code);
+        });
     })->create();

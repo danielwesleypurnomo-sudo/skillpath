@@ -4,8 +4,8 @@
   const ROOT = document.documentElement;
   const SELECTOR = '#sp-intro';
   const KEY = 'skillpath_intro_velocity_85s_seen_v1';
-  const TOTAL_MS = 4700;
-  const EXIT_MS = 850;
+  const TOTAL_MS = 1800;
+  const EXIT_MS = 350;
   const INTRO_MS = TOTAL_MS - EXIT_MS;
   let frame = 0, started = 0, done = false, exiting = false, rafPrev = 0;
   let mascotY = 0, mascotVelocity = 0, orbitAngle = 0, lastExitTimer = 0;

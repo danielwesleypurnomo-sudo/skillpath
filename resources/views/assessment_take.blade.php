@@ -8,22 +8,22 @@
 <div class="alert alert-warning" role="note">Ini adalah asesmen pembelajaran internal ({{ $reviewLabel }}), bukan ujian sertifikasi pihak ketiga. <a href="{{ route('methodology') }}">Baca metode penilaian</a>.</div>
 <div class="alert alert-info" role="note">Jawaban tersimpan sementara pada sesi browser ini saat kamu memilih opsi. Jika membuka perangkat atau sesi browser lain, jawaban perlu diisi kembali. Hasil baru tersimpan di database setelah kamu menekan Kirim Jawaban.</div>
 
-<form method="post" action="{{ url('/assessment-submit') }}" id="assessmentForm" data-assessment-draft="{{ $attempt->attempt_id }}" data-sp-confirm="Kamu akan mengirim jawaban untuk dinilai. Setelah terkirim, jawaban tidak dapat diubah." data-sp-confirm-title="Kirim Jawaban Sekarang?" data-sp-confirm-cancel="Periksa Lagi" data-sp-confirm-accept="Ya, Kirim Jawaban">
+<form method="post" action="{{ url('/assessment-submit') }}" id="assessmentForm" data-assessment-draft="{{ $attempt->attempt_id }}" data-sp-confirm="Kamu akan mengirim jawaban untuk dinilai. Setelah terkirim, jawaban tidak dapat diubah." data-sp-confirm-title="Kirim Jawaban Sekarang?" data-sp-confirm-cancel="Periksa Lagi" data-sp-confirm-accept="Ya, Kirim Jawaban" data-sp-loading-title="Menilai Jawaban Asesmen..." data-sp-loading="Mohon tunggu sebentar, sistem sedang menghitung skor dan menyiapkan rekomendasi belajarmu.">
 @csrf
 <input type="hidden" name="attempt_id" value="{{ (int)$attempt->attempt_id }}">
 
-@php($lastCode='')
-    @php($shown=0)
+@php($shown=0)
 @foreach($items as $q)
     @php($shown++)
-    @if($lastCode !== $q->competency_code)
-        @php($lastCode = $q->competency_code)
-        <h2 class="h5 mt-4 mb-3">Kompetensi {{ $lastCode }} · {{ $q->competency_title }}</h2>
-    @endif
-    <fieldset class="card sp-question-card mb-3"><div class="card-body p-4"><legend class="h6 mb-3"><span class="sp-code-pill me-2">{{ $shown }}/{{ $items->count() }}</span>{{ $q->stem_snapshot }}</legend>
+    <fieldset class="card sp-question-card mb-3"><div class="card-body p-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <span class="sp-code-pill">Soal {{ $shown }}/{{ $items->count() }}</span>
+        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border">{{ $q->competency_code }} · {{ $q->competency_title }}</span>
+      </div>
+      <legend class="h6 mb-3">{{ $q->stem_snapshot }}</legend>
     @foreach(['A','B','C','D'] as $opt)
         @php($field='option_'.strtolower($opt).'_snapshot')
-        <label class="sp-answer-choice d-flex align-items-start gap-2"><input class="form-check-input mt-1" type="radio" name="answers[{{ $q->question_code }}]" value="{{ $opt }}" required>{{ $opt }}. {{ $q->$field }}</label>
+        <label class="sp-answer-choice d-flex align-items-start gap-2"><input class="form-check-input mt-1" type="radio" name="answers[{{ $q->question_code }}]" value="{{ $opt }}" required><span><strong>{{ $opt }}.</strong> {{ $q->$field }}</span></label>
     @endforeach
     </div></fieldset>
 @endforeach

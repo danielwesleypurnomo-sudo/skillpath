@@ -76,7 +76,9 @@ class ResourcesAdminController extends Controller
                 DB::commit();
             } catch (Throwable $e) {
                 if (DB::transactionLevel() > 0) DB::rollBack();
-                throw $e;
+                report($e);
+                return redirect()->route('admin.resources', $back)
+                    ->with('flash_danger', 'Sumber karier gagal disimpan. Periksa kembali isian dan coba lagi.');
             }
             return redirect()->route('admin.resources', ['form' => 1, 'id' => $id])
                 ->with('flash_success', 'Sumber karier dan keterampilan terkait disimpan.');

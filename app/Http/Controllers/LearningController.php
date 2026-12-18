@@ -24,8 +24,19 @@ class LearningController extends Controller
             $pid = (int) $profession['profession_id'];
         }
         $competencies = $profession ? AssessmentHelper::competencies($pid) : [];
-        $progress = []; $last = [];
+        $progress = []; $last = []; $lessonsByComp = [];
         if ($profession) {
+            $compCodes = array_column($competencies, 'competency_code');
+            if ($compCodes !== []) {
+                $groupedLessons = DB::table('assessment_lessons')
+                    ->whereIn('competency_code', $compCodes)
+                    ->orderBy('sequence_no')
+                    ->get(['lesson_code', 'competency_code', 'title', 'sequence_no'])
+                    ->groupBy('competency_code');
+                foreach ($compCodes as $code) {
+                    $lessonsByComp[$code] = $groupedLessons->get($code, collect());
+                }
+            }
             $rows = DB::table('assessment_lessons as l')
                 ->join('assessment_competencies as c', 'c.competency_code', '=', 'l.competency_code')
                 ->leftJoin('assessment_lesson_progress as lp', function ($j) use ($uid) {
@@ -40,24 +51,32 @@ class LearningController extends Controller
                 $last[$package] = AssessmentHelper::attempt($uid, $pid, $package);
             }
         }
-        return view('learning', compact('professions', 'pid', 'profession', 'competencies', 'progress', 'last'))
+        return view('learning', compact('professions', 'pid', 'profession', 'competencies', 'lessonsByComp', 'progress', 'last'))
             ->with('pageTitle', 'Materi Belajar | SkillPath')->with('breadcrumb', 'Materi Belajar');
     }
 
     public function lesson(Request $request, string $id)
     {
         $uid = auth()->id();
-        $lesson = DB::table('assessment_lessons')->where('lesson_code', $id)->first();
+        $lesson = DB::table('assessment_lessons as l')
+            ->leftJoin('assessment_competencies as c', 'c.competency_code', '=', 'l.competency_code')
+            ->leftJoin('professions as p', 'p.profession_id', '=', 'c.profession_id')
+            ->where('l.lesson_code', $id)
+            ->first(['l.*', 'c.title as competency_title', 'c.profession_id', 'p.title as profession_title']);
         if (! $lesson) {
             return redirect()->route('learning')->with('flash_danger', 'Materi tidak ditemukan.');
         }
         $guide = null;
+        $sourceRecord = null;
         try {
             $guide = DB::table('assessment_lesson_guides')->where('lesson_code', $id)->first();
         } catch (\Throwable $e) { /* tabel panduan belum ada */ }
+        try {
+            $sourceRecord = DB::table('assessment_source_register')->where('competency_code', $lesson->competency_code)->first();
+        } catch (\Throwable $e) { /* tabel sumber belum ada */ }
         $isDone = (bool) DB::table('assessment_lesson_progress')->where('user_id', $uid)->where('lesson_code', $id)->value('completed_at');
 
-        return view('lesson', compact('lesson', 'guide', 'isDone'))
+        return view('lesson', compact('lesson', 'guide', 'sourceRecord', 'isDone'))
             ->with('pageTitle', $lesson->title . ' | SkillPath')->with('breadcrumb', $lesson->title);
     }
 
@@ -80,8 +99,8 @@ class LearningController extends Controller
     }
 
     /**
-     * V3.1 — Pathy AI tutor (JSON). Pertanyaan user + isi materi → InferHub.
-     * Fail-silent: error → 200 {ok:false, message} agar UI menampilkan pesan ramah.
+     * Pathy AI tutor (JSON). Pertanyaan user + isi materi → AiTutorService.
+     * Fail-silent: error mengembalikan pesan ramah agar UI tidak crash.
      */
     public function tutor(Request $request, string $id)
     {
@@ -95,7 +114,7 @@ class LearningController extends Controller
             return response()->json(['ok' => false, 'message' => 'Materi tidak ditemukan.'], 404);
         }
 
-        $service = app(\App\Services\InferHubService::class);
+        $service = app(\App\Services\AiTutorService::class);
         if (! $service->enabled()) {
             return response()->json(['ok' => false, 'message' => 'Pathy AI belum dikonfigurasi. Hubungi pengelola SkillPath.'], 503);
         }
@@ -114,15 +133,18 @@ class LearningController extends Controller
         $uid = auth()->id();
         $professions = AssessmentHelper::professions();
         $active = $this->activeProfession($uid);
+        $skillId = (int) $request->input('skill_id', 0);
+        $activeSkill = $skillId > 0 ? DB::table('skills')->where('skill_id', $skillId)->first(['skill_id', 'name']) : null;
+
         $pid = (int) $request->input('profession_id', $active->profession_id ?? 0);
         if (! AssessmentHelper::profession($pid) && $professions) {
             $pid = (int) $professions[0]['profession_id'];
         }
         $profession = AssessmentHelper::profession($pid);
         $comp = $profession ? AssessmentHelper::competencies($pid) : [];
-        $extra = $this->extraResources($pid);
+        $extra = $this->extraResources($pid, $activeSkill ? (int) $activeSkill->skill_id : 0);
 
-        return view('resources', compact('professions', 'pid', 'profession', 'comp', 'extra'))
+        return view('resources', compact('professions', 'pid', 'profession', 'comp', 'extra', 'activeSkill'))
             ->with('pageTitle', 'Referensi Pembelajaran | SkillPath')->with('breadcrumb', 'Referensi Pembelajaran');
     }
 
@@ -150,16 +172,27 @@ class LearningController extends Controller
      * dikelompokkan menurut jenis dan dilengkapi keterampilan terkait
      * lewat resource_skills.
      */
-    private function extraResources(int $pid): array
+    private function extraResources(int $pid, int $skillId = 0): array
     {
         if ($pid <= 0) {
             return [];
         }
 
-        $rows = DB::table('reference_resources as r')
+        $query = DB::table('reference_resources as r')
             ->leftJoin('resource_skills as rs', 'rs.resource_id', '=', 'r.resource_id')
             ->leftJoin('skills as s', 's.skill_id', '=', 'rs.skill_id')
-            ->where('r.profession_id', $pid)
+            ->where('r.profession_id', $pid);
+
+        if ($skillId > 0) {
+            $query->whereExists(function ($sub) use ($skillId) {
+                $sub->select(DB::raw(1))
+                    ->from('resource_skills as rs2')
+                    ->whereColumn('rs2.resource_id', 'r.resource_id')
+                    ->where('rs2.skill_id', $skillId);
+            });
+        }
+
+        $rows = $query
             ->orderBy('r.type')->orderBy('r.title')
             ->get(['r.resource_id', 'r.title', 'r.type', 'r.description', 'r.url', 'r.source', 's.name as skill_name']);
 

@@ -36,11 +36,12 @@ return [
     ],
 
 
-    // V3.1 — InferHub (AI) — API key di .env: INFERHUB_API_KEY=sk-airo-...
-    'inferhub' => [
-        'key' => env('INFERHUB_API_KEY'),
-        'base_url' => env('INFERHUB_BASE_URL', 'https://api.inferhub.dev'),
-        'model' => env('INFERHUB_MODEL', 'qwen3.8-flash'),
+    // Pathy AI — konfigurasi generik OpenAI-compatible (Google AI Studio / Gemini atau penyedia lain)
+    'ai' => [
+        'key' => env('AI_API_KEY') ?: env('GEMINI_API_KEY'),
+        'base_url' => env('AI_BASE_URL') ?: env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta/openai'),
+        'model' => env('AI_MODEL') ?: env('GEMINI_MODEL', 'gemini-2.5-flash-lite'),
+        'fallback_model' => env('AI_FALLBACK_MODEL', 'gemini-2.5-flash'),
     ],
 
 ];

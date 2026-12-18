@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8FAFC" id="themeColorMeta">
   <title>@yield('page_title', 'SkillPath')</title>
@@ -62,22 +63,32 @@
 
 {{-- ===== SIDEBAR (porting persis dari layout.php 'sidebar') ===== --}}
 @php
-    $current = request()->path();
     $sidebarUser = auth()->user();
+    $unreadNotifCount = 0;
+    if ($sidebarUser) {
+        try {
+            $unreadNotifCount = (int) \Illuminate\Support\Facades\DB::table('user_notifications')
+                ->where('user_id', $sidebarUser->user_id)
+                ->whereNull('read_at')
+                ->count();
+        } catch (\Throwable $e) {
+            $unreadNotifCount = 0;
+        }
+    }
 @endphp
 <aside class="sidebar d-flex flex-column" id="appSidebar">
   <div class="sidebar-logo-wrap sidebar-logo-align pt-3 pb-4">
     <a href="{{ route('dashboard') }}"><img src="/assets/images/skillpath-logo-horizontal-transparent.png" alt="SkillPath" class="sidebar-logo"></a>
   </div>
   <nav class="nav flex-column gap-1 px-2" aria-label="Menu utama SkillPath">
-    <a class="nav-link nav-item {{ $current === 'dashboard' ? 'active' : '' }}" href="{{ route('dashboard') }}"><span class="nav-icon"><i class="bi bi-house-door"></i></span><span>Beranda</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['professions','saved-professions','compare'],true) ? 'active' : '' }}" href="{{ route('professions') }}"><span class="nav-icon"><i class="bi bi-compass"></i></span><span>Jelajahi Profesi</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['assessment','assessment.take','assessment.result'],true)?'active':'' }}" href="{{ route('assessment') }}"><span class="nav-icon"><i class="bi bi-clipboard-check"></i></span><span>Asesmen &amp; Hasil</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['mapping'],true)?'active':'' }}" href="{{ route('mapping') }}"><span class="nav-icon"><i class="bi bi-diagram-3"></i></span><span>Hasil Pemetaan</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['assignments'],true)?'active':'' }}" href="{{ route('assignments') }}"><span class="nav-icon"><i class="bi bi-list-check"></i></span><span>Rencana Belajar</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['learning','lesson','resources'],true)?'active':'' }}" href="{{ route('learning') }}"><span class="nav-icon"><i class="bi bi-book"></i></span><span>Materi Belajar</span></a>
-    <a class="nav-link nav-item {{ in_array($current,['profile','experience.form'],true)?'active':'' }}" href="{{ route('profile') }}"><span class="nav-icon"><i class="bi bi-person"></i></span><span>Profil &amp; Riwayat</span></a>
-    <a class="nav-link nav-item {{ $current === 'help' ? 'active' : '' }}" href="{{ route('help') }}"><span class="nav-icon"><i class="bi bi-question-circle"></i></span><span>Pusat Bantuan</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span class="nav-icon"><i class="bi bi-house-door"></i></span><span>Beranda</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('professions', 'saved-professions', 'compare') ? 'active' : '' }}" href="{{ route('professions') }}"><span class="nav-icon"><i class="bi bi-compass"></i></span><span>Jelajahi Profesi</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('assessment', 'assessment.take', 'assessment.result') ? 'active' : '' }}" href="{{ route('assessment') }}"><span class="nav-icon"><i class="bi bi-clipboard-check"></i></span><span>Asesmen &amp; Hasil</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('mapping') ? 'active' : '' }}" href="{{ route('mapping') }}"><span class="nav-icon"><i class="bi bi-diagram-3"></i></span><span>Hasil Pemetaan</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('assignments') ? 'active' : '' }}" href="{{ route('assignments') }}"><span class="nav-icon"><i class="bi bi-list-check"></i></span><span>Rencana Belajar</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('learning', 'lesson', 'resources', 'methodology') ? 'active' : '' }}" href="{{ route('learning') }}"><span class="nav-icon"><i class="bi bi-book"></i></span><span>Materi Belajar</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('profile', 'experience.form') ? 'active' : '' }}" href="{{ route('profile') }}"><span class="nav-icon"><i class="bi bi-person"></i></span><span>Profil &amp; Riwayat</span></a>
+    <a class="nav-link nav-item {{ request()->routeIs('help') ? 'active' : '' }}" href="{{ route('help') }}"><span class="nav-icon"><i class="bi bi-question-circle"></i></span><span>Pusat Bantuan</span></a>
   </nav>
   <a class="nav-link nav-item logout-item mt-auto mx-2 mb-3" href="#" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span><span>Keluar</span></a>
   <form id="logout-form" method="POST" action="{{ route('logout') }}">@csrf</form>
@@ -90,7 +101,12 @@
     <button class="mobile-menu-button d-lg-none" type="button" id="mobileMenuToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
   </div>
   <div class="d-flex align-items-center gap-2">
-    <a href="{{ route('notifications') }}" class="theme-toggle d-inline-flex align-items-center justify-content-center" aria-label="Lihat notifikasi" title="Notifikasi"><i class="bi bi-bell"></i></a>
+    <a href="{{ route('notifications') }}" class="theme-toggle d-inline-flex align-items-center justify-content-center position-relative" aria-label="Lihat notifikasi{{ $unreadNotifCount > 0 ? ' (' . $unreadNotifCount . ' belum dibaca)' : '' }}" title="Notifikasi">
+      <i class="bi bi-bell"></i>
+      @if ($unreadNotifCount > 0)
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:10px;padding:3px 5px;">{{ $unreadNotifCount > 9 ? '9+' : $unreadNotifCount }}</span>
+      @endif
+    </a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema"><i class="bi bi-moon-stars-fill theme-icon-dark"></i><i class="bi bi-sun-fill theme-icon-light"></i></button>
     <div class="dropdown">
       <button class="account-chip account-profile-button dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -112,8 +128,7 @@
 </main>
 </div>
 
-{{-- ===== FOOTER (porting persis dari layout.php 'footer') ===== --}}
-</div>
+{{-- ===== FOOTER ===== --}}
 </section>
 <footer class="sp-site-footer" role="contentinfo"><div class="container-fluid px-3 px-lg-4">© 2026 SkillPath</div></footer>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

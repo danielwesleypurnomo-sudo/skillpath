@@ -4,7 +4,15 @@
 @section('page_title', 'SkillPath Admin')
 
 @section('content')
-<div class="mb-4"><h1 class="h2 fw-bold mb-1">{{ $isActivity ? 'Activity–Skill Mapping' : 'Profession–Skill Mapping' }}</h1><p class="text-secondary mb-0">Atur hubungan skill. Untuk mapping profesi, isi sumber dan alasan agar transparansi dapat ditampilkan kepada pengguna.</p></div>
+<div class="mb-3"><h1 class="h2 fw-bold mb-1">{{ $isActivity ? 'Activity–Skill Mapping' : 'Profession–Skill Mapping' }}</h1><p class="text-secondary mb-0">Atur hubungan keterampilan. Untuk pemetaan profesi, isi sumber dan alasan agar transparansi dapat ditampilkan kepada pengguna.</p></div>
+<ul class="nav nav-pills gap-2 mb-4" aria-label="Jenis relasi skill">
+  <li class="nav-item">
+    <a class="nav-link {{ ! $isActivity ? 'active' : 'bg-body-tertiary text-body border' }}" href="{{ route('admin.mappings', ['type' => 'profession']) }}">Profesi ↔ Keterampilan</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {{ $isActivity ? 'active' : 'bg-body-tertiary text-body border' }}" href="{{ route('admin.mappings', ['type' => 'activity']) }}">Aktivitas ↔ Keterampilan</a>
+  </li>
+</ul>
 <form method="get" class="mb-4"><input type="hidden" name="type" value="{{ $type }}"><label class="form-label">Pilih {{ $isActivity ? 'Activity' : 'Profesi' }}</label><select name="item_id" class="form-select" onchange="this.form.submit()"><option value="">Pilih data</option>@foreach ($items as $i)<option value="{{ (int)$i->id }}" {{ $itemId === (int)$i->id ? 'selected' : '' }}>{{ $i->label }}</option>@endforeach</select></form>
 @if ($itemId)
 <form method="post"><input type="hidden" name="type" value="{{ $type }}"><input type="hidden" name="item_id" value="{{ $itemId }}">@csrf

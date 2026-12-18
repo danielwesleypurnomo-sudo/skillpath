@@ -45,8 +45,11 @@ class AchievementsAdminController extends Controller
                     throw new \InvalidArgumentException('Badge tidak ditemukan.');
                 }
                 return redirect()->route('admin.achievements')->with('flash_success', 'Informasi badge berhasil diperbarui. Aturan pemberian tetap mengikuti kode badge.');
-            } catch (Throwable $e) {
+            } catch (\InvalidArgumentException $e) {
                 return redirect()->route('admin.achievements')->with('flash_danger', 'Perubahan gagal: ' . $e->getMessage());
+            } catch (Throwable $e) {
+                report($e);
+                return redirect()->route('admin.achievements')->with('flash_danger', 'Perubahan gagal disimpan. Silakan coba lagi.');
             }
         }
 

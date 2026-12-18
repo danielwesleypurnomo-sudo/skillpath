@@ -4,7 +4,7 @@ Platform web eksplorasi profesi digital, asesmen kompetensi dasar, *gap analysis
 
 - **Live Production:** https://skillpath-career.vercel.app
 - **Kualitas Audit (Google PageSpeed Insights):** Accessibility **100** · Best Practices **100** · SEO **100** · Performance **89–91**
-- **SEO & Indexing:** Terverifikasi di Google Search Console (`sitemap.xml` 40 URL, `robots.txt` dinamis, `<link rel="canonical">`, Open Graph, JSON-LD `WebApplication`), dan sudah terindeks di Google (`site:skillpath-career.vercel.app`).
+- **SEO & Indexing:** `sitemap.xml` halaman publik (`/`), `robots.txt` dinamis, `<link rel="canonical">`, Open Graph, dan JSON-LD `WebApplication`.
 
 ---
 
@@ -15,7 +15,7 @@ Platform web eksplorasi profesi digital, asesmen kompetensi dasar, *gap analysis
 | Backend Framework | Laravel 13.42 (PHP 8.3, Blade, MVC) |
 | Hosting Produksi | Vercel Serverless (`vercel-php@0.7.4`) |
 | Database Produksi | TiDB Cloud Serverless (MySQL-compatible, AWS Singapore, TLS SSL) |
-| AI Assistant (Pathy AI) | Google Gemini (`gemini-2.5-flash` + fallback `gemini-3.5-flash-lite`) via OpenAI-compatible API |
+| AI Assistant (Pathy AI) | Model AI Gemini (`gemini-2.5-flash-lite` + fallback `gemini-2.5-flash`) via OpenAI-compatible API (`AiTutorService`) |
 | Frontend | Bootstrap 5.3, Bootstrap Icons, Light & Dark Mode, Responsive Desktop & Mobile |
 | Kurikulum & Bank Soal | 5 Profesi Aktif, 15 Kompetensi, 30 Materi Belajar, 240 Soal (Paket A & B), acuan terbuka SkillsCommons (CC BY) |
 
@@ -51,7 +51,7 @@ Platform web eksplorasi profesi digital, asesmen kompetensi dasar, *gap analysis
    ```bash
    composer install
    ```
-3. Salin `.env.example` menjadi `.env`, sesuaikan koneksi MySQL & `INFERHUB_*` (atau Gemini OpenAI-compatible), lalu jalankan:
+3. Salin `.env.example` menjadi `.env`, sesuaikan koneksi MySQL & `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL`, lalu jalankan:
    ```bash
    php artisan key:generate
    php artisan migrate --force
@@ -63,5 +63,5 @@ Platform web eksplorasi profesi digital, asesmen kompetensi dasar, *gap analysis
 ## Pengujian Otomatis
 
 ```bash
-php artisan test --testsuite=Unit
+php artisan test
 ```

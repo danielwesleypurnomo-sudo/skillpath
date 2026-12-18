@@ -41,4 +41,38 @@ class AssessmentService
             default        => 'lanjutan',
         };
     }
+
+    /**
+     * Acak posisi opsi jawaban A–D per percobaan ujian dan petakan ulang huruf kunci jawabannya.
+     *
+     * @param array{A: string, B: string, C: string, D: string} $options
+     * @return array{option_a: string, option_b: string, option_c: string, option_d: string, correct_option: string}
+     */
+    public static function shuffleOptions(array $options, string $correctOption): array
+    {
+        $correctOption = strtoupper(trim($correctOption));
+        $sourceKeys = ['A', 'B', 'C', 'D'];
+        if (! in_array($correctOption, $sourceKeys, true)) {
+            throw new InvalidArgumentException('Kunci jawaban tidak valid.');
+        }
+
+        $shuffledKeys = $sourceKeys;
+        shuffle($shuffledKeys);
+
+        $slots = ['A', 'B', 'C', 'D'];
+        $mapped = [];
+        $newCorrect = 'A';
+
+        foreach ($slots as $idx => $slot) {
+            $origKey = $shuffledKeys[$idx];
+            $mapped['option_' . strtolower($slot)] = (string) ($options[$origKey] ?? '');
+            if ($origKey === $correctOption) {
+                $newCorrect = $slot;
+            }
+        }
+
+        $mapped['correct_option'] = $newCorrect;
+
+        return $mapped;
+    }
 }

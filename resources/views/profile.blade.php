@@ -57,11 +57,31 @@
     <div class="d-flex gap-2 flex-wrap"><a href="{{ route('profile') }}?edit=1" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-pencil-square me-2"></i>Edit Profil</a><a href="{{ route('assignments') }}" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-bullseye me-2"></i>Rencana Belajar</a><a href="{{ route('mapping') }}" class="btn btn-outline-primary rounded-pill px-4 align-self-start"><i class="bi bi-diagram-3 me-2"></i>Hasil Pemetaan</a></div>
   </div>
 
-  <section class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex flex-wrap justify-content-between gap-2 align-items-start"><div><span class="sp-eyebrow">RIWAYAT ASESMEN</span><h2 class="h5 mt-2">Riwayat Hasil Asesmen</h2><p class="small text-secondary mb-0">Riwayat nilai Asesmen Awal dan Tes Ulang.</p></div><a class="btn btn-outline-primary btn-sm" href="{{ route('assessment') }}">Buka Asesmen</a></div>
+  <section class="card sp-panel mb-4"><div class="card-body p-4"><div class="d-flex flex-wrap justify-content-between gap-2 align-items-start"><div><span class="sp-eyebrow">RIWAYAT ASESMEN</span><h2 class="h5 mt-2">Riwayat Hasil Asesmen</h2><p class="small text-secondary mb-0">Perbandingan skor Asesmen Awal dan Tes Ulang (skala 0–100).</p></div><a class="btn btn-outline-primary btn-sm" href="{{ route('assessment') }}">Buka Asesmen</a></div>
     @if(!$attempts->count())<p class="small text-secondary mt-3 mb-0">Belum ada hasil ujian.</p>@else
-    <div class="row g-2 mt-2">
+    <div class="row g-3 mt-2">
       @foreach($attempts as $ar)
-      <div class="col-md-4"><a class="sp-assignment-link" href="{{ url('/assessment-result?id='.$ar->attempt_id) }}"><div><strong>{{ $ar->profession_title }}</strong><div class="text-secondary small">{{ \App\Services\AssessmentHelper::packageLabel($ar->package) }}</div></div><strong class="sp-result-score">{{ number_format((float)$ar->score, 2, ',', '.') }}</strong></a></div>
+      <div class="col-md-6">
+        <a class="sp-assignment-link h-100 align-items-center" href="{{ url('/assessment-result?id='.$ar->attempt_id) }}">
+          <div class="me-2" style="min-width:0">
+            <strong>{{ $ar->profession_title }}</strong>
+            <div class="text-secondary small">{{ \App\Services\AssessmentHelper::packageLabel($ar->package) }} · {{ \Carbon\Carbon::parse($ar->submitted_at)->translatedFormat('d M Y') }}</div>
+            @if ($ar->delta_from_a !== null)
+              <div class="mt-1">
+                <span class="badge {{ $ar->delta_from_a >= 0 ? 'text-bg-success' : 'text-bg-warning' }}">
+                  {{ $ar->delta_from_a >= 0 ? '+' : '' }}{{ number_format($ar->delta_from_a, 2, ',', '.') }} vs Asesmen Awal
+                </span>
+              </div>
+            @endif
+          </div>
+          <div class="text-end flex-shrink-0">
+            <div class="small text-secondary" style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;">Skor</div>
+            <div class="d-inline-flex align-items-baseline gap-1">
+              <strong class="sp-result-score" style="font-size:1.45rem;line-height:1.1">{{ number_format((float)$ar->score, 2, ',', '.') }}</strong><span class="small text-secondary">/100</span>
+            </div>
+          </div>
+        </a>
+      </div>
       @endforeach
     </div>@endif
   </div></section>
@@ -84,7 +104,26 @@
         <div><span>Program Studi</span><strong>{{ $user->study_program ?: '-' }}</strong></div>
         <div><span>Tentang Saya</span><strong>{{ $user->about_me ?: '-' }}</strong></div>
       </div>
+      <p class="small text-secondary mt-3 mb-0"><i class="bi bi-shield-lock me-1"></i>Pengelolaan akun &amp; penggantian kata sandi berada di layanan SSO terpusat.</p>
     </div></div></div>
+
+    <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4">
+      <h2 class="h5">Portofolio Pribadi</h2>
+      <p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat</p>
+      @if ($experiences->count())
+      <div class="mt-3 d-grid gap-2">
+      @foreach ($experiences as $exp)
+      <div class="border rounded-3 p-3"><div class="d-flex justify-content-between align-items-start gap-2"><div><strong>{{ $exp->title }}</strong><div class="small text-secondary">{{ $exp->experience_type }} · {{ $exp->institution }}</div></div><a class="small-btn text-decoration-none" href="{{ route('experience.form', ['id' => $exp->experience_id]) }}">Edit</a></div></div>
+      @endforeach
+      <div><a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Tambah pengalaman</a></div>
+      </div>
+      @else
+      <p class="small text-secondary mt-3 mb-2">Proyek kuliah, organisasi, atau magang bisa jadi cerita pertamamu di sini.</p>
+      <a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Catat pengalaman pertama</a>
+      @endif
+    </div></div></div>
+  </div>
+
   <section id="perjalananmu" class="card border-0 shadow-sm app-card mb-4"><div class="card-body p-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h2 class="h5 fw-bold mb-1">Perjalananmu</h2><p class="small text-secondary mb-0">Badge mencatat aktivitas di SkillPath.</p></div></div>
     <div class="sp-badge-grid">
@@ -97,21 +136,5 @@
     @endforeach
     </div>
   </div></section>
-    <div class="col-lg-5"><div class="card border-0 shadow-sm h-100 app-card"><div class="card-body p-4">
-<h2 class="h5">Portofolio Pribadi</h2>
-<p class="display-6 fw-bold mb-1">{{ $experiences->count() }}</p><p class="small text-secondary">pengalaman tercatat</p>
-@if ($experiences->count())
-<div class="mt-3 d-grid gap-2">
-@foreach ($experiences as $exp)
-<div class="border rounded-3 p-3"><div class="d-flex justify-content-between align-items-start gap-2"><div><strong>{{ $exp->title }}</strong><div class="small text-secondary">{{ $exp->experience_type }} · {{ $exp->institution }}</div></div><a class="small-btn text-decoration-none" href="{{ route('experience.form', ['id' => $exp->experience_id]) }}">Edit</a></div></div>
-@endforeach
-<div><a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Tambah pengalaman</a></div>
-</div>
-@else
-<p class="small text-secondary mt-3 mb-2">Proyek kuliah, organisasi, atau magang bisa jadi cerita pertamamu di sini.</p>
-<a class="btn btn-sm btn-outline-primary" href="{{ route('experience.form') }}"><i class="bi bi-plus-lg me-1"></i>Catat pengalaman pertama</a>
-@endif
-</div></div></div>
-  </div>
 @endif
 @endsection

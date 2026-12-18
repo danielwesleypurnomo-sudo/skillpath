@@ -4,6 +4,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Services\AssessmentHelper;
@@ -67,10 +68,11 @@ class AssessmentController extends Controller
             return redirect(($existing['status'] === 'submitted' ? '/assessment-result?id=' : '/assessment-take?id=').(int)$existing['attempt_id']);
         }
 
-        $reviewFilter = AssessmentHelper::pilotMode() ? '' : " AND q.review_status='approved'";
         $questions = DB::table('assessment_questions as q')
             ->join('assessment_competencies as c', 'c.competency_code', '=', 'q.competency_code')
-            ->where('c.profession_id', $pid)->where('q.package', $package)
+            ->where('c.profession_id', $pid)
+            ->where('q.package', $package)
+            ->when(! AssessmentHelper::pilotMode(), fn ($q) => $q->where('q.review_status', 'approved'))
             ->orderBy('c.sort_order')->orderBy('q.question_code')
             ->get(['q.*']);
 
@@ -104,12 +106,23 @@ class AssessmentController extends Controller
         $rows = [];
         $idx = 1;
         foreach ($questions as $q) {
+            // Acak posisi opsi A–D per attempt sekaligus memetakan ulang kunci jawaban snapshot
+            $shuffledOpts = AssessmentService::shuffleOptions([
+                'A' => (string) $q->option_a,
+                'B' => (string) $q->option_b,
+                'C' => (string) $q->option_c,
+                'D' => (string) $q->option_d,
+            ], (string) $q->correct_option);
+
             $rows[] = [
                 'attempt_id' => $attemptId, 'question_code' => $q->question_code,
                 'competency_code' => $q->competency_code, 'display_order' => $idx++,
-                'stem_snapshot' => $q->stem, 'option_a_snapshot' => $q->option_a,
-                'option_b_snapshot' => $q->option_b, 'option_c_snapshot' => $q->option_c,
-                'option_d_snapshot' => $q->option_d, 'correct_option_snapshot' => $q->correct_option,
+                'stem_snapshot' => $q->stem,
+                'option_a_snapshot' => $shuffledOpts['option_a'],
+                'option_b_snapshot' => $shuffledOpts['option_b'],
+                'option_c_snapshot' => $shuffledOpts['option_c'],
+                'option_d_snapshot' => $shuffledOpts['option_d'],
+                'correct_option_snapshot' => $shuffledOpts['correct_option'],
                 'explanation_snapshot' => $q->explanation,
                 'points_max' => $q->points,
             ];
@@ -167,7 +180,10 @@ class AssessmentController extends Controller
         }
 
         $stats = [];
-        $totalEarned = 0; $totalMax = 0;
+        $totalEarned = 0;
+        $totalMax = 0;
+        $updates = [];
+
         foreach ($items as $item) {
             $code = $item->question_code;
             $chosen = $answers[$code] ?? null;
@@ -176,12 +192,16 @@ class AssessmentController extends Controller
             }
             $isCorrect = (int) ($chosen === $item->correct_option_snapshot);
             $awarded = $isCorrect ? (int) $item->points_max : 0;
-            DB::table('assessment_attempt_items')->where('attempt_id', $id)->where('question_code', $code)
-                ->update(['chosen_option' => $chosen, 'is_correct' => $isCorrect, 'points_awarded' => $awarded]);
+            $updates[$code] = [
+                'chosen_option' => $chosen,
+                'is_correct' => $isCorrect,
+                'points_awarded' => $awarded,
+            ];
             $stats[$item->competency_code] ??= ['earned' => 0, 'max' => 0];
             $stats[$item->competency_code]['earned'] += $awarded;
             $stats[$item->competency_code]['max'] += (int) $item->points_max;
-            $totalEarned += $awarded; $totalMax += (int) $item->points_max;
+            $totalEarned += $awarded;
+            $totalMax += (int) $item->points_max;
         }
         if (count($stats) !== 3) {
             return redirect('/assessment-take?id='.$id)->with('flash_danger', 'Struktur kompetensi tidak lengkap.');
@@ -191,29 +211,83 @@ class AssessmentController extends Controller
             fn ($s) => ['earned' => $s['earned'], 'max' => $s['max']], $stats
         ));
 
-        DB::table('assessment_attempts')->where('attempt_id', $id)->update([
-            'status' => 'submitted', 'submitted_at' => now(),
-            'earned_points' => $totalEarned, 'available_points' => $totalMax, 'score' => $finalScore,
-        ]);
+        // Urutkan prioritas berdasarkan persentase kompetensi terendah (bukan poin mentah)
+        uasort($stats, function (array $a, array $b): int {
+            $pctA = $a['max'] > 0 ? ($a['earned'] / $a['max']) : 0.0;
+            $pctB = $b['max'] > 0 ? ($b['earned'] / $b['max']) : 0.0;
+            return $pctA <=> $pctB;
+        });
 
-        // Assignment per kompetensi, prioritas skor terendah dulu (identik V2.6.6)
-        asort($stats);
-        $rank = 1;
-        foreach ($stats as $code => $s) {
-            $percent = $s['max'] > 0 ? 100 * $s['earned'] / $s['max'] : 0;
-            $type = AssessmentService::recommendationType($percent);
-            $lessons = DB::table('assessment_lessons')->where('competency_code', $code)->orderBy('sequence_no')->get();
-            foreach ($lessons as $lesson) {
-                if ($type !== 'dasar' && (int) $lesson->sequence_no === 1) continue;
-                DB::table('assessment_assignments')->insertOrIgnore([
-                    'user_id' => $uid, 'attempt_id' => $id, 'competency_code' => $code,
-                    'lesson_code' => $lesson->lesson_code, 'recommendation_type' => $type,
-                    'priority_rank' => $rank, 'source_score' => round($percent, 2),
-                    'assigned_at' => now(), 'status' => 'assigned',
-                ]);
+        $lessonsByComp = DB::table('assessment_lessons')
+            ->whereIn('competency_code', array_keys($stats))
+            ->orderBy('sequence_no')
+            ->get(['lesson_code', 'competency_code', 'sequence_no'])
+            ->groupBy('competency_code');
+
+        DB::transaction(function () use ($id, $uid, $updates, $totalEarned, $totalMax, $finalScore, $stats, $lessonsByComp) {
+            // Bulk UPDATE seluruh 24 butir dalam 1 kueri SQL (menghemat 23 round-trip DB)
+            $chosenSql = 'CASE question_code ';
+            $correctSql = 'CASE question_code ';
+            $awardedSql = 'CASE question_code ';
+            $bindingsChosen = [];
+            $bindingsCorrect = [];
+            $bindingsAwarded = [];
+            $codes = array_keys($updates);
+
+            foreach ($updates as $code => $u) {
+                $chosenSql .= 'WHEN ? THEN ? ';
+                $bindingsChosen[] = $code;
+                $bindingsChosen[] = $u['chosen_option'];
+
+                $correctSql .= 'WHEN ? THEN ? ';
+                $bindingsCorrect[] = $code;
+                $bindingsCorrect[] = $u['is_correct'];
+
+                $awardedSql .= 'WHEN ? THEN ? ';
+                $bindingsAwarded[] = $code;
+                $bindingsAwarded[] = $u['points_awarded'];
             }
-            $rank++;
-        }
+            $chosenSql .= 'END';
+            $correctSql .= 'END';
+            $awardedSql .= 'END';
+
+            $placeholders = implode(',', array_fill(0, count($codes), '?'));
+            DB::update(
+                "UPDATE assessment_attempt_items
+                 SET chosen_option = {$chosenSql},
+                     is_correct = {$correctSql},
+                     points_awarded = {$awardedSql}
+                 WHERE attempt_id = ? AND question_code IN ({$placeholders})",
+                array_merge($bindingsChosen, $bindingsCorrect, $bindingsAwarded, [$id], $codes)
+            );
+
+            DB::table('assessment_attempts')->where('attempt_id', $id)->update([
+                'status' => 'submitted', 'submitted_at' => now(),
+                'earned_points' => $totalEarned, 'available_points' => $totalMax, 'score' => $finalScore,
+            ]);
+
+            $now = now();
+            $assignmentRows = [];
+            $rank = 1;
+            foreach ($stats as $code => $s) {
+                $percent = $s['max'] > 0 ? 100 * $s['earned'] / $s['max'] : 0;
+                $type = AssessmentService::recommendationType($percent);
+                foreach ($lessonsByComp->get($code, collect()) as $lesson) {
+                    if ($type !== 'dasar' && (int) $lesson->sequence_no === 1) continue;
+                    $assignmentRows[] = [
+                        'user_id' => $uid, 'attempt_id' => $id, 'competency_code' => $code,
+                        'lesson_code' => $lesson->lesson_code, 'recommendation_type' => $type,
+                        'priority_rank' => $rank, 'source_score' => round($percent, 2),
+                        'assigned_at' => $now, 'status' => 'assigned',
+                    ];
+                }
+                $rank++;
+            }
+
+            if ($assignmentRows !== []) {
+                DB::table('assessment_assignments')->insertOrIgnore($assignmentRows);
+            }
+        });
 
         return redirect('/assessment-result?id='.$id);
     }
@@ -231,26 +305,71 @@ class AssessmentController extends Controller
         }
         $scores = AssessmentHelper::scores($id);
 
-        // V3.1 — AI rekomendasi via InferHub (fallback aman: null → teks statis)
+        // Rekomendasi belajar AI — di-cache per attempt agar refresh halaman tidak memanggil API berulang
         $aiAdvice = null;
+        $cacheKey = 'skillpath_ai_advice_attempt_' . $id;
         try {
-            $aiAdvice = app(\App\Services\InferHubService::class)->studyAdvice(
-                $attempt->profession_title,
-                collect($scores)->mapWithKeys(fn ($s) => [$s['competency_code'] => [
-                    'title' => $s['title'], 'percent' => (float) $s['percent'],
-                ]])->all()
-            );
-        } catch (\Throwable $e) { report($e); }
+            $aiAdvice = Cache::get($cacheKey);
+            if ($aiAdvice === null) {
+                $generated = app(\App\Services\AiTutorService::class)->studyAdvice(
+                    $attempt->profession_title,
+                    collect($scores)->mapWithKeys(fn ($s) => [$s['competency_code'] => [
+                        'title' => $s['title'], 'percent' => (float) $s['percent'],
+                    ]])->all()
+                );
+                if (is_string($generated) && $generated !== '') {
+                    $aiAdvice = $generated;
+                    Cache::put($cacheKey, $aiAdvice, now()->addDays(7));
+                }
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
         $assignments = DB::table('assessment_assignments')
             ->where('attempt_id', $id)->orderBy('priority_rank')
             ->get(['competency_code', 'lesson_code', 'recommendation_type', 'priority_rank', 'source_score', 'status']);
 
-        $lessonTitles = [];
-        foreach ($assignments as $a) {
-            $lessonTitles[$a->lesson_code] = DB::table('assessment_lessons')->where('lesson_code', $a->lesson_code)->value('title');
+        $lessonCodes = $assignments->pluck('lesson_code')->unique()->values()->all();
+        $lessonTitles = $lessonCodes !== []
+            ? DB::table('assessment_lessons')->whereIn('lesson_code', $lessonCodes)->pluck('title', 'lesson_code')->all()
+            : [];
+
+        $attemptItems = DB::table('assessment_attempt_items')
+            ->where('attempt_id', $id)
+            ->orderBy('display_order')
+            ->get();
+
+        // Jika hasil ini adalah Tes Ulang (Paket B), siapkan perbandingan langsung terhadap Asesmen Awal (Paket A)
+        $comparison = null;
+        if ($attempt->package === 'B') {
+            $attemptA = DB::table('assessment_attempts')
+                ->where('user_id', $uid)
+                ->where('profession_id', $attempt->profession_id)
+                ->where('package', 'A')
+                ->where('status', 'submitted')
+                ->first(['attempt_id', 'score', 'submitted_at']);
+            if ($attemptA) {
+                $scoresAByCode = collect(AssessmentHelper::scores((int) $attemptA->attempt_id))
+                    ->keyBy('competency_code');
+                $compDeltas = [];
+                foreach ($scores as $sc) {
+                    $code = $sc['competency_code'];
+                    $prevPct = isset($scoresAByCode[$code]) ? (float) $scoresAByCode[$code]['percent'] : null;
+                    $compDeltas[$code] = $prevPct !== null ? round((float) $sc['percent'] - $prevPct, 2) : null;
+                }
+                $comparison = [
+                    'attempt_a_id' => (int) $attemptA->attempt_id,
+                    'score_a' => (float) $attemptA->score,
+                    'score_b' => (float) $attempt->score,
+                    'delta' => round((float) $attempt->score - (float) $attemptA->score, 2),
+                    'submitted_a' => $attemptA->submitted_at,
+                    'competency_deltas' => $compDeltas,
+                ];
+            }
         }
 
-        return view('assessment_result', compact('attempt', 'scores', 'assignments', 'lessonTitles', 'aiAdvice'))
+        return view('assessment_result', compact('attempt', 'scores', 'assignments', 'lessonTitles', 'aiAdvice', 'attemptItems', 'comparison'))
             ->with('pageTitle', 'Hasil Asesmen | SkillPath')->with('breadcrumb', 'Hasil Asesmen');
     }
 

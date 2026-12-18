@@ -27,8 +27,7 @@
           @if ($isLoggedIn)
             <li class="nav-item"><a class="btn btn-primary rounded-pill px-4 landing-nav-cta" href="{{ $ctaHref }}"><i class="bi {{ $ctaIcon }} me-2"></i>{{ $ctaText }}</a></li>
           @else
-            <li class="nav-item"><a class="nav-link" href="{{ url('/login') }}">Masuk</a></li>
-            <li class="nav-item"><a class="btn btn-primary rounded-pill px-4 landing-nav-cta" href="{{ url('/register') }}">Mulai Gratis</a></li>
+            <li class="nav-item"><a class="btn btn-primary rounded-pill px-4 landing-nav-cta" href="{{ url('/login') }}"><i class="bi bi-shield-lock me-2"></i>Masuk SSO</a></li>
           @endif
         </ul>
       </div>
@@ -84,7 +83,7 @@
               <span class="sp-career-meta">{{ $job->category_name }}</span>
               <h3 class="fw-bold mt-2 mb-2">{{ $job->title }}</h3>
               <p class="mb-3">{{ $job->description }}</p>
-              <a href="{{ $isLoggedIn && ! $isAdmin ? '/professions?id='.$job->profession_id : '/register' }}" class="small fw-semibold text-decoration-none">{{ $isLoggedIn ? 'Lihat detail' : 'Mulai dengan profesi ini' }} <i class="bi bi-arrow-right"></i></a>
+              <a href="{{ $isLoggedIn && ! $isAdmin ? '/professions?id='.$job->profession_id : '/login' }}" class="small fw-semibold text-decoration-none">{{ $isLoggedIn ? 'Lihat detail' : 'Masuk untuk mulai' }} <i class="bi bi-arrow-right"></i></a>
             </article></div>
           @endforeach
         </div>
@@ -146,6 +145,6 @@
     </aside>
   </div>
 
-  <footer class="sp-site-footer" role="contentinfo">
+  <footer class="sp-site-footer" role="contentinfo"><div class="container-xxl px-3 px-lg-4">© 2026 SkillPath · Platform Eksplorasi Profesi &amp; Kompetensi Dasar</div></footer>
 </section>
 @endsection

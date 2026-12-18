@@ -12,7 +12,10 @@ class BookmarkController extends Controller
         $userId = auth()->id();
         $professionId = (int) $request->input('profession_id');
         $intent = $request->input('intent', '');
-        $returnTo = $request->input('return_to') === 'saved_professions.php' ? '/saved-professions' : '/professions';
+        $returnParam = (string) $request->input('return_to', '');
+        $returnTo = in_array($returnParam, ['saved-professions', 'saved_professions.php'], true)
+            ? '/saved-professions'
+            : '/professions';
 
         $exists = DB::table('assessment_professions')
             ->where('profession_id', $professionId)->where('is_active', 1)->first();

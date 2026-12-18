@@ -27,6 +27,19 @@ class AssessmentsAdminController extends Controller
             ->orderBy('c.profession_id')->orderBy('c.sort_order')->get();
 
         $q = trim((string) $request->input('q', ''));
+        $package = (string) $request->input('package', '');
+        if (! in_array($package, ['A', 'B'], true)) {
+            $package = '';
+        }
+        $status = (string) $request->input('status', '');
+        if (! in_array($status, ['draft', 'approved'], true)) {
+            $status = '';
+        }
+        $perPage = (int) $request->input('per_page', 20);
+        if (! in_array($perPage, [10, 20, 50], true)) {
+            $perPage = 20;
+        }
+
         $query = DB::table('assessment_questions as q2')
             ->join('assessment_competencies as c', 'c.competency_code', '=', 'q2.competency_code')
             ->selectRaw('q2.question_code, q2.package, q2.indicator, q2.points, q2.review_status, c.title AS competency_title, q2.stem');
@@ -35,13 +48,30 @@ class AssessmentsAdminController extends Controller
                 $w->where('q2.question_code', 'like', "%$q%")->orWhere('q2.stem', 'like', "%$q%");
             });
         }
-        $questions = $query->orderBy('q2.competency_code')->orderBy('q2.package')->orderBy('q2.question_code')->limit(30)->get();
+        if ($package !== '') {
+            $query->where('q2.package', $package);
+        }
+        if ($status !== '') {
+            $query->where('q2.review_status', $status);
+        }
+
+        $questions = $query
+            ->orderBy('q2.competency_code')->orderBy('q2.package')->orderBy('q2.question_code')
+            ->paginate($perPage)
+            ->withQueryString();
+
+        $lessonsByComp = DB::table('assessment_lessons')
+            ->orderBy('competency_code')->orderBy('sequence_no')
+            ->get(['lesson_code', 'competency_code', 'sequence_no', 'title'])
+            ->groupBy('competency_code');
 
         $reviewMode = env('SKILLPATH_ASSESSMENT_REVIEW_MODE', 'draft') === 'approved' ? 'approved (hanya butir approved)' : 'uji coba (draft dapat dikerjakan)';
 
         return view('admin.assessments', [
             'adminSection' => 'assessment', 'adminUser' => auth()->user(),
-            'counts' => $counts, 'stats' => $stats, 'questions' => $questions, 'q' => $q, 'reviewMode' => $reviewMode,
+            'counts' => $counts, 'stats' => $stats, 'questions' => $questions,
+            'lessonsByComp' => $lessonsByComp,
+            'q' => $q, 'package' => $package, 'status' => $status, 'perPage' => $perPage, 'reviewMode' => $reviewMode,
         ]);
     }
 }

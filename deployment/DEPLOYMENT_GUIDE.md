@@ -22,7 +22,7 @@
 4. Rename `.env.production.example` → `.env`:
    - isi `APP_URL=https://domainmu`
    - isi DB_* dari panel hosting
-   - paste `INFERHUB_API_KEY` (sama dengan lokal)
+   - paste `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, `AI_FALLBACK_MODEL`
 5. `APP_KEY`: generate via local PHP (buka tinker di lokal, jalankan
    `php artisan key:generate --show` dengan APP_ENV=local) → paste
 6. Set permission folder `storage/` → 775 (via FTP client klik kanan)

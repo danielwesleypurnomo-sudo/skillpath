@@ -194,7 +194,7 @@ CREATE TABLE `assessment_lesson_guides` (
   `common_mistake` text NOT NULL,
   `quick_check` text NOT NULL,
   `quick_answer` text NOT NULL,
-  `authoring_note` varchar(180) NOT NULL DEFAULT 'Naskah orisinal SkillPath; acuan topik IBM SkillsBuild',
+  `authoring_note` varchar(180) NOT NULL DEFAULT 'Naskah orisinal SkillPath; acuan topik SkillsCommons (CC BY)',
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`lesson_code`),
   CONSTRAINT `fk_assguide_lesson` FOREIGN KEY (`lesson_code`) REFERENCES `assessment_lessons` (`lesson_code`) ON UPDATE CASCADE
@@ -251,7 +251,7 @@ DROP TABLE IF EXISTS `assessment_professions`;
 CREATE TABLE `assessment_professions` (
   `profession_id` int(10) unsigned NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
-  `curriculum_provider` varchar(120) NOT NULL DEFAULT 'IBM SkillsBuild',
+  `curriculum_provider` varchar(120) NOT NULL DEFAULT 'SkillsCommons (CC BY)',
   `curriculum_url` varchar(400) NOT NULL,
   PRIMARY KEY (`profession_id`),
   CONSTRAINT `fk_assprof_prof` FOREIGN KEY (`profession_id`) REFERENCES `professions` (`profession_id`) ON UPDATE CASCADE
@@ -465,7 +465,7 @@ CREATE TABLE `professions` (
   `title` varchar(120) NOT NULL,
   `description` text NOT NULL,
   `onet_code` varchar(30) DEFAULT NULL,
-  `source` varchar(100) NOT NULL DEFAULT 'O*NET',
+  `source` varchar(100) NOT NULL DEFAULT 'SkillsCommons',
   `last_updated` date DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),

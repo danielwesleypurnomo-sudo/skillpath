@@ -4,7 +4,9 @@
   let confirmation = null;
   let region = null;
   let dialog = null;
+  let loadingOverlay = null;
   const approvedForms = new WeakSet();
+  const disabledButtons = new Set();
   let validating = false;
 
   function ready() {
@@ -34,6 +36,28 @@
       });
       dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close('cancel'); });
     }
+    if (!loadingOverlay) {
+      loadingOverlay = document.createElement('div');
+      loadingOverlay.className = 'sp-loading-overlay';
+      loadingOverlay.setAttribute('role', 'status');
+      loadingOverlay.setAttribute('aria-live', 'assertive');
+      loadingOverlay.hidden = true;
+      loadingOverlay.innerHTML = '<div class="sp-loading-card"><div class="sp-feedback-brand mb-3">SKILLPATH</div><div class="sp-loading-spinner" aria-hidden="true"></div><h2 class="sp-loading-title" data-sp-loading-title>Memproses permintaan...</h2><p class="sp-loading-message" data-sp-loading-message>Mohon tunggu sebentar, jangan tutup halaman ini.</p></div>';
+      document.body.appendChild(loadingOverlay);
+    }
+  }
+
+  function showLoading(title, message) {
+    ready();
+    loadingOverlay.querySelector('[data-sp-loading-title]').textContent = String(title || 'Memproses permintaan...');
+    loadingOverlay.querySelector('[data-sp-loading-message]').textContent = String(message || 'Mohon tunggu sebentar, sistem sedang menyimpan data.');
+    loadingOverlay.hidden = false;
+  }
+
+  function hideLoading() {
+    if (loadingOverlay) loadingOverlay.hidden = true;
+    disabledButtons.forEach((btn) => { if (btn && btn.isConnected) btn.disabled = false; });
+    disabledButtons.clear();
   }
 
   function confirmAction(message, options = {}) {
@@ -91,28 +115,51 @@
     return { dismiss };
   }
 
-  // Confirms any opt-in server form (assessment submission, delete actions, etc.).
+  // Confirms any opt-in server form (assessment submission, delete actions, etc.) and triggers loading overlay.
   document.addEventListener('submit', async function (event) {
     const form = event.target;
-    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-sp-confirm')) return;
-    if (approvedForms.has(form)) { approvedForms.delete(form); return; }
-    event.preventDefault();
-    if (form.dataset.spConfirmPending === '1') return;
-    form.dataset.spConfirmPending = '1';
-    const submitter = event.submitter || null;
-    const danger = form.dataset.spConfirmIntent === 'danger';
-    const ok = await confirmAction(form.getAttribute('data-sp-confirm'), {
-      title: form.dataset.spConfirmTitle || (danger ? 'Hapus data ini?' : 'Kirim Jawaban?'),
-      danger,
-      cancelLabel: form.dataset.spConfirmCancel || (danger ? 'Batal' : 'Periksa Lagi'),
-      acceptLabel: form.dataset.spConfirmAccept || (danger ? 'Ya, Hapus' : 'Ya, Kirim Jawaban')
-    });
-    delete form.dataset.spConfirmPending;
-    if (!ok) return;
-    approvedForms.add(form);
-    try { form.requestSubmit(submitter && submitter.form === form ? submitter : undefined); }
-    catch (_) { approvedForms.delete(form); notify('Tindakan belum dapat diproses. Coba lagi.', 'error'); }
+    if (!(form instanceof HTMLFormElement)) return;
+    if (form.hasAttribute('data-sp-confirm')) {
+      if (approvedForms.has(form)) {
+        approvedForms.delete(form);
+        if (form.hasAttribute('data-sp-loading')) {
+          showLoading(form.dataset.spLoadingTitle || 'Memproses...', form.getAttribute('data-sp-loading'));
+        }
+        return;
+      }
+      event.preventDefault();
+      if (form.dataset.spConfirmPending === '1') return;
+      form.dataset.spConfirmPending = '1';
+      const submitter = event.submitter || null;
+      const danger = form.dataset.spConfirmIntent === 'danger';
+      const ok = await confirmAction(form.getAttribute('data-sp-confirm'), {
+        title: form.dataset.spConfirmTitle || (danger ? 'Hapus data ini?' : 'Kirim Jawaban?'),
+        danger,
+        cancelLabel: form.dataset.spConfirmCancel || (danger ? 'Batal' : 'Periksa Lagi'),
+        acceptLabel: form.dataset.spConfirmAccept || (danger ? 'Ya, Hapus' : 'Ya, Kirim Jawaban')
+      });
+      delete form.dataset.spConfirmPending;
+      if (!ok) return;
+      if (form.hasAttribute('data-sp-loading')) {
+        showLoading(form.dataset.spLoadingTitle || 'Memproses...', form.getAttribute('data-sp-loading'));
+      }
+      approvedForms.add(form);
+      try { form.requestSubmit(submitter && submitter.form === form ? submitter : undefined); }
+      catch (_) { hideLoading(); approvedForms.delete(form); notify('Tindakan belum dapat diproses. Coba lagi.', 'error'); }
+      return;
+    }
+
+    if (form.hasAttribute('data-sp-loading')) {
+      const submitBtn = event.submitter || form.querySelector('button[type="submit"], button:not([type])');
+      if (submitBtn && !submitBtn.disabled) {
+        disabledButtons.add(submitBtn);
+        window.setTimeout(() => { submitBtn.disabled = true; }, 0);
+      }
+      showLoading(form.dataset.spLoadingTitle || 'Memproses...', form.getAttribute('data-sp-loading'));
+    }
   }, true);
+
+  window.addEventListener('pageshow', hideLoading);
 
   // Replace native browser constraint bubbles with SkillPath guidance.
   document.addEventListener('invalid', function (event) {
@@ -144,6 +191,7 @@
 
   window.SkillPathFeedback = Object.freeze({
     confirm: confirmAction, notify,
+    showLoading, hideLoading,
     success: (message) => notify(message, 'success'),
     error: (message) => notify(message, 'error'),
     warning: (message) => notify(message, 'warning'),

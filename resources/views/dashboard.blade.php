@@ -22,18 +22,24 @@
     </div>
   </div></section>
   <div class="row g-3 mb-4 sp-new-stat">
-    @foreach ([['clipboard-check','', $assessmentCount,'Asesmen selesai'],['book','sky',$lessonCount,'Materi ditandai selesai'],['list-check','green',$pendingAssignments,'Tugas belajar aktif']] as $stat)
-    <div class="col-md-4"><div class="card border-0 shadow-sm stat-card h-100"><div class="card-body"><span class="stat-icon {{ $stat[1] }}"><i class="bi bi-{{ $stat[0] }}"></i></span><strong>{{ $stat[2] }}</strong><span>{{ $stat[3] }}</span></div></div></div>
+    @foreach ([['clipboard-check','', $assessmentCount,'Asesmen selesai', route('profile')],['book','sky',$lessonCount,'Materi ditandai selesai', route('learning')],['list-check','green',$pendingAssignments,'Tugas belajar aktif', route('assignments')]] as $stat)
+    <div class="col-md-4"><a href="{{ $stat[4] }}" class="text-decoration-none text-reset d-block h-100"><div class="card border-0 shadow-sm stat-card h-100"><div class="card-body"><span class="stat-icon {{ $stat[1] }}"><i class="bi bi-{{ $stat[0] }}"></i></span><strong>{{ $stat[2] }}</strong><span>{{ $stat[3] }}</span></div></div></a></div>
     @endforeach
   </div>
   <div class="row g-3 mb-4">
     <div class="col-xl-7"><section class="card sp-panel h-100"><div class="card-body p-4">
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3"><h2 class="h5 fw-bold mb-0">Hasil Asesmen Terakhir</h2><a class="btn btn-sm btn-outline-primary" href="{{ route('assessment') }}">Asesmen &amp; Hasil</a></div>
       @if($lastAssessment)
-        <div class="d-flex gap-3 align-items-center mb-3"><strong class="sp-result-score" style="font-size:2.8rem">{{ number_format((float)$lastAssessment->score,1,',','.') }}</strong><div><strong>{{ $lastAssessment->profession_title }}</strong><div class="text-secondary small">{{ $lastAssessment->package === 'A' ? 'Asesmen Awal' : 'Tes Ulang' }} · {{ \Carbon\Carbon::parse($lastAssessment->submitted_at)->translatedFormat('d M Y') }}</div></div></div>
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div>
+            <div class="small text-secondary text-uppercase" style="font-size:11px;letter-spacing:.05em;">Skor Terakhir</div>
+            <div class="d-flex align-items-baseline gap-1"><strong class="sp-result-score" style="font-size:2.6rem;line-height:1">{{ number_format((float)$lastAssessment->score,1,',','.') }}</strong><span class="small text-secondary">/100</span></div>
+          </div>
+          <div><strong>{{ $lastAssessment->profession_title }}</strong><div class="text-secondary small">{{ $lastAssessment->package === 'A' ? 'Asesmen Awal' : 'Tes Ulang' }} · {{ \Carbon\Carbon::parse($lastAssessment->submitted_at)->translatedFormat('d M Y') }}</div></div>
+        </div>
         @foreach($lastScores as $score)
           @php($pct=(float)$score['percent'])
-          <div class="mb-3"><div class="d-flex justify-content-between"><span>{{ $score['competency_code'] }}</span><strong>{{ number_format($pct,0,',','.') }}%</strong></div><div class="sp-mini-progress mt-2"><span style="width:{{ max(0,min(100,$pct)) }}%;background:{{ $pct<60?'#D99500':($pct<80?'#2563EB':'#16A34A') }}"></span></div></div>
+          <div class="mb-3"><div class="d-flex justify-content-between gap-2"><span><strong>{{ $score['competency_code'] }}</strong>@if(!empty($score['competency_title'])) · <span class="text-secondary">{{ $score['competency_title'] }}</span>@endif</span><strong>{{ number_format($pct,0,',','.') }}%</strong></div><div class="sp-mini-progress mt-2"><span style="width:{{ max(0,min(100,$pct)) }}%;background:{{ $pct<60?'#D99500':($pct<80?'#2563EB':'#16A34A') }}"></span></div></div>
         @endforeach
         <a href="{{ url('/assessment-result?id='.$lastAssessment->attempt_id) }}" class="btn btn-sm btn-primary">Lihat Hasil Lengkap</a>
       @else<p class="text-secondary mb-3">Belum ada hasil ujian. Kamu bisa mulai dari Asesmen Awal atau mempelajari materinya lebih dahulu.</p><a href="{{ route('assessment') }}" class="btn btn-primary btn-sm">Buka Asesmen</a>@endif

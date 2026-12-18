@@ -21,10 +21,15 @@ class User extends Authenticatable
 
     protected $fillable = [
         'name', 'email', 'password_hash', 'university', 'study_program',
-        'about_me', 'profile_photo', 'role',
+        'about_me', 'profile_photo',
     ];
 
     protected $hidden = ['password_hash'];
+
+    public function getAuthPasswordName(): string
+    {
+        return 'password_hash';
+    }
 
     public function getAuthPassword()
     {

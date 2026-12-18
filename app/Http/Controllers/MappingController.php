@@ -1,29 +1,37 @@
 <?php
-// V3.0.0 M1 — MappingController final: query 1:1 dari mapping.php V2.6.6 (reflected + contexts + coverage)
+// MappingController: pemetaan keterampilan bebas N+1 dan tanpa query mentah di Blade
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 
 class MappingController extends Controller
 {
     public function index()
     {
-        $userId = auth()->id();
-        $user = DB::table('users')->where('user_id', $userId)->first();
+        $userId = (int) auth()->id();
+        $user = auth()->user();
         $active = $this->activeProfession($userId);
 
+        $lastMapAss = null;
         if ($active) {
             DB::table('user_activity_events')->insert([
                 'user_id' => $userId, 'event_name' => 'skill_map_opened',
                 'entity_type' => 'profession', 'entity_id' => (int) $active->profession_id,
                 'occurred_at' => now(),
             ]);
-            // Badge otomatis (native: mapping.php sp_award PENEROKA)
             \App\Services\GamificationService::award($userId, 'PENEROKA');
+
+            $lastMapAss = DB::table('assessment_attempts')
+                ->where('user_id', $userId)
+                ->where('profession_id', (int) $active->profession_id)
+                ->where('status', 'submitted')
+                ->orderByDesc('submitted_at')
+                ->orderByDesc('attempt_id')
+                ->first();
         }
 
-        $rows = collect(); $coverage = ['total' => 0, 'reflected' => 0];
+        $rows = collect();
+        $coverage = ['total' => 0, 'reflected' => 0];
         if ($active) {
             $pid = (int) $active->profession_id;
             $rows = DB::table('profession_skills as ps')
@@ -33,38 +41,50 @@ class MappingController extends Controller
                     's.skill_id', 's.name', 's.description', 'ps.is_core',
                     DB::raw("COALESCE(ps.source_name, 'Kurasi internal SkillPath') as mapping_source"),
                     DB::raw("COALESCE(ps.mapping_method, 'Kurasi administrator') as mapping_method"),
-                    'ps.source_url', 'ps.rationale',
-                    DB::raw("CASE WHEN EXISTS(
+                    'ps.source_url', 'ps.rationale'
+                )
+                ->selectRaw(
+                    'CASE WHEN EXISTS(
                         SELECT 1 FROM experiences e
                         JOIN experience_activities ea ON ea.experience_id = e.experience_id
                         JOIN activity_skill_mapping asm ON asm.activity_id = ea.activity_id
-                        WHERE e.user_id = {$userId} AND asm.skill_id = s.skill_id
-                    ) THEN 1 ELSE 0 END as reflected")
+                        WHERE e.user_id = ? AND asm.skill_id = s.skill_id
+                    ) THEN 1 ELSE 0 END as reflected',
+                    [$userId]
                 )
-                ->orderBy('s.name')->get();
+                ->orderBy('s.name')
+                ->get();
+
+            // Ambil seluruh konteks pengalaman untuk semua skill tercermin dalam 1 kueri (anti N+1)
+            $reflectedIds = $rows->where('reflected', 1)->pluck('skill_id')->map(fn ($v) => (int) $v)->all();
+            $contextsBySkill = collect();
+            if ($reflectedIds !== []) {
+                $contextsBySkill = DB::table('experiences as e')
+                    ->join('experience_activities as ea', 'ea.experience_id', '=', 'e.experience_id')
+                    ->join('activities as a', 'a.activity_id', '=', 'ea.activity_id')
+                    ->join('activity_skill_mapping as asm', 'asm.activity_id', '=', 'a.activity_id')
+                    ->where('e.user_id', $userId)
+                    ->whereIn('asm.skill_id', $reflectedIds)
+                    ->distinct()
+                    ->orderBy('e.title')->orderBy('a.name')
+                    ->get(['asm.skill_id', 'e.title as experience_title', 'a.name as activity_name'])
+                    ->groupBy('skill_id');
+            }
 
             foreach ($rows as $r) {
-                if ((int) $r->reflected === 1) {
-                    $r->contexts = DB::table('experiences as e')
-                        ->join('experience_activities as ea', 'ea.experience_id', '=', 'e.experience_id')
-                        ->join('activities as a', 'a.activity_id', '=', 'ea.activity_id')
-                        ->join('activity_skill_mapping as asm', 'asm.activity_id', '=', 'a.activity_id')
-                        ->where('e.user_id', $userId)->where('asm.skill_id', $r->skill_id)
-                        ->distinct()
-                        ->orderBy('e.title')->orderBy('a.name')
-                        ->get(['e.title as experience_title', 'a.name as activity_name']);
-                } else {
-                    $r->contexts = collect();
-                }
+                $r->contexts = ((int) $r->reflected === 1)
+                    ? $contextsBySkill->get($r->skill_id, collect())
+                    : collect();
             }
+
             $coverage = ['total' => $rows->count(), 'reflected' => $rows->where('reflected', 1)->count()];
         }
 
-        return view('mapping', compact('user', 'active', 'rows', 'coverage'))
-            ->with('pageTitle', 'SkillPath')->with('breadcrumb', 'Hasil Pemetaan');
+        return view('mapping', compact('user', 'active', 'rows', 'coverage', 'lastMapAss'))
+            ->with('pageTitle', 'Riwayat Pemetaan Keterampilan | SkillPath')->with('breadcrumb', 'Hasil Pemetaan');
     }
 
-    private function activeProfession($userId)
+    private function activeProfession(int $userId)
     {
         return DB::table('user_selected_professions as usp')
             ->join('professions as p', 'p.profession_id', '=', 'usp.profession_id')

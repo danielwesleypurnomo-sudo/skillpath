@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // V3.0.0 M0.5b — root = landing SkillPath, porting 1:1 dari V2.6.6
@@ -18,12 +17,12 @@ Route::get('/', function () {
     }
 
     $ctaHref = $isAdmin ? '/admin'
-        : ($isLoggedIn ? ($activeLandingProfession ? '/dashboard' : '/professions') : '/register');
+        : ($isLoggedIn ? ($activeLandingProfession ? '/dashboard' : '/professions') : '/login');
     $ctaText = $isAdmin ? 'Buka Panel Admin'
-        : ($isLoggedIn ? ($activeLandingProfession ? 'Lanjutkan Belajar' : 'Mulai Jelajah Profesi') : 'Mulai Sekarang');
-    $ctaIcon = $isAdmin ? 'bi-grid' : ($isLoggedIn ? 'bi-compass' : 'bi-person-plus');
-    $secondaryHref = $isLoggedIn ? ($isAdmin ? '/admin' : '/profile') : '/login';
-    $secondaryText = $isLoggedIn ? ($isAdmin ? 'Cara Kerja' : 'Lihat Riwayatmu') : 'Sudah punya akun? Masuk di sini';
+        : ($isLoggedIn ? ($activeLandingProfession ? 'Lanjutkan Belajar' : 'Mulai Jelajah Profesi') : 'Masuk via SSO');
+    $ctaIcon = $isAdmin ? 'bi-grid' : ($isLoggedIn ? 'bi-compass' : 'bi-shield-lock');
+    $secondaryHref = $isLoggedIn ? ($isAdmin ? '/admin' : '/profile') : '#how';
+    $secondaryText = $isLoggedIn ? ($isAdmin ? 'Panel Admin' : 'Lihat Riwayatmu') : 'Pelajari Cara Kerja';
 
     $landingStats = [
         'profesi'      => DB::table('assessment_professions')->where('is_active', 1)->count(),
@@ -58,12 +57,6 @@ Route::get('/', function () {
         'landingFeatured', 'landingPreview', 'previewSkills'
     ));
 });
-
-// V3.0.0 M0 — dashboard kosong sebagai titik start setelah login
-Route::get('/dashboard', function () {
-    return view('dashboard')
-        ->with('user', auth()->user());
-})->middleware(['auth'])->name('dashboard');
 
 // V3.0.0 M0 — panel admin dilindungi is_admin (pengganti require_admin V2.6.6)
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
@@ -130,7 +123,6 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfessionsController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\LearningController;
-use App\Http\Controllers\LessonController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\HelpController;
 
@@ -177,5 +169,3 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/assessment-submit', [AssessmentController::class, 'submit'])->name('assessment.submit');
     Route::get('/assessment-result', [AssessmentController::class, 'result'])->name('assessment.result');
 });
-
-require __DIR__.'/auth.php';

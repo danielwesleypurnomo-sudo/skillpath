@@ -14,8 +14,7 @@ class IsAdmin
             return redirect()->route('login');
         }
         if ($request->user()->role !== 'admin') {
-            // perilaku identik dengan require_admin() V2.6.6: redirect + flash, bukan 403
-            return redirect()->route('dashboard')->with('danger', 'Halaman tersebut hanya dapat diakses administrator.');
+            return redirect()->route('dashboard')->with('flash_danger', 'Halaman tersebut hanya dapat diakses administrator.');
         }
         return $next($request);
     }

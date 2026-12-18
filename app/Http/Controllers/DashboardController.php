@@ -93,14 +93,16 @@ class DashboardController extends Controller
 
     private function assScores(int $attemptId): array
     {
-        $rows = DB::table('assessment_attempt_items')
-            ->where('attempt_id', $attemptId)
-            ->groupBy('competency_code')
-            ->orderBy('competency_code')
+        $rows = DB::table('assessment_attempt_items as i')
+            ->join('assessment_competencies as c', 'c.competency_code', '=', 'i.competency_code')
+            ->where('i.attempt_id', $attemptId)
+            ->groupBy('i.competency_code', 'c.title')
+            ->orderBy('i.competency_code')
             ->get([
-                'competency_code',
-                DB::raw('SUM(points_awarded) as earned'),
-                DB::raw('SUM(points_max) as max'),
+                'i.competency_code',
+                'c.title as competency_title',
+                DB::raw('SUM(i.points_awarded) as earned'),
+                DB::raw('SUM(i.points_max) as max'),
             ]);
 
         $out = [];
@@ -108,6 +110,7 @@ class DashboardController extends Controller
             $max = (float) $r->max;
             $out[] = [
                 'competency_code' => $r->competency_code,
+                'competency_title' => $r->competency_title,
                 'percent' => $max > 0 ? 100 * (float) $r->earned / $max : 0,
                 'earned' => (float) $r->earned,
                 'max' => $max,

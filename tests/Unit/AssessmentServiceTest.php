@@ -90,4 +90,37 @@ class AssessmentServiceTest extends TestCase
             'DA03' => ['earned' => 10, 'max' => 10],
         ]);
     }
+
+    public function test_acak_opsi_menjaga_kelengkapan_dan_kunci_jawaban(): void
+    {
+        $options = [
+            'A' => 'Teks opsi A',
+            'B' => 'Teks opsi B',
+            'C' => 'Teks opsi C (Benar)',
+            'D' => 'Teks opsi D',
+        ];
+
+        $positionsSeen = [];
+        for ($i = 0; $i < 25; $i++) {
+            $res = AssessmentService::shuffleOptions($options, 'C');
+            $values = [$res['option_a'], $res['option_b'], $res['option_c'], $res['option_d']];
+            sort($values);
+            $expected = array_values($options);
+            sort($expected);
+            $this->assertSame($expected, $values);
+
+            $correctKey = 'option_' . strtolower($res['correct_option']);
+            $this->assertSame('Teks opsi C (Benar)', $res[$correctKey]);
+            $positionsSeen[$res['correct_option']] = true;
+        }
+
+        // Dalam 25 percobaan acak, kunci jawaban tidak terkunci di 1 huruf saja
+        $this->assertGreaterThan(1, count($positionsSeen));
+    }
+
+    public function test_acak_opsi_menolak_kunci_tidak_valid(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        AssessmentService::shuffleOptions(['A' => '1', 'B' => '2', 'C' => '3', 'D' => '4'], 'E');
+    }
 }

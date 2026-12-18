@@ -1,11 +1,11 @@
 <?php
-// V3.0.0 M5 — Error pages: porting 1:1 dari includes/error_pages.php V2.6.6 (standalone, tanpa DB/session)
-// Dipanggil oleh Laravel exception handler dan manual abort() states.
+// Error pages SkillPath (standalone, tanpa DB/session)
+// Dipanggil oleh Laravel exception handler untuk request HTML.
 
-use Illuminate\Support\Facades\View;
+use Illuminate\Http\Response;
 
-if (! function_exists('sp_render_error_page')) {
-    function sp_render_error_page(int $statusCode = 500): void
+if (! function_exists('sp_error_response')) {
+    function sp_error_response(int $statusCode = 500): Response
     {
         $states = [
             400 => ['Permintaan tidak dapat diproses', 'Ada bagian permintaan yang tidak sesuai. Periksa isian dan coba lagi.', 'information.png', 'Periksa permintaan'],
@@ -18,23 +18,33 @@ if (! function_exists('sp_render_error_page')) {
         ];
         $state = $states[$statusCode] ?? $states[500];
 
-        if (! headers_sent()) {
-            http_response_code($statusCode);
-            header('Content-Type: text/html; charset=UTF-8');
-            header('Cache-Control: no-store, no-cache, max-age=0, must-revalidate');
-            header('X-Robots-Tag: noindex, nofollow');
-            if ($statusCode === 503) header('Retry-After: 120');
-            if ($statusCode === 405) header('Allow: POST');
-        }
-
-        
-        echo view("errors.skillpath", [
+        $html = view('errors.skillpath', [
             'statusCode' => $statusCode,
             'title' => $state[0],
             'desc' => $state[1],
             'mascot' => '/images/pathy/' . $state[2],
             'tag' => $state[3],
         ])->render();
-        exit;
+
+        $response = response($html, $statusCode)
+            ->header('Content-Type', 'text/html; charset=UTF-8')
+            ->header('Cache-Control', 'no-store, no-cache, max-age=0, must-revalidate')
+            ->header('X-Robots-Tag', 'noindex, nofollow');
+
+        if ($statusCode === 503) {
+            $response->header('Retry-After', '120');
+        }
+        if ($statusCode === 405) {
+            $response->header('Allow', 'POST');
+        }
+
+        return $response;
+    }
+}
+
+if (! function_exists('sp_render_error_page')) {
+    function sp_render_error_page(int $statusCode = 500): Response
+    {
+        return sp_error_response($statusCode);
     }
 }
